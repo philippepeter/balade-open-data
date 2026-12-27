@@ -80,7 +80,7 @@ export function courbe(toutes: (Omit<Ligne, 'y'> & { y: number | null })[], { la
     style,
     ariaLabel: description,
     x: nombres
-      ? { domain: bornes, label: null, tickFormat: (d: number) => String(d), ticks: Math.max(3, Math.floor(largeur / 90)), interval: 1 }
+      ? { type: 'linear', domain: bornes, label: null, tickFormat: (d: number) => String(d), ticks: reperesTemps(Array.from({ length: bornes[1]! - bornes[0]! + 1 }, (_, i) => String(bornes[0]! + i)), largeur).map(Number) }
       : { type: 'point', domain: xs, label: null, ticks: reperesTemps(xs.map(String), largeur), tickFormat: (d: string) => (heures ? `${Number(d.slice(0, 2))} h` : d.slice(0, 4)) },
     y: { label: unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true },
     marks: [
@@ -113,7 +113,12 @@ function barresHorizontales(points: Plein[], q: Question['graphique'], series: s
   const marge = Math.min(largeur * 0.43, 26 + 7.2 * Math.max(...noms.map((n) => n.length)))
   const [min, max] = [Math.min(0, ...points.map((p) => p.y)), Math.max(0, ...points.map((p) => p.y))]
   const [hausses, baisses] = [points.filter((p) => p.y >= 0), points.filter((p) => p.y < 0)]
-  const place = (l: Plein[]) => 14 + 7.6 * Math.max(4, ...l.map((p) => etiquette(p, q).length))
+  // La plus grande échelle où chaque étiquette tient au bout de sa barre.
+  const place = (p: Plein) => 14 + 7.6 * Math.max(4, etiquette(p, q).length)
+  const largeurUtile = Math.min(...points.map((p) => {
+    const part = (Math.max(0, p.y) - min) / (max - min || 1)
+    return part ? (largeur - marge - place(p)) / part : Infinity
+  }), largeur - marge)
   // Un nom trop long passe sur deux lignes.
   const axe = { anchor: 'left' as const, label: null, tickSize: 0, lineWidth: (marge - 14) / 14, fontSize: 14, lineHeight: 1, className: 'noms' }
   const position = groupe ? { x: 'y', y: 'serie', fy: 'x' } : { x: 'y', y: 'x' }
@@ -123,7 +128,7 @@ function barresHorizontales(points: Plein[], q: Question['graphique'], series: s
     width: largeur,
     height: 24 + noms.length * (groupe ? HAUTEUR_GROUPE : HAUTEUR_LIGNE),
     marginLeft: marge,
-    marginRight: place(points),
+    marginRight: largeur - marge - largeurUtile,
     marginTop: 4,
     marginBottom: 12,
     style,

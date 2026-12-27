@@ -7,7 +7,7 @@ export function reperesTemps(xs: string[], largeur: number): string[] {
   const etroit = largeur < 500
   const max = etroit ? 4 : 8
   if (xs.every((x) => /^\d\d:\d\d$/.test(x))) return xs.filter((_, i) => i % (etroit ? 12 : 6) === 0)
-  const debuts = xs.filter((x) => /^\d{4}(-T1|-01)$/.test(x))
+  const debuts = xs.filter((x) => /^\d{4}(-T1|-01)?$/.test(x))
   if (debuts.length < 2) {
     const premiers = xs.filter((x, i) => xs.findIndex((y) => y.slice(0, 4) === x.slice(0, 4)) === i)
     return premiers.filter((_, i) => i % Math.ceil(premiers.length / max) === 0)

@@ -97,6 +97,10 @@ for (const largeur of [360, 900]) {
     const textes = (await boites(page, 'svg text')).map((t) => t.texte.replace(/\s/g, ' '))
     expect(textes).toContain('Marie, 490 380')
     expect(textes).toContain('Christophe, 28 000')
+    const [grande] = await boites(page, '.trace-barres > *')
+    // Plus étroit que prévu, l'écran réduit tout le dessin.
+    const dessin = Math.min(largeur, page.viewportSize()!.width)
+    expect(grande!.right - grande!.left).toBeGreaterThan((dessin - 100 * (dessin / largeur)) * 0.5)
     await dansLeCadre(page, largeur)
   })
 }
@@ -107,6 +111,7 @@ test('une courbe s’interrompt quand la donnée manque', async ({ page }) => {
   const trace = await page.locator('.trace-ligne path').getAttribute('d')
   expect(trace!.match(/M/g)).toHaveLength(2)
   const reperes = (await boites(page, 'svg text')).map((b) => b.texte)
+  expect(reperes.filter((t) => /^20\d\d$/.test(t)).every((t) => Number(t) % 5 === 0), reperes.join()).toBe(true)
   expect(reperes).toContain('2020')
 })
 

@@ -26,3 +26,10 @@ test('la journée garde un repère toutes les 3 h, ou 6 h sur mobile', () => {
   expect(reperesTemps(heures, 900)).toEqual(['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'])
   expect(reperesTemps(heures, 360)).toEqual(['00:00', '06:00', '12:00', '18:00'])
 })
+
+test('des années seules donnent des repères ronds', () => {
+  const annees = (debut: number, fin: number) => Array.from({ length: fin - debut + 1 }, (_, i) => String(debut + i))
+  expect(reperesTemps(annees(1957, 2025), 900)).toEqual(['1960', '1970', '1980', '1990', '2000', '2010', '2020'])
+  expect(reperesTemps(annees(1957, 2025), 360)).toEqual(['1960', '1980', '2000', '2020'])
+  expect(reperesTemps(annees(2023, 2025), 900)).toEqual(['2023', '2024', '2025'])
+})
