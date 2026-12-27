@@ -41,6 +41,12 @@ export function decimalesPour(v: number, unite = ''): number {
 /** La précision de la source quand elle est connue. */
 export const precision = (g: { unite: string; decimales?: number }, v: number) => g.decimales ?? decimalesPour(v, g.unite)
 
+/** Contenu d'une case : « Marie, 490 380 » quand la valeur porte un nom. */
+export function lireValeur(p: { y: Valeur; nom?: string }, g: { unite: string; decimales?: number }, unite?: string): string {
+  const v = p.y === null ? nombre(null) : nombre(p.y, unite, precision(g, p.y))
+  return p.nom ? `${p.nom}, ${v}` : v
+}
+
 export function lireIntervalle(debut: string, fin: string): string {
   if (debut === fin) return lirePeriode(debut)
   if (fin === "aujourd'hui") return `depuis ${lirePeriode(debut)}`

@@ -2,7 +2,7 @@ import { nombre } from '../../src/format.ts'
 import type { Question } from '../../src/modele.ts'
 import { bdm, melodi, serie, type Observation, type SerieBdm } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
-import { choisir, derniereAnnee, exigerDepartements, jeuInsee, nomDepartement, parSecteur, serieInsee } from '../organismes.ts'
+import { choisir, derniereAnnee, exigerDepartements, jeuInsee, nomDepartement, parSecteur, POPULATION, serieInsee } from '../organismes.ts'
 import { arrondir, extremes, maximum, minimum } from '../phrases.ts'
 
 const FAILLITES = '001656164'
@@ -64,6 +64,7 @@ export function construireEntreprises(creations: Observation[], population: Obse
       graphique: { type: 'barres', unite: '', mesure: 'Créations pour 10 000 habitants', axeX: 'Département', coupure: RANGS, decimales: 0 },
       points: classement,
       source: CREATIONS,
+      autreSource: POPULATION,
       periode: { debut: annee, fin: annee },
       limite: 'Une entreprise est comptée là où est son siège, et beaucoup choisissent Paris. Les micro-entrepreneurs sont compris.',
     },

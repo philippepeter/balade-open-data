@@ -4,7 +4,7 @@ import { bce, melodi, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
 import { jeuInsee, parPeriode } from '../organismes.ts'
 import { arrondir, evolution, maximum, minimum, pleins } from '../phrases.ts'
-import { lireInflation, telechargerInflation } from './prix.ts'
+import { IPC, lireInflation, telechargerInflation } from './prix.ts'
 
 const LOGEMENT = 'MIR/M.FR.B.A2C.A.R.A.2250.EUR.N'
 const LIVRETS = 'MIR/M.FR.B.L23.D.R.A.2250.EUR.N'
@@ -70,7 +70,8 @@ export function construireEpargne(logement: Point[], livrets: Point[], inflation
       retenir: `En ${lirePeriode(dernier.x)}, les livrets rapportent ${nombre(dernier.livret, '%', 2)}, ${verdict} la hausse des prix (${nombre(dernier.prix, '%', 1)} en un an). ${bilan}`,
       graphique: { type: 'courbe', unite: '%', axeX: 'Mois', decimales: 2 },
       points: mois.flatMap((m) => [{ x: m.x, y: m.livret, serie: 'Livrets' }, { x: m.x, y: m.prix, serie: 'Hausse des prix' }]),
-      source: { ...banque(LIVRETS), nom: "BCE, statistiques de taux (données Banque de France) et Insee, indice des prix" },
+      source: banque(LIVRETS),
+      autreSource: IPC,
       periode: { debut: mois[0]!.x, fin: dernier.x },
       limite: 'Taux moyen des livrets à préavis de trois mois au plus, dont le Livret A.',
     },

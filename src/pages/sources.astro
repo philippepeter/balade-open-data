@@ -5,7 +5,7 @@ import { lireDate } from '../format.ts'
 import Page from '../layouts/Page.astro'
 
 const lignes = [
-  ...QUESTIONS.map((q) => ({ source: q.source, sujet: q.titre, date: collecteQuestion(q) })),
+  ...QUESTIONS.flatMap((q) => [q.source, ...(q.autreSource ? [q.autreSource] : [])].map((source) => ({ source, sujet: q.titre, date: collecteQuestion(q) }))),
   ...INDICATEURS.map((i) => ({ source: i.source, sujet: i.titre, date: collecteIndicateur(i) })),
 ]
 const sources = [...Map.groupBy(lignes, (l) => l.source.url).values()].map((l) => ({ ...l[0]!, sujets: l.map((x) => x.sujet) }))

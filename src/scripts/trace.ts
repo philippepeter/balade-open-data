@@ -1,5 +1,5 @@
 import * as Plot from '@observablehq/plot'
-import { lirePeriode, nombre, precision } from '../format.ts'
+import { lirePeriode, lireValeur, nombre, precision } from '../format.ts'
 import type { Point, Question } from '../modele.ts'
 import { estHorizontal, HAUTEUR_GROUPE, HAUTEUR_LIGNE, reperesTemps, seriesDe } from '../reperes.ts'
 
@@ -8,7 +8,7 @@ const CALME = matchMedia('(prefers-reduced-motion: reduce)')
 type Mesure = { unite: string; decimales?: number }
 const valeur = (v: number, g: Mesure) => nombre(v, g.unite, precision(g, v))
 /** Au bout d'une barre, « €/m² » se lit « € ». */
-const etiquette = (v: number, g: Mesure) => nombre(v, g.unite.replace('/m²', ''), precision(g, v))
+const etiquette = (p: Plein, g: Mesure) => lireValeur(p, g, g.unite.replace('/m²', ''))
 const couleur = (rang: number) => `var(--serie-${rang + 1})`
 const graduation = (v: number) => nombre(v, undefined, Number.isInteger(v) ? 0 : 1)
 const style = { fontSize: '14px', color: 'var(--encre-2)', background: 'transparent' }
@@ -101,7 +101,7 @@ function ancrage(position: number, bande: number): { textAnchor: 'start' | 'midd
 }
 
 /** Rappel sous le doigt ou la souris : le nom, puis chaque valeur. */
-const rappel = (p: Plein, g: Mesure) => [lirePeriode(p.x), `${valeur(p.y, g)}${p.serie ? `  ${p.serie}` : ''}`].join('\n')
+const rappel = (p: Plein, g: Mesure) => [lirePeriode(p.x), `${lireValeur(p, g, g.unite)}${p.serie ? `  ${p.serie}` : ''}`].join('\n')
 
 function barresHorizontales(points: Plein[], q: Question['graphique'], series: string[], largeur: number, description: string) {
   const groupe = series.length > 1
@@ -110,12 +110,12 @@ function barresHorizontales(points: Plein[], q: Question['graphique'], series: s
   const marge = Math.min(largeur * 0.43, 26 + 7.2 * Math.max(...noms.map((n) => n.length)))
   const [min, max] = [Math.min(0, ...points.map((p) => p.y)), Math.max(0, ...points.map((p) => p.y))]
   const [hausses, baisses] = [points.filter((p) => p.y >= 0), points.filter((p) => p.y < 0)]
-  const place = (l: Plein[]) => 14 + 7.6 * Math.max(4, ...l.map((p) => etiquette(p.y, q).length))
+  const place = (l: Plein[]) => 14 + 7.6 * Math.max(4, ...l.map((p) => etiquette(p, q).length))
   // Un nom trop long passe sur deux lignes.
   const axe = { anchor: 'left' as const, label: null, tickSize: 0, lineWidth: (marge - 14) / 14, fontSize: 14, lineHeight: 1, className: 'noms' }
   const position = groupe ? { x: 'y', y: 'serie', fy: 'x' } : { x: 'y', y: 'x' }
   const barre = { ...position, fill: (p: Plein) => couleur(groupe ? series.indexOf(p.serie!) : 0) }
-  const texte = { ...position, text: (p: Plein) => etiquette(p.y, q), fill: 'var(--encre)', fontSize: 14 }
+  const texte = { ...position, text: (p: Plein) => etiquette(p, q), fill: 'var(--encre)', fontSize: 14 }
   return Plot.plot({
     width: largeur,
     height: 24 + noms.length * (groupe ? HAUTEUR_GROUPE : HAUTEUR_LIGNE),

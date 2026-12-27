@@ -15,6 +15,8 @@ export const serieInsee = (id: string, nom: string): Source => ({
   licence: LICENCE_INSEE,
 })
 
+export const POPULATION = jeuInsee('DS_ESTIMATION_POPULATION', 'estimations de population')
+
 /** Les observations qui ont exactement ces dimensions. */
 export const choisir = (observations: Observation[], dims: Record<string, string>) =>
   observations.filter((o) => Object.entries(dims).every(([k, v]) => o.dims[k] === v))

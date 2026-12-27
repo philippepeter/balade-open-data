@@ -4,6 +4,8 @@ export interface Point {
   x: string
   y: Valeur
   serie?: string
+  /** Ce que désigne la valeur, écrit devant elle : un prénom pour une décennie. */
+  nom?: string
   territoire?: string
 }
 
@@ -23,6 +25,8 @@ export interface Question {
   graphique: { type: 'courbe' | 'barres' | 'aires'; unite: string; /** Ce que comptent les barres quand ce n'est pas une unité simple : écrit au-dessus, les étiquettes restent nues. */ mesure?: string; axeX: string; /** Nombre de barres avant un saut dans le classement. */ coupure?: number; /** Précision de la source ; sinon choisie selon la valeur. */ decimales?: number }
   points: Point[]
   source: Source
+  /** Quand la réponse croise deux jeux de données. */
+  autreSource?: Source
   periode: { debut: string; fin: string }
   limite?: string
 }

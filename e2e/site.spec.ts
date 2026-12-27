@@ -179,3 +179,13 @@ test('les sources sont citées', async ({ page }) => {
   for (const nom of ['éCO2mix', 'Statistiques DVF', 'Météo-France', 'FMI', 'Ember']) await expect(page.getByRole('link', { name: new RegExp(nom) }).first()).toBeVisible()
   await sansDebordement(page)
 })
+
+test('deux jeux de données donnent deux liens', async ({ page }) => {
+  await page.goto('question/entreprises-creations/')
+  const liens = page.locator('figcaption a')
+  await expect(liens).toHaveCount(2)
+  const [un, deux] = await liens.evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href))
+  expect(un).not.toBe(deux)
+  await page.goto('sources/')
+  await expect(page.locator(`.sources a[href="${deux}"]`)).toHaveCount(1)
+})

@@ -110,13 +110,14 @@ describe('réponses tronquées', () => {
   test.each([[94, 'echec'], [95, 'ok']])('%i pays au lieu de 100 : %s', async (n, statut) => {
     expect((await puis({ indicateurs: [indicateur(pays(100))] }, { indicateurs: [indicateur(pays(n))] })).statut).toBe(statut)
   })
-  test.each([['%', 101], ['%', -1], ['€/m²', 0], ['°C', 60], ['jours', 400]])('une valeur invraisemblable est refusée : %s %d', async (unite, y) => {
+  test.each([['%', 101], ['%', -1], ['€/m²', 0], ['°C', 60], ['jours', 400], ['ans', 9], ['ans', 312]])('une valeur invraisemblable est refusée : %s %d', async (unite, y) => {
     const q = { ...question('q', [{ x: 'a', y }]), graphique: { type: 'barres' as const, unite, axeX: 'X' } }
     expect((await executer([source('s', { questions: [q] })], dossier, JOUR1)).s?.statut).toBe('echec')
   })
   test.each([
     ['croissance-annees', -7.4, 'ok'], ['croissance-annees', -60, 'echec'], ['croissance-secteurs', -3, 'echec'],
     ['prix-hausses', -23.4, 'ok'], ['prix-hausses', 136, 'ok'], ['argent-public-dette', 119.6, 'ok'], ['argent-public-dette', 1196, 'echec'],
+    ['population-departements', -0.9, 'ok'], ['population-departements', -30, 'echec'],
   ])('%s à %d %% : %s', async (id, y, statut) => {
     const q = { ...question(id, [{ x: 'a', y }]), graphique: { type: 'barres' as const, unite: '%', axeX: 'X' } }
     expect((await executer([source('s', { questions: [q] })], dossier, JOUR1)).s?.statut).toBe(statut)

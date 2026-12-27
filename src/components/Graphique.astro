@@ -1,6 +1,6 @@
 ---
 import { collecteQuestion } from '../donnees.ts'
-import { lireDate, lireIntervalle, lirePeriode, nombre, precision, typo } from '../format.ts'
+import { lireDate, lireIntervalle, lirePeriode, lireValeur, typo } from '../format.ts'
 import type { Question } from '../modele.ts'
 import { hauteurBarres, seriesDe } from '../reperes.ts'
 
@@ -31,7 +31,7 @@ const { id, titre, graphique, points } = q
         <thead><tr><th scope="col">{graphique.axeX}</th>{series.length > 1 && <th scope="col">Série</th>}<th scope="col">{typo(graphique.mesure ?? graphique.unite)}</th></tr></thead>
         <tbody data-lignes>
           {visibles.map((p) => (
-            <tr><td>{lirePeriode(p.x)}</td>{series.length > 1 && <td>{p.serie}</td>}<td>{p.y === null ? nombre(null) : nombre(p.y, undefined, precision(graphique, p.y))}</td></tr>
+            <tr><td>{lirePeriode(p.x)}</td>{series.length > 1 && <td>{p.serie}</td>}<td>{lireValeur(p, graphique)}</td></tr>
           ))}
         </tbody>
       </table>
@@ -39,7 +39,7 @@ const { id, titre, graphique, points } = q
   </details>
   <figcaption class="source">
     {q.limite && <p>{typo(q.limite)}</p>}
-    <p>Source : <a href={q.source.url}>{q.source.nom}</a> ({q.source.licence}). Période : {lireIntervalle(q.periode.debut, q.periode.fin)}. Données collectées le {lireDate(collecteQuestion(q))}.</p>
+    <p>{q.autreSource ? 'Sources' : 'Source'} : <a href={q.source.url}>{q.source.nom}</a> ({q.source.licence}){q.autreSource && <> et <a href={q.autreSource.url}>{q.autreSource.nom}</a> ({q.autreSource.licence})</>}. Période : {lireIntervalle(q.periode.debut, q.periode.fin)}. Données collectées le {lireDate(collecteQuestion(q))}.</p>
   </figcaption>
   <script type="application/json" data-donnees set:html={JSON.stringify({ graphique, points }).replace(/</g, '\\u003c')} />
 </figure>

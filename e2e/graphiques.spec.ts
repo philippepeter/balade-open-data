@@ -90,6 +90,17 @@ for (const largeur of [360, 900]) {
     await dansLeCadre(page, largeur)
   })
 }
+for (const largeur of [360, 900]) {
+  test(`${largeur} px : une barre porte le nom de ce qu’elle montre`, async ({ page }) => {
+    const points = [{ x: '1900-1909', y: 490380, serie: 'Filles', nom: 'Marie' }, { x: '1900-1909', y: 174585, serie: 'Garçons', nom: 'Jean' }, { x: 'Depuis 2020', y: 20370, serie: 'Filles', nom: 'Louise' }, { x: 'Depuis 2020', y: 28000, serie: 'Garçons', nom: 'Christophe' }]
+    await tracer(page, { type: 'barres', unite: '', axeX: 'Décennie', decimales: 0 }, points, largeur)
+    const textes = (await boites(page, 'svg text')).map((t) => t.texte.replace(/\s/g, ' '))
+    expect(textes).toContain('Marie, 490 380')
+    expect(textes).toContain('Christophe, 28 000')
+    await dansLeCadre(page, largeur)
+  })
+}
+
 test('la précision de la source est respectée', async ({ page }) => {
   await tracer(page, { type: 'barres', unite: '%', axeX: 'Département', decimales: 1 }, [{ x: 'Lot', y: 7.4 }], 360)
   await expect(page.getByText('7,4 %', { exact: false }).first()).toBeVisible()

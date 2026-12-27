@@ -16,7 +16,7 @@ const CATEGORIES: Record<string, string> = {
   11: 'Restaurants et hôtels', 12: 'Banque et assurance', 13: 'Services divers',
 }
 
-const IPC = jeuInsee('DS_IPC_PRINC', 'indice des prix à la consommation')
+export const IPC = jeuInsee('DS_IPC_PRINC', 'indice des prix à la consommation')
 const COEFFICIENTS = jeuInsee('DS_COEFF_EURO_FRANC', "pouvoir d'achat de l'euro et du franc")
 
 /** Hausse de l'ensemble des prix sur un an, mois par mois. Sert aussi au thème Épargne. */

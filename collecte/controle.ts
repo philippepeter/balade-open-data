@@ -14,6 +14,7 @@ const BORNES: Record<string, [min: number, max: number]> = {
   MW: [0, 200_000],
   jours: [0, 366],
   mm: [0, 5000],
+  ans: [10, 110],
   '€': [0, 1_000_000],
   'Md€': [0, 5000],
 }
@@ -25,6 +26,7 @@ const BORNES_QUESTION: Record<string, [min: number, max: number]> = {
   'prix-inflation': [-5, 30],
   'epargne-livrets': [-5, 30],
   'argent-public-dette': [0, 250],
+  'population-departements': [-10, 10],
 }
 
 const mesures = (q: Question) => q.points.filter((p) => p.y !== null).length
