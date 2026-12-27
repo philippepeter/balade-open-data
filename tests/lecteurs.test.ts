@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { lireBce, lireBdm, lireEurostat, lireMelodi, MAX_MELODI, serie } from '../collecte/lecteurs.ts'
+import { lireBce, lireBdm, lireEurostat, lireLignes, lireMelodi, MAX_MELODI, serie, texte, valeur } from '../collecte/lecteurs.ts'
 
 const lire = (f: string) => readFileSync(new URL(`./extraits/economie/${f}`, import.meta.url), 'utf8')
 const observation = (value: number | null, dims = {}) => ({ dimensions: { TIME_PERIOD: '2025', ...dims }, measures: { OBS_VALUE_NIVEAU: value === null ? {} : { value } } })
@@ -64,4 +64,24 @@ test('la BCE donne un point par mois', () => {
 })
 test('la BCE refuse une réponse vide', () => {
   expect(() => lireBce('KEY,TIME_PERIOD,OBS_VALUE\n')).toThrow('aucune observation')
+})
+
+const THESES = JSON.parse(readFileSync(new URL('./extraits/vivre/theses.json', import.meta.url), 'utf8')) as Record<string, unknown>[]
+test("lit les lignes d'un portail de ministère", () => {
+  const lignes = lireLignes(THESES, ['annee_soutenance', 'domaine_scientifique', 'total'], 'thèses').filter((l) => texte(l, 'annee_soutenance') === '2025')
+  expect(lignes).toHaveLength(10)
+  expect(valeur(lignes.find((l) => l.domaine_scientifique === 'Biologie, médecine et santé')!, 'total')).toBe(2898)
+})
+test("une colonne renommée est nommée dans l'erreur", () => {
+  expect(() => lireLignes(THESES, ['total', 'nombre_soutenances'], 'thèses')).toThrow('thèses : colonne nombre_soutenances absente')
+})
+test.each([[[]], [null], [{ message: 'erreur' }]])('un portail qui ne rend rien est refusé : %o', (r) => {
+  expect(() => lireLignes(r, [], 'thèses')).toThrow('thèses : aucune observation')
+})
+test.each([['<5', null], ['NA', null], ['nd', null], [null, null], ['', null], ['43.4', 43.4], [12, 12], ['7', 7]])('la case %o vaut %o', (case_, y) => {
+  expect(valeur({ a: case_ }, 'a')).toBe(y)
+})
+test('une case de texte vide est refusée', () => {
+  expect(texte({ a: 2025 }, 'a')).toBe('2025')
+  expect(() => texte({ a: null }, 'a')).toThrow('case a vide')
 })

@@ -99,6 +99,23 @@ export function lireBce(csv: string): Mesure[] {
   return nonVide(lignes, 'BCE').map((l) => ({ x: l.TIME_PERIOD, y: lireNombre(l.OBS_VALUE) })).sort((a, b) => a.x.localeCompare(b.x))
 }
 
+export type Ligne = Record<string, unknown>
+
+/** Les lignes d'un portail de ministère, une fois vérifié que les colonnes attendues existent. */
+export function lireLignes(reponse: unknown, champs: string[], quoi: string): Ligne[] {
+  const lignes = nonVide(Array.isArray(reponse) ? (reponse as Ligne[]) : [], quoi)
+  const absent = champs.find((c) => !(c in lignes[0]!))
+  if (absent) throw new Error(`${quoi} : colonne ${absent} absente`)
+  return lignes
+}
+/** « <5 », « NA » et « nd » cachent une valeur : la case est vide, pas nulle. */
+export const valeur = (l: Ligne, champ: string): Valeur => (typeof l[champ] === 'string' ? lireNombre(l[champ]) : chiffre(l[champ]))
+export function texte(l: Ligne, champ: string): string {
+  const v = l[champ]
+  if (v === null || v === undefined || v === '') throw new Error(`case ${champ} vide`)
+  return String(v)
+}
+
 export async function melodi(jeu: string, filtres: Filtres): Promise<Observation[]> {
   return lireMelodi(await (await telecharger(`https://api.insee.fr/melodi/data/${jeu}?${requete({ ...filtres, maxResult: String(MAX_MELODI) })}`)).json())
 }
@@ -112,4 +129,11 @@ export async function eurostat(base: 'statistics' | 'comext', jeu: string, filtr
 }
 export async function bce(cle: string): Promise<Mesure[]> {
   return lireBce(await (await telecharger(`https://data-api.ecb.europa.eu/service/data/${cle}?format=csvdata&detail=dataonly`)).text())
+}
+
+/** Export complet d'un jeu publié sur le portail d'un ministère (Opendatasoft). */
+export async function ministere(hote: string, jeu: string, filtres: { select: string; where?: string; group_by?: string }): Promise<Ligne[]> {
+  const champs = filtres.select.split(/,\s*(?![^(]*\))/).map((c) => c.split(' as ').at(-1)!.trim())
+  const url = `https://${hote}/api/explore/v2.1/catalog/datasets/${jeu}/exports/json?${requete(filtres)}`
+  return lireLignes(await (await telecharger(url)).json(), champs, jeu)
 }
