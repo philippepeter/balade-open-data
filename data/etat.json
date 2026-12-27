@@ -150,5 +150,16 @@
       "questions/sante-medicaments.json",
       "questions/sante-deces.json"
     ]
+  },
+  "solidarite": {
+    "collecteLe": "2026-12-27T13:40:14.311Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/solidarite-pauvrete.json",
+      "questions/solidarite-ecart.json",
+      "questions/solidarite-privations.json",
+      "questions/solidarite-retraites.json",
+      "questions/solidarite-accessibilite.json"
+    ]
   }
 }

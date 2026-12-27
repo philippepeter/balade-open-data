@@ -1,0 +1,450 @@
+id,activite,entree_plain_pied,entree_ascenseur_pmr,entree_marches_rampe,entree_pmr
+1,Restaurant,True,,,False
+2,Restaurant,True,,,False
+3,Restaurant,,,,False
+4,Restaurant,False,,,
+5,Restaurant,True,,,
+6,Restaurant,True,,,
+7,Restaurant,False,,,False
+8,Restaurant,True,,,
+9,Restaurant,False,,aucune,
+10,Restaurant,True,,,False
+11,Restaurant,False,True,aucune,False
+12,Restaurant,,,,False
+13,Restaurant,True,,,False
+14,Restaurant,False,,fixe,False
+15,Restaurant,True,,,
+16,Restaurant,False,,aucune,
+17,Restaurant,True,,,False
+18,Restaurant,True,,,
+19,Restaurant,True,,,False
+20,Restaurant,True,,,False
+21,Restaurant,,,,
+22,Pharmacie,False,,aucune,False
+23,Restaurant,,,,
+24,Restaurant,True,,,False
+25,Restaurant,True,,,
+26,Restaurant,True,,,False
+27,Restaurant,True,,,False
+28,Restaurant,False,,aucune,
+29,Restaurant,,,,
+30,Restaurant,True,,,
+31,Restaurant,True,,,
+32,Restaurant,True,,,
+33,Restaurant,,,,
+34,Restaurant,True,,,
+35,Restaurant,,,,False
+36,Restaurant,True,,,
+37,Restaurant,True,,,False
+38,Restaurant,True,,,False
+39,Restaurant,True,,,
+40,Restaurant,True,,,
+41,Restaurant,True,,,
+42,Restaurant,True,,,
+43,Restaurant,True,,,
+44,Restaurant,True,,,
+45,Restaurant,False,,fixe,
+46,Restaurant,True,,,
+47,Restaurant,True,,,False
+48,Restaurant,True,,,
+49,Pharmacie,True,,,
+50,Restaurant,True,,,
+51,Restaurant,True,,,
+52,Restaurant,True,,,
+53,Restaurant,True,,,False
+54,Restaurant,True,,,False
+55,Restaurant,True,,,False
+56,Restaurant,True,,,
+57,Pharmacie,True,,,False
+58,Restaurant,False,,aucune,
+59,Restaurant,True,,,
+60,Restaurant,,,,
+61,Restaurant,False,,fixe,False
+62,Restaurant,True,,,False
+63,Restaurant,True,,,False
+64,Restaurant,True,,,False
+65,Restaurant,True,,,
+66,Restaurant,True,,,
+67,Restaurant,True,,,True
+68,Restaurant,True,,,
+69,Restaurant,True,,,
+70,Restaurant,True,,,False
+71,Restaurant,False,,aucune,False
+72,Restaurant,True,,,False
+73,Restaurant,False,,aucune,False
+74,Pharmacie,True,,,
+75,Restaurant,True,,,
+76,Restaurant,True,,,
+77,Restaurant,True,,,False
+78,Pharmacie,False,,fixe,
+79,Restaurant,True,,,
+80,Restaurant,False,,aucune,
+81,Pharmacie,True,,,False
+82,Restaurant,True,,,True
+83,Pharmacie,False,,fixe,
+84,Restaurant,False,,aucune,False
+85,Pharmacie,True,,,
+86,Restaurant,False,,aucune,
+87,Pharmacie,True,,,
+88,Restaurant,False,,fixe,False
+89,Restaurant,True,,,
+90,Pharmacie,False,,fixe,False
+91,Pharmacie,True,,,
+92,Restaurant,,,,
+93,Restaurant,True,,,
+94,Pharmacie,True,,,
+95,Restaurant,False,,aucune,False
+96,Restaurant,True,,,
+97,Restaurant,True,,,
+98,Restaurant,True,,,False
+99,Restaurant,True,,,False
+100,Restaurant,True,,,False
+101,Restaurant,,,,
+102,Restaurant,False,,aucune,False
+103,Restaurant,False,,aucune,False
+104,Restaurant,True,,,False
+105,Restaurant,False,,aucune,
+106,Restaurant,False,,aucune,False
+107,Pharmacie,True,,,False
+108,Restaurant,True,,,
+109,Restaurant,True,,,False
+110,Restaurant,True,,,False
+111,Restaurant,True,,,
+112,Restaurant,False,,fixe,
+113,Restaurant,True,,,
+114,Restaurant,True,,,
+115,Mairie,True,,,False
+116,Restaurant,True,,,False
+117,Restaurant,True,,,
+118,Restaurant,True,,,
+119,Pharmacie,True,,,
+120,Restaurant,True,,,
+121,Restaurant,True,,,False
+122,Restaurant,True,,,
+123,Restaurant,True,,,
+124,Restaurant,False,,,
+125,Restaurant,False,,aucune,False
+126,Restaurant,True,,,
+127,Pharmacie,True,,,
+128,Restaurant,True,,,
+129,Restaurant,False,,aucune,
+130,Restaurant,True,,,
+131,Restaurant,True,,,False
+132,Restaurant,,,,
+133,Restaurant,False,,aucune,True
+134,Pharmacie,True,,,False
+135,Restaurant,False,,aucune,False
+136,Restaurant,False,,amovible,False
+137,Restaurant,True,,,
+138,Restaurant,False,,,False
+139,Restaurant,False,,amovible,False
+140,Restaurant,True,,,False
+141,Restaurant,True,,,
+142,Restaurant,True,,,
+143,Restaurant,False,,fixe,
+144,Restaurant,False,,aucune,False
+145,Restaurant,True,,,
+146,Pharmacie,True,,,
+147,Restaurant,True,,,
+148,Restaurant,,,,
+149,Restaurant,False,,aucune,False
+150,Restaurant,False,,aucune,False
+151,Restaurant,False,,aucune,False
+152,Restaurant,True,,,
+153,Restaurant,False,,aucune,False
+154,Restaurant,,,,
+155,Restaurant,True,,,
+156,Restaurant,False,,aucune,False
+157,Restaurant,True,,,
+158,Restaurant,True,,,False
+159,Restaurant,False,,amovible,False
+160,Restaurant,False,,aucune,False
+161,Restaurant,True,,,
+162,Bureau de poste,True,,,False
+163,Restaurant,True,,,False
+164,Restaurant,True,,,
+165,Restaurant,True,,,False
+166,Restaurant,,,,
+167,Restaurant,,,,
+168,Restaurant,False,,fixe,
+169,Restaurant,True,,,
+170,Bureau de poste,False,,fixe,False
+171,Bureau de poste,False,,aucune,True
+172,Bureau de poste,True,,,
+173,Bureau de poste,True,,,True
+174,Bureau de poste,False,,aucune,False
+175,Bureau de poste,True,,,False
+176,Bureau de poste,True,,,False
+177,Bureau de poste,False,,,True
+178,Bureau de poste,True,,,False
+179,Bureau de poste,True,,,False
+180,Bureau de poste,True,,,True
+181,Bureau de poste,True,,,False
+182,Bureau de poste,True,,,False
+183,Bureau de poste,True,,,False
+184,Bureau de poste,True,,,False
+185,Bureau de poste,True,,,False
+186,Bureau de poste,True,,,False
+187,Bureau de poste,True,,,True
+188,Bureau de poste,True,,,False
+189,Bureau de poste,False,,fixe,False
+190,Bureau de poste,True,,,False
+191,Bureau de poste,True,False,,False
+192,Bureau de poste,False,,fixe,False
+193,Bureau de poste,False,,fixe,False
+194,Bureau de poste,True,,,False
+195,Bureau de poste,True,,,False
+196,Bureau de poste,False,,aucune,True
+197,Bureau de poste,True,,,False
+198,Bureau de poste,True,,,False
+199,Bureau de poste,True,,,False
+200,Bureau de poste,True,,,False
+201,Bureau de poste,,,,
+202,Bureau de poste,True,,,False
+203,Bureau de poste,True,,,False
+204,Bureau de poste,True,,,False
+205,Bureau de poste,True,,,False
+206,Bureau de poste,True,,,
+207,Bureau de poste,True,,,False
+208,Bureau de poste,True,,,
+209,Bureau de poste,True,,,False
+210,Bureau de poste,True,,,False
+211,Bureau de poste,True,,,False
+212,Bureau de poste,True,,,False
+213,Bureau de poste,True,,,False
+214,Bureau de poste,True,,,False
+215,Bureau de poste,True,,,False
+216,Bureau de poste,True,,,True
+217,Bureau de poste,True,,,False
+218,Mairie,False,,fixe,True
+219,Pharmacie,False,,fixe,
+220,Pharmacie,True,,,True
+221,Pharmacie,True,,,
+222,Pharmacie,True,,,
+223,Pharmacie,,,,
+224,Pharmacie,False,,aucune,
+225,Pharmacie,True,,,False
+226,Mairie,True,,,False
+227,Pharmacie,True,,,
+228,Pharmacie,True,,,False
+229,Pharmacie,True,,,
+230,Pharmacie,False,,fixe,
+231,Pharmacie,True,,,
+232,Bureau de poste,False,,aucune,False
+233,Pharmacie,True,,,
+234,Pharmacie,True,,,
+235,Pharmacie,True,,,
+236,Pharmacie,True,,,
+237,Pharmacie,True,,,
+238,Pharmacie,True,,,
+239,Pharmacie,True,,,
+240,Pharmacie,True,,,
+241,Pharmacie,True,,,
+242,Pharmacie,False,,aucune,
+243,Pharmacie,True,,,
+244,Pharmacie,False,,fixe,
+245,Pharmacie,True,,,
+246,Pharmacie,False,,,
+247,Pharmacie,False,,aucune,False
+248,Pharmacie,True,,,
+249,Pharmacie,True,,,False
+250,Pharmacie,True,,,
+251,Pharmacie,True,,,
+252,Pharmacie,True,,,
+253,Pharmacie,False,,aucune,
+254,Pharmacie,False,,fixe,False
+255,Pharmacie,True,,,False
+256,Pharmacie,True,,,
+257,Pharmacie,False,,fixe,
+258,Pharmacie,True,,,
+259,Pharmacie,True,,,
+260,Pharmacie,False,,aucune,
+261,Pharmacie,True,,,
+262,Pharmacie,False,,aucune,False
+263,Mairie,True,,,
+264,Mairie,False,,,
+265,Mairie,True,,,True
+266,Mairie,True,,,False
+267,Mairie,False,,amovible,False
+268,Mairie,True,,,
+269,Pharmacie,True,,,
+270,Mairie,True,,,False
+271,Mairie,False,True,fixe,False
+272,Pharmacie,True,,,False
+273,Pharmacie,True,,,False
+274,Mairie,True,,,
+275,Pharmacie,True,,,
+276,Pharmacie,True,,,
+277,Pharmacie,False,,aucune,False
+278,Pharmacie,True,,,
+279,Pharmacie,,,,
+280,Pharmacie,True,,,
+281,Pharmacie,True,,,
+282,Pharmacie,True,,,
+283,Pharmacie,True,,,False
+284,Pharmacie,False,,fixe,
+285,Pharmacie,True,,,
+286,Pharmacie,,,,
+287,Pharmacie,True,,,
+288,Pharmacie,True,,,
+289,Pharmacie,True,,,False
+290,Pharmacie,True,,,
+291,Pharmacie,False,,fixe,False
+292,Pharmacie,True,,,False
+293,Pharmacie,True,,,
+294,Pharmacie,True,,,
+295,Pharmacie,False,,aucune,
+296,Pharmacie,True,,,
+297,Pharmacie,False,,fixe,
+298,Pharmacie,True,,,
+299,Pharmacie,False,,fixe,False
+300,Pharmacie,True,,,
+301,Pharmacie,True,,,False
+302,Pharmacie,False,,fixe,False
+303,Pharmacie,True,,,False
+304,Pharmacie,True,,,False
+305,Pharmacie,True,,,
+306,Pharmacie,True,,,
+307,Pharmacie,True,,,False
+308,Pharmacie,True,,,
+309,Pharmacie,True,,,
+310,Pharmacie,True,,,False
+311,Pharmacie,True,,,
+312,Pharmacie,True,,,
+313,Pharmacie,True,,,
+314,Pharmacie,False,,fixe,False
+315,Pharmacie,True,,,
+316,Pharmacie,True,,,
+317,Pharmacie,False,,aucune,
+318,Pharmacie,True,,,
+319,Pharmacie,True,,,
+320,Pharmacie,True,,,
+321,Pharmacie,True,,,False
+322,Pharmacie,True,,,False
+323,Pharmacie,True,,,
+324,Pharmacie,True,,,
+325,Pharmacie,True,,,
+326,Pharmacie,True,,,
+327,Pharmacie,True,,,False
+328,Pharmacie,True,,,
+329,Pharmacie,True,,,False
+330,Pharmacie,False,,fixe,False
+331,Pharmacie,True,,,
+332,Pharmacie,False,,fixe,
+333,Pharmacie,True,,,
+334,Pharmacie,False,,fixe,
+335,Pharmacie,True,,,
+336,Pharmacie,True,,,True
+337,Pharmacie,True,,,False
+338,Pharmacie,True,,,False
+339,Pharmacie,True,,,False
+340,Pharmacie,True,,,
+341,Pharmacie,True,,,False
+342,Pharmacie,True,,,
+343,Pharmacie,True,,,
+344,Pharmacie,True,,,
+345,Pharmacie,True,,,
+346,Pharmacie,False,,aucune,
+347,Pharmacie,False,,fixe,False
+348,Pharmacie,True,,,False
+349,Pharmacie,True,,,False
+350,Pharmacie,True,,,
+351,Pharmacie,True,,,
+352,Pharmacie,True,,,
+353,Pharmacie,True,,,
+354,Pharmacie,True,,,
+355,Pharmacie,True,,,
+356,Pharmacie,True,,,
+357,Pharmacie,True,,,
+358,Pharmacie,True,,,
+359,Pharmacie,True,,,False
+360,Pharmacie,False,,aucune,False
+361,Pharmacie,True,,,
+362,Pharmacie,True,,,
+363,Bureau de poste,False,,aucune,False
+364,Mairie,,,,
+365,Mairie,True,,,True
+366,Mairie,True,,,False
+367,Mairie,False,,fixe,
+368,Mairie,True,,,True
+369,Mairie,True,,,False
+370,Bureau de poste,True,,,False
+371,Bureau de poste,,,,False
+372,Bureau de poste,False,,fixe,False
+373,Bureau de poste,False,,amovible,False
+374,Bureau de poste,False,,fixe,
+375,Bureau de poste,False,,amovible,False
+376,Bureau de poste,True,,,False
+377,Bureau de poste,True,,,
+378,Bureau de poste,False,,fixe,False
+379,Bureau de poste,False,,amovible,
+380,Bureau de poste,False,,aucune,
+381,Bureau de poste,False,,amovible,
+382,Bureau de poste,False,,fixe,False
+383,Bureau de poste,,,,
+384,Mairie,True,,,False
+385,Mairie,True,,,True
+386,Mairie,True,,,False
+387,Mairie,True,,,
+388,Mairie,True,,,False
+389,Mairie,True,,,
+390,Mairie,True,,,False
+391,Mairie,,,,
+392,Mairie,False,,,
+393,Mairie,False,,fixe,False
+394,Mairie,True,,,
+395,Mairie,True,,,
+396,Bureau de poste,,,,
+397,Mairie,True,,,False
+398,Mairie,False,,fixe,
+399,Mairie,True,,,
+400,Bureau de poste,False,,aucune,False
+401,Mairie,False,,aucune,False
+402,Mairie,False,,,
+403,Mairie,False,False,fixe,True
+404,Mairie,True,,,False
+405,Mairie,,,,
+406,Mairie,True,,,
+407,Mairie,True,,,False
+408,Mairie,True,,,False
+409,Mairie,False,,fixe,True
+410,Mairie,,,,
+411,Mairie,False,True,fixe,False
+412,Bureau de poste,,,,
+413,Bureau de poste,,,,
+414,Bureau de poste,True,,,
+415,Bureau de poste,True,,,False
+416,Mairie,True,,,False
+417,Mairie,True,,,False
+418,Mairie,False,,fixe,True
+419,Mairie,True,,,False
+420,Mairie,False,,fixe,False
+421,Mairie,True,,,
+422,Mairie,True,,,False
+423,Mairie,False,,,
+424,Mairie,,,,
+425,Mairie,,,,True
+426,Mairie,True,,,True
+427,Mairie,True,,,
+428,Mairie,True,,,
+429,Mairie,True,,,
+430,Mairie,True,,,
+431,Mairie,True,,,False
+432,Mairie,True,,,
+433,Mairie,True,,,True
+434,Mairie,True,,,
+435,Mairie,False,,aucune,True
+436,Mairie,True,,,False
+437,Mairie,True,,,False
+438,Mairie,,,,
+439,Mairie,True,,,
+440,Mairie,False,,aucune,True
+441,Mairie,True,,,
+442,Mairie,False,,,True
+443,Mairie,False,,fixe,
+444,Mairie,True,,,False
+445,Mairie,True,,,False
+446,Mairie,True,,,
+447,Mairie,True,,,
+448,Mairie,False,,amovible,False
+449,Bureau de poste,False,,,False

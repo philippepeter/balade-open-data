@@ -16,6 +16,7 @@ const ORDRE = [
   'commerce-partenaires', 'commerce-produits', 'commerce-solde',
   'population-prenoms', 'population-naissances', 'population-departements', 'population-meres',
   'sante-esperance', 'sante-medecins', 'sante-medicaments', 'sante-deces',
+  'solidarite-pauvrete', 'solidarite-ecart', 'solidarite-privations', 'solidarite-retraites', 'solidarite-accessibilite',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',
