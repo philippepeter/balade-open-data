@@ -7,6 +7,8 @@ const ORDRE = [
   'energie-heure-de-pointe', 'energie-origine', 'energie-hiver-ete', 'energie-solaire-eolien',
   'immobilier-plus-cher', 'immobilier-maison-appartement', 'immobilier-evolution', 'immobilier-dpe',
   'climat-plus-chaud', 'climat-jours-chauds', 'climat-gel', 'climat-pluie',
+  'croissance-richesse', 'croissance-annees', 'croissance-secteurs',
+  'prix-hausses', 'prix-cent-euros', 'prix-inflation',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

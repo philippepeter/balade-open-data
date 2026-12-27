@@ -1,0 +1,49 @@
+import type { Source } from '../src/modele.ts'
+import type { Observation } from './lecteurs.ts'
+
+const LICENCE_INSEE = 'Licence Ouverte 2.0'
+
+export const jeuInsee = (jeu: string, nom: string): Source => ({
+  nom: `Insee, ${nom}`,
+  url: `https://catalogue-donnees.insee.fr/fr/catalogue/recherche/${jeu}`,
+  licence: LICENCE_INSEE,
+})
+export const serieInsee = (id: string, nom: string): Source => ({
+  nom: `Insee, ${nom}`,
+  url: `https://www.insee.fr/fr/statistiques/serie/${id}`,
+  licence: LICENCE_INSEE,
+})
+
+/** Les observations qui ont exactement ces dimensions. */
+export const choisir = (observations: Observation[], dims: Record<string, string>) =>
+  observations.filter((o) => Object.entries(dims).every(([k, v]) => o.dims[k] === v))
+
+/** Une valeur par période, dans l'ordre. Deux valeurs pour une période : la requête est trop large. */
+export function parPeriode(observations: Observation[], quoi: string): { x: string; y: number }[] {
+  const points = observations
+    .filter((o): o is Observation & { y: number } => o.y !== null)
+    .map((o) => ({ x: o.dims.TIME_PERIOD!, y: o.y }))
+    .sort((a, b) => a.x.localeCompare(b.x))
+  if (!points.length) throw new Error(`${quoi} : aucune valeur`)
+  if (new Set(points.map((p) => p.x)).size !== points.length) throw new Error(`${quoi} : plusieurs valeurs pour une même période`)
+  return points
+}
+
+/** Sections de la nomenclature d'activités, en mots courants. */
+export const SECTEURS: Record<string, string> = {
+  A: 'Agriculture', B: 'Énergie, eau et mines', C: 'Industrie', D: 'Énergie, eau et mines', E: 'Énergie, eau et mines', F: 'Construction',
+  G: 'Commerce', H: 'Transports et livraison', I: 'Hôtels et restaurants', J: 'Information et communication', K: 'Banque et assurance', L: 'Immobilier',
+  M: 'Conseil, sciences et technique', N: 'Services aux entreprises', O: 'Administration et défense', P: 'Enseignement', Q: 'Santé et action sociale',
+  R: 'Arts et loisirs', S: 'Autres services', T: 'Emplois à domicile',
+}
+/** Total par secteur, du plus grand au plus petit. */
+export function parSecteur(observations: Observation[], attendus: string[]): { x: string; y: number }[] {
+  const manque = attendus.filter((c) => !observations.some((o) => o.dims.ACTIVITY === c && o.y !== null))
+  if (manque.length) throw new Error(`secteurs absents : ${manque.join(', ')}`)
+  const totaux = new Map<string, number>()
+  for (const { dims, y } of observations) {
+    const nom = SECTEURS[dims.ACTIVITY!]
+    if (nom && y !== null) totaux.set(nom, (totaux.get(nom) ?? 0) + y)
+  }
+  return [...totaux].map(([x, y]) => ({ x, y })).sort((a, b) => b.y - a.y)
+}

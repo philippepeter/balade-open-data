@@ -13,7 +13,7 @@ export interface Source {
   licence: string
 }
 
-export type ThemePret = 'energie' | 'immobilier' | 'climat'
+export type ThemePret = 'energie' | 'immobilier' | 'climat' | 'croissance' | 'prix'
 
 export interface Question {
   id: string

@@ -7,43 +7,63 @@ export interface Chiffre {
   detail: string
 }
 
-export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {
-  const q = (id: string) => {
-    const trouvee = questions.find((x) => x.id === id)
-    if (!trouvee) throw new Error(`question ${id} absente`)
-    return trouvee
-  }
-  const points = (id: string, filtre: (p: Point) => boolean = () => true) => q(id).points.filter(filtre)
+type Trouver = (id: string) => Question
 
-  if (theme === 'energie') {
-    const annee = q('energie-origine').periode.fin
-    const premiere = points('energie-origine')[0]!
-    const pointe = Math.max(...points('energie-heure-de-pointe').map((p) => p.y ?? 0))
-    const renouvelables = points('energie-solaire-eolien', (p) => p.x === annee).reduce((s, p) => s + (p.y ?? 0), 0)
+const premier = (q: Question) => q.points[0]!
+const dernier = (q: Question, serie?: string) => q.points.filter((p) => serie === undefined || p.serie === serie).at(-1)!
+const somme = (points: Point[]) => points.reduce((s, p) => s + (p.y ?? 0), 0)
+
+const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
+  energie: (q) => {
+    const origine = q('energie-origine')
+    const annee = origine.periode.fin
+    const pointe = Math.max(...q('energie-heure-de-pointe').points.map((p) => p.y ?? 0))
     return [
-      { valeur: nombre(premiere.y, '%'), nom: `de l'électricité vient de la filière ${premiere.x.toLowerCase()}`, detail: `en ${annee}` },
-      { valeur: nombre(renouvelables, '%'), nom: "vient du soleil et du vent", detail: `en ${annee}` },
+      { valeur: nombre(premier(origine).y, '%'), nom: `de l'électricité vient de la filière ${premier(origine).x.toLowerCase()}`, detail: `en ${annee}` },
+      { valeur: nombre(somme(q('energie-solaire-eolien').points.filter((p) => p.x === annee)), '%'), nom: 'vient du soleil et du vent', detail: `en ${annee}` },
       { valeur: nombre(pointe / 1000, 'GW', 1), nom: "appelés à l'heure la plus chargée", detail: `moyenne ${annee}` },
     ]
-  }
-
-  if (theme === 'immobilier') {
-    const national = points('immobilier-evolution', (p) => p.territoire === 'France').at(-1)!
-    const [cher] = points('immobilier-plus-cher')
-    const passoires = points('immobilier-dpe', (p) => p.x === 'F' || p.x === 'G').reduce((s, p) => s + (p.y ?? 0), 0)
+  },
+  immobilier: (q) => {
+    const national = q('immobilier-evolution').points.filter((p) => p.territoire === 'France').at(-1)!
+    const cher = premier(q('immobilier-plus-cher'))
     const { debut, fin } = q('immobilier-plus-cher').periode
     return [
       { valeur: nombre(national.y, '€'), nom: 'le mètre carré en France', detail: lirePeriode(national.x) },
-      { valeur: nombre(cher!.y, '€'), nom: `le mètre carré, département de ${cher!.x}`, detail: `de ${debut.slice(0, 4)} à ${fin.slice(0, 4)}` },
-      { valeur: nombre(passoires, '%', 1), nom: 'des logements diagnostiqués sont classés F ou G', detail: 'depuis juillet 2021' },
+      { valeur: nombre(cher.y, '€'), nom: `le mètre carré, département de ${cher.x}`, detail: `de ${debut.slice(0, 4)} à ${fin.slice(0, 4)}` },
+      { valeur: nombre(somme(q('immobilier-dpe').points.filter((p) => p.x === 'F' || p.x === 'G')), '%', 1), nom: 'des logements diagnostiqués sont classés F ou G', detail: 'depuis juillet 2021' },
     ]
-  }
+  },
+  climat: (q) => {
+    const [t, c, g] = [dernier(q('climat-plus-chaud')), dernier(q('climat-jours-chauds')), dernier(q('climat-gel'))]
+    return [
+      { valeur: nombre(t.y, '°C', 1), nom: 'de température moyenne dans 12 villes', detail: `en ${t.x}` },
+      { valeur: nombre(c.y, 'jours'), nom: 'à 30 °C ou plus', detail: `en ${c.x}` },
+      { valeur: nombre(g.y, 'jours'), nom: 'de gel', detail: `en ${g.x}` },
+    ]
+  },
+  croissance: (q) => {
+    const [richesse, variation, secteur] = [dernier(q('croissance-richesse')), dernier(q('croissance-annees')), premier(q('croissance-secteurs'))]
+    return [
+      { valeur: nombre(richesse.y, '€'), nom: 'produits par habitant', detail: `en ${richesse.x}` },
+      { valeur: nombre(variation.y, '%', 1), nom: 'de croissance', detail: `en ${variation.x}` },
+      { valeur: nombre(secteur.y, '%', 1), nom: `de la richesse vient du secteur « ${secteur.x.toLowerCase()} »`, detail: `en ${q('croissance-secteurs').periode.fin}` },
+    ]
+  },
+  prix: (q) => {
+    const [mois, cent, hausse] = [dernier(q('prix-inflation')), q('prix-cent-euros'), q('prix-hausses')]
+    return [
+      { valeur: nombre(mois.y, '%', 1), nom: 'de hausse des prix en un an', detail: lirePeriode(mois.x) },
+      { valeur: nombre(premier(cent).y, '€'), nom: `pour acheter ce que 100 € achetaient en ${cent.periode.debut}`, detail: `en ${cent.periode.fin}` },
+      { valeur: nombre(premier(hausse).y, '%', 1), nom: `de hausse pour la catégorie « ${premier(hausse).x.toLowerCase()} »`, detail: `de ${hausse.periode.debut} à ${hausse.periode.fin}` },
+    ]
+  },
+}
 
-  const dernier = (id: string) => points(id).at(-1)!
-  const [t, c, g] = [dernier('climat-plus-chaud'), dernier('climat-jours-chauds'), dernier('climat-gel')]
-  return [
-    { valeur: nombre(t.y, '°C', 1), nom: 'de température moyenne dans 12 villes', detail: `en ${t.x}` },
-    { valeur: nombre(c.y, 'jours'), nom: 'à 30 °C ou plus', detail: `en ${c.x}` },
-    { valeur: nombre(g.y, 'jours'), nom: 'de gel', detail: `en ${g.x}` },
-  ]
+export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {
+  return CHIFFRES[theme]((id) => {
+    const trouvee = questions.find((x) => x.id === id)
+    if (!trouvee) throw new Error(`question ${id} absente`)
+    return trouvee
+  })
 }

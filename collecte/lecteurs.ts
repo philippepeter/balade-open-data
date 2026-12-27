@@ -3,7 +3,7 @@ import { lireNombre } from '../src/format.ts'
 import type { Valeur } from '../src/modele.ts'
 import { telecharger } from './moteur.ts'
 
-/** Une valeur et ses dimensions, quel que soit l'organisme. */
+/** Une valeur, ses dimensions et ses précisions (année des prix…), quel que soit l'organisme. */
 export interface Observation {
   dims: Record<string, string>
   y: Valeur
@@ -34,14 +34,14 @@ export const MAX_MELODI = 5000
 
 interface ReponseMelodi {
   identifier?: string
-  observations?: { dimensions: Record<string, string>; measures: Record<string, { value?: number }> }[]
+  observations?: { dimensions: Record<string, string>; measures: Record<string, { value?: number }>; attributes?: Record<string, string | null> }[]
 }
 
 export function lireMelodi(reponse: unknown): Observation[] {
   const { identifier = 'Melodi', observations = [] } = (reponse ?? {}) as ReponseMelodi
   if (observations.length >= MAX_MELODI) throw new Error(`${identifier} : réponse incomplète`)
-  return nonVide(observations, identifier).map(({ dimensions, measures }) => ({
-    dims: { ...dimensions, ...(dimensions.GEO && { GEO: dimensions.GEO.replace(/^\d{4}-/, '') }) },
+  return nonVide(observations, identifier).map(({ dimensions, measures, attributes = {} }) => ({
+    dims: { ...Object.fromEntries(Object.entries(attributes).filter((a): a is [string, string] => a[1] !== null)), ...dimensions, ...(dimensions.GEO && { GEO: dimensions.GEO.replace(/^\d{4}-/, '') }) },
     y: chiffre(Object.values(measures)[0]?.value),
   }))
 }

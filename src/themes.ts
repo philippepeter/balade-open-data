@@ -1,3 +1,5 @@
+import type { ThemePret } from './modele.ts'
+
 export interface Univers {
   id: string
   nom: string
@@ -20,7 +22,7 @@ export const UNIVERS: Univers[] = [
   { id: 'sortir', nom: 'Sortir et découvrir' },
 ]
 
-const PRETS = new Set(['energie', 'immobilier', 'climat'])
+const PRETS = new Set<string>(['energie', 'immobilier', 'climat', 'croissance', 'prix'] satisfies ThemePret[])
 
 const liste: [univers: string, id: string, nom: string, voirAussi: string[]][] = [
   ['vivre', 'population', 'Population et prénoms', ['sante', 'monde']],

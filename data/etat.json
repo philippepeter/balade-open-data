@@ -65,5 +65,23 @@
     "fichiers": [
       "pays/co2-electricite.json"
     ]
+  },
+  "croissance": {
+    "collecteLe": "2026-12-27T11:57:44.054Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/croissance-richesse.json",
+      "questions/croissance-annees.json",
+      "questions/croissance-secteurs.json"
+    ]
+  },
+  "prix": {
+    "collecteLe": "2026-12-27T11:57:44.054Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/prix-hausses.json",
+      "questions/prix-cent-euros.json",
+      "questions/prix-inflation.json"
+    ]
   }
 }
