@@ -14,6 +14,17 @@ const BORNES: Record<string, [min: number, max: number]> = {
   MW: [0, 200_000],
   jours: [0, 366],
   mm: [0, 5000],
+  '€': [0, 1_000_000],
+  'Md€': [0, 5000],
+}
+
+/** Un pourcentage n'est pas toujours une part : ceux-ci peuvent être négatifs ou dépasser 100. */
+const BORNES_QUESTION: Record<string, [min: number, max: number]> = {
+  'croissance-annees': [-25, 25],
+  'prix-hausses': [-90, 300],
+  'prix-inflation': [-5, 30],
+  'epargne-livrets': [-5, 30],
+  'argent-public-dette': [0, 250],
 }
 
 const mesures = (q: Question) => q.points.filter((p) => p.y !== null).length
@@ -23,7 +34,7 @@ function controlerQuestion(q: Question): string[] {
   const erreurs: string[] = []
   if (!q.titre.trim().endsWith('?')) erreurs.push(`${q.id} : le titre n'est pas une question`)
   if (q.points.some((p) => p.y !== null && !Number.isFinite(p.y))) erreurs.push(`${q.id} : valeur illisible`)
-  const [min, max] = BORNES[q.graphique.unite] ?? [-Infinity, Infinity]
+  const [min, max] = BORNES_QUESTION[q.id] ?? BORNES[q.graphique.unite] ?? [-Infinity, Infinity]
   const hors = q.points.find((p) => p.y !== null && (p.y < min || p.y > max))
   if (hors) erreurs.push(`${q.id} : ${hors.y} ${q.graphique.unite} est invraisemblable (${hors.x})`)
   if (!mesures(q)) erreurs.push(`${q.id} : aucune valeur`)

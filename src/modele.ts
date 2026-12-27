@@ -20,7 +20,7 @@ export interface Question {
   theme: ThemePret
   titre: string
   retenir: string
-  graphique: { type: 'courbe' | 'barres' | 'aires'; unite: string; axeX: string; /** Nombre de barres avant un saut dans le classement. */ coupure?: number }
+  graphique: { type: 'courbe' | 'barres' | 'aires'; unite: string; axeX: string; /** Nombre de barres avant un saut dans le classement. */ coupure?: number; /** Précision de la source ; sinon choisie selon la valeur. */ decimales?: number }
   points: Point[]
   source: Source
   periode: { debut: string; fin: string }

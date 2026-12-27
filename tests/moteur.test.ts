@@ -114,6 +114,17 @@ describe('réponses tronquées', () => {
     const q = { ...question('q', [{ x: 'a', y }]), graphique: { type: 'barres' as const, unite, axeX: 'X' } }
     expect((await executer([source('s', { questions: [q] })], dossier, JOUR1)).s?.statut).toBe('echec')
   })
+  test.each([
+    ['croissance-annees', -7.4, 'ok'], ['croissance-annees', -60, 'echec'], ['croissance-secteurs', -3, 'echec'],
+    ['prix-hausses', -23.4, 'ok'], ['prix-hausses', 136, 'ok'], ['argent-public-dette', 119.6, 'ok'], ['argent-public-dette', 1196, 'echec'],
+  ])('%s à %d %% : %s', async (id, y, statut) => {
+    const q = { ...question(id, [{ x: 'a', y }]), graphique: { type: 'barres' as const, unite: '%', axeX: 'X' } }
+    expect((await executer([source('s', { questions: [q] })], dossier, JOUR1)).s?.statut).toBe(statut)
+  })
+  test.each([['€', -1], ['Md€', 608_800]])('une somme invraisemblable est refusée : %s %d', async (unite, y) => {
+    const q = { ...question('q', [{ x: 'a', y }]), graphique: { type: 'barres' as const, unite, axeX: 'X' } }
+    expect((await executer([source('s', { questions: [q] })], dossier, JOUR1)).s?.statut).toBe('echec')
+  })
   test('une vraie baisse peut être acceptée à la main', async () => {
     const [avant, apres] = [{ questions: [question('q', 100)] }, { questions: [question('q', 10)] }]
     expect((await puis(avant, apres, { forcer: 's' })).statut).toBe('ok')
