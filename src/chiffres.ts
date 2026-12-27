@@ -157,6 +157,14 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(usages.points.reduce((s, p) => s + p.y!, 0), 'milliards', 1), nom: "de m³ d'eau douce prélevés dans les rivières et les nappes", detail: `en ${usages.periode.fin}` },
     ]
   },
+  nature: (q) => {
+    const [oiseaux, foret, sols] = [dernier(q('nature-oiseaux'), 'Espèces des champs'), premier(q('nature-foret')), q('nature-sols')]
+    return [
+      { valeur: nombre(oiseaux.y), nom: "pour 100 en 1990 : les oiseaux des champs dans l'Union européenne", detail: `en ${oiseaux.x}` },
+      { valeur: nombre(premier(sols).y, '%', 1), nom: `du territoire : « ${premier(sols).x.toLowerCase()} »`, detail: `en ${sols.periode.fin}` },
+      { valeur: nombre(foret.y, '%'), nom: `de forêt, département de ${foret.x}`, detail: `en ${q('nature-foret').periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

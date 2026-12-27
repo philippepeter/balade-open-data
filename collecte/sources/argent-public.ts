@@ -3,7 +3,7 @@ import type { Question } from '../../src/modele.ts'
 import { choisirFichier, lireIrcom, type Impot } from '../ircom.ts'
 import { bdm, eurostat, serie, type Observation, type SerieBdm } from '../lecteurs.ts'
 import { telecharger, type Collecteur } from '../moteur.ts'
-import { choisir, exigerDepartements, nomDepartement, serieInsee } from '../organismes.ts'
+import { choisir, exigerDepartements, nomDepartement, serieInsee, jeuEurostat } from '../organismes.ts'
 import { arrondir, extremes, maximum, pleins } from '../phrases.ts'
 
 const DETTE = '010777608'
@@ -63,7 +63,7 @@ export function construireArgentPublic(dette: SerieBdm, depenses: Observation[],
       retenir: `En ${annee}, sur 100 € dépensés, ${citer(parts[0]!)} et ${citer(parts[1]!)}.`,
       graphique: { type: 'barres', unite: '%', axeX: 'Domaine', decimales: 1 },
       points: parts,
-      source: { nom: 'Eurostat, dépenses des administrations publiques par fonction', url: 'https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=fr', licence: 'réutilisation libre avec mention de la source' },
+      source: jeuEurostat('gov_10a_exp', 'dépenses des administrations publiques par fonction'),
       periode: { debut: annee, fin: annee },
       limite: "Dépenses de l'État, des collectivités et de la Sécurité sociale. Les intérêts de la dette sont comptés avec l'administration.",
     },

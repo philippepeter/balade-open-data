@@ -19,6 +19,9 @@ export function reperesTemps(xs: string[], largeur: number): string[] {
   return debuts.filter((_, i) => i % Math.ceil(debuts.length / max) === 0)
 }
 
+/** Nom d'un repère sous l'axe : l'année d'une date, l'heure ronde, ou le mot entier. */
+export const nommerRepere = (x: string) => (/^\d\d:\d\d$/.test(x) ? `${Number(x.slice(0, 2))} h` : /^\d{4}-/.test(x) ? x.slice(0, 4) : x)
+
 /** Axes dont les noms sont trop longs pour tenir sous des colonnes. */
 const HORIZONTALES = new Set(['Filière', 'Département', 'Ville', 'Type de logement', 'Secteur', 'Catégorie', 'Statut', 'Domaine', 'Pays', 'Famille de produits', 'Décennie', 'Cause', 'Famille de médicaments', 'Privation', 'Lieu', 'Milieu', 'Discipline', 'Usage', 'Embarcation', 'Occupation', 'Espèce', 'Catastrophe', 'Culture', 'Aliment'])
 export const estHorizontal = (g: Question['graphique']) => g.type === 'barres' && HORIZONTALES.has(g.axeX)

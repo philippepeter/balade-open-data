@@ -1,7 +1,7 @@
 import * as Plot from '@observablehq/plot'
 import { lirePeriode, lireValeur, nombre, precision } from '../format.ts'
 import type { Point, Question } from '../modele.ts'
-import { estHorizontal, HAUTEUR_GROUPE, HAUTEUR_LIGNE, reperesTemps, seriesDe } from '../reperes.ts'
+import { estHorizontal, HAUTEUR_GROUPE, HAUTEUR_LIGNE, nommerRepere, reperesTemps, seriesDe } from '../reperes.ts'
 
 const CALME = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -70,7 +70,6 @@ export function courbe(toutes: (Omit<Ligne, 'y'> & { y: number | null })[], { la
   })
   const fins = [...Map.groupBy(lignes, (l) => l.serie).values()].map((s) => s.at(-1)!)
   const bornes = nombres ? [Math.min(...toutes.map((l) => l.x as number)), Math.max(...toutes.map((l) => l.x as number))] : []
-  const heures = xs.every((x) => /^\d\d:\d\d$/.test(String(x)))
   return Plot.plot({
     width: largeur,
     height: Math.max(300, Math.min(420, largeur * 0.5)),
@@ -81,7 +80,7 @@ export function courbe(toutes: (Omit<Ligne, 'y'> & { y: number | null })[], { la
     ariaLabel: description,
     x: nombres
       ? { type: 'linear', domain: bornes, label: null, tickFormat: (d: number) => String(d), ticks: reperesTemps(Array.from({ length: bornes[1]! - bornes[0]! + 1 }, (_, i) => String(bornes[0]! + i)), largeur).map(Number) }
-      : { type: 'point', domain: xs, label: null, ticks: reperesTemps(xs.map(String), largeur), tickFormat: (d: string) => (heures ? `${Number(d.slice(0, 2))} h` : d.slice(0, 4)) },
+      : { type: 'point', domain: xs, label: null, ticks: reperesTemps(xs.map(String), largeur), tickFormat: nommerRepere },
     y: { label: unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true },
     marks: [
       Plot.gridY({ stroke: 'var(--grille)', strokeOpacity: 1, ticks: 5 }),

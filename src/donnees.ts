@@ -20,6 +20,7 @@ const ORDRE = [
   'education-bac', 'education-generation', 'education-milieu', 'education-public-prive',
   'superieur-etudiants', 'superieur-villes', 'superieur-pays', 'superieur-theses',
   'eau-robinet', 'eau-robinet-departements', 'eau-usages', 'eau-baignade', 'eau-sauvetages', 'eau-secourus',
+  'nature-sols', 'nature-terres', 'nature-foret', 'nature-oiseaux', 'nature-hirondelles', 'nature-especes',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

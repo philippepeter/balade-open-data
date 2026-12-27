@@ -16,6 +16,12 @@ export const serieInsee = (id: string, nom: string): Source => ({
   licence: LICENCE_INSEE,
 })
 
+export const jeuEurostat = (jeu: string, nom: string): Source => ({
+  nom: `Eurostat, ${nom}`,
+  url: `https://ec.europa.eu/eurostat/databrowser/view/${jeu}/default/table?lang=fr`,
+  licence: 'réutilisation libre avec mention de la source',
+})
+
 export const POPULATION = jeuInsee('DS_ESTIMATION_POPULATION', 'estimations de population')
 
 /** Les observations qui ont exactement ces dimensions. */

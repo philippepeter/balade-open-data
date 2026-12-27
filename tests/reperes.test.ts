@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { reperesTemps } from '../src/reperes.ts'
+import { nommerRepere, reperesTemps } from '../src/reperes.ts'
 
 const mois = Array.from({ length: 322 }, (_, i) => `${2000 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`)
 const trimestres = Array.from({ length: 124 }, (_, i) => `${1995 + Math.floor((i + 3) / 4)}-T${((i + 3) % 4) + 1}`)
@@ -32,4 +32,7 @@ test('des années seules donnent des repères ronds', () => {
   expect(reperesTemps(annees(1957, 2025), 900)).toEqual(['1960', '1970', '1980', '1990', '2000', '2010', '2020'])
   expect(reperesTemps(annees(1957, 2025), 360)).toEqual(['1960', '1980', '2000', '2020'])
   expect(reperesTemps(annees(2023, 2025), 900)).toEqual(['2023', '2024', '2025'])
+})
+test('un repère se lit en entier, sauf une date réduite à son année', () => {
+  expect(['2021-07', '2021-T3', '2021', '06:00', 'Septembre'].map(nommerRepere)).toEqual(['2021', '2021', '2021', '6 h', 'Septembre'])
 })
