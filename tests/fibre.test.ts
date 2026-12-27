@@ -24,6 +24,10 @@ test('une grande ville ferme par étapes', () => {
   expect(fichiers['fibre/75']!.communes['75056']).toMatchObject({ nom: 'Paris', debut: '2028', fermeture: '2030' })
 })
 const zone = (commune: string, locaux: number, fibre: number, fin: string): Zone => ({ commune, nom: 'Essai', departement: '01', locaux, fibre, fermetures: Object.fromEntries(['2027', '2028', '2029'].map((a) => [a, a >= fin ? locaux : 0])) })
+test('un nombre de locaux raccordables inconnu le reste', () => {
+  const essai = regrouperFibre({ ...zones, zones: [...zones.zones, zone('01999', 100, 90, '2029'), { ...zone('01999', 40, 0, '2029'), fibre: null }] })['fibre/01']!
+  expect(essai.communes['01999']).toMatchObject({ locaux: 140, fibre: null })
+})
 test('deux moitiés aux dates différentes, et trop de fibre', () => {
   const essai = regrouperFibre({ ...zones, zones: [...zones.zones, zone('01999', 100, 90, '2027'), zone('01999', 50, 80, '2029'), zone('01998', 0, 0, '2027')] })['fibre/01']!
   expect(essai.communes['01999']).toEqual({ nom: 'Essai', locaux: 150, fibre: 150, debut: '2027', fermeture: '2029' })
@@ -35,6 +39,12 @@ test('la phrase', () => {
   expect(dire({})).toBe("Au 2e trimestre 2026, 97 % des 1 000 logements et locaux de la commune peuvent être raccordés à la fibre. La fermeture du réseau en cuivre, celui du téléphone fixe et de l'ADSL, y est prévue en 2028.")
   expect(dire({ debut: '2027' })).toContain('y est prévue par étapes, de 2027 à 2028.')
   expect(dire({ fermeture: '2025' })).toContain('y était prévue en 2025 au plus tard.')
+  // Les fermetures de l'année ont pu avoir lieu dès janvier.
+  expect(dire({ fermeture: '2026' })).toContain("y est programmée pour 2026 : elle a peut-être déjà eu lieu.")
+  expect(dire({ debut: '2025', fermeture: '2026' })).toContain("y est programmée pour 2026 : elle a peut-être déjà eu lieu.")
+  expect(dire({ debut: '2026', fermeture: '2030' })).toContain('y est programmée par étapes, de 2026 à 2030 : elle a peut-être déjà commencé.')
+  expect(dire({ debut: '2025', fermeture: '2030' })).toContain('y est programmée par étapes, de 2025 à 2030 : elle a peut-être déjà commencé.')
+  expect(dire({ fibre: null })).toContain("la part des 1 000 logements et locaux de la commune raccordables à la fibre n'est pas disponible.")
   expect(dire({ fermeture: null })).toContain("n'est pas connue")
 })
 test('jamais 100 % s’il manque un local, ni 0 % s’il y en a un', () => {

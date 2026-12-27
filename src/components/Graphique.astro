@@ -2,14 +2,14 @@
 import { collecteQuestion } from '../donnees.ts'
 import { lireDate, lireIntervalle, lirePeriode, lireValeur, typo } from '../format.ts'
 import type { Question } from '../modele.ts'
-import { hauteurBarres, seriesDe } from '../reperes.ts'
+import { hauteurBarres, LARGEURS, seriesDe } from '../reperes.ts'
 
 interface Props { q: Question }
 const { q } = Astro.props
 const territoires = [...new Set(q.points.map((p) => p.territoire).filter((t) => t !== undefined))]
 const series = seriesDe(q.points)
 const visibles = territoires.length ? q.points.filter((p) => p.territoire === territoires[0]) : q.points
-const hauteur = hauteurBarres(q.graphique, visibles)
+const [etroite, large] = [LARGEURS.etroite, LARGEURS.large].map((l) => hauteurBarres(q.graphique, visibles, l))
 const { id, titre, graphique, points } = q
 ---
 <figure class="graphique" data-graphique aria-label={titre}>
@@ -23,7 +23,7 @@ const { id, titre, graphique, points } = q
     <ul class="legende">{series.map((s, i) => <li><i style={`--c:var(--serie-${i + 1})`}></i>{s}</li>)}</ul>
   )}
   {graphique.mesure && <p class="mesure">{typo(graphique.mesure)}</p>}
-  <div class="toile" data-toile style={hauteur && `min-height:${hauteur}px`}></div>
+  <div class="toile" data-toile style={large && `--etroite:${etroite}px;--large:${large}px`}></div>
   <details>
     <summary>Voir les chiffres</summary>
     <div class="tableau" tabindex="0" role="region" aria-label={`Chiffres : ${titre}`}>

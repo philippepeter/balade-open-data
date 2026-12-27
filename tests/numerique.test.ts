@@ -8,7 +8,7 @@ import { lisible, verifier } from './outils/economie.ts'
 import { europe, extrait, feuille, flux } from './outils/circuler.ts'
 
 const sources: SourcesNumerique = {
-  fibre: lireFeuilles(extrait('fibre.xlsx'), ['FttH', 'Couverture', 'Départements']),
+  fibre: lireFeuilles(extrait('fibre.xlsx'), ['FttH', 'Couverture', 'Départements', 'Fermeture du cuivre']),
   zones: await lireZones(flux(extrait('zones.csv'), 1000)),
   mobile: lireMobile(extrait('mobile.xlsx')), enquete: '2026',
   usages: europe('usages.json'), jamais: europe('jamais.json'), annuel: feuille('observatoire.xlsx', 'Open Data'), alertes: lireAlertes(extrait('alertes.csv')),
@@ -49,10 +49,24 @@ test('la fermeture du cuivre s’additionne et finit à 100', () => {
   const y = q.points.map((p) => p.y!)
   expect(y).toEqual([...y].sort((a, b) => a - b))
   expect(y.at(-1)).toBe(100)
-  expect(q.retenir).toContain('prévu')
+  expect(lisible(q.retenir)).toContain('Au 3e trimestre 2026, il est déjà fermé pour 2,5 % des logements et des locaux.')
+  expect(lisible(q.retenir)).toMatch(/Il est prévu de le fermer pour (.* fin 20\d\d et pour )?100 % fin 2030/)
+  expect(q.retenir).not.toContain('fin 2026')
+  expect(q.limite).toContain('dès ses premiers mois')
   expect(q.limite).toContain('peut changer')
   const recul = sources.zones.zones.map((z) => ({ ...z, fermetures: { ...z.fermetures, 2029: 0 } }))
   expect(() => construire({ zones: { ...sources.zones, zones: recul } })).toThrow('cuivre : le cumul baisse en 2029')
+})
+
+const zonesDe = (...lignes: string[]) => lireZones(flux(Buffer.from(['insee_com,com_lib,insee_dep,locaux_arcep,locaux_ftth,ferm_cu25,ferm_cu26,ferm_cu27,ferm_cu28,ferm_cu29,ferm_cu30,trimestre', ...lignes].join('\n'))))
+test('une case vide n’est un zéro que pour une fermeture à venir', async () => {
+  const { zones } = await zonesDe('44224,La Grigonnais,44,40,,,,,,,40,2026 T2')
+  expect(zones[0]).toMatchObject({ locaux: 40, fibre: null, fermetures: { 2025: 0, 2029: 0, 2030: 40 } })
+})
+test('une case illisible arrête la collecte', async () => {
+  await expect(zonesDe('15001,Allanche,15,900,n.d.,0,0,0,0,0,900,2026 T2')).rejects.toThrow('locaux_ftth')
+  await expect(zonesDe('15001,Allanche,15,,800,0,0,0,0,0,900,2026 T2')).rejects.toThrow('locaux_arcep')
+  await expect(zonesDe('15001,Allanche,15,900,800,0,0,0,0,0,,2026 T2')).rejects.toThrow('ferm_cu30')
 })
 
 test('l’enquête mobile, une mesure par lieu', () => {

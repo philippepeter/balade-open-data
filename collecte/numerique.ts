@@ -13,8 +13,8 @@ export interface Zone {
   nom: string
   departement: string
   locaux: number
-  /** Locaux raccordables à la fibre. */
-  fibre: number
+  /** Locaux raccordables à la fibre ; null quand la case est vide. */
+  fibre: number | null
   /** Locaux où le cuivre sera fermé à la fin de l'année, en cumul. */
   fermetures: Record<string, number>
 }
@@ -32,9 +32,20 @@ export async function lireZones(flux: AsyncIterable<Uint8Array>): Promise<Zones>
   const zones: Zone[] = []
   for await (const l of lignesCsv(flux, { colonnes, quoi })) {
     trimestres.add(l.trimestre!)
-    // Une case vide veut dire qu'aucun local n'est encore concerné.
-    const lire = (c: string) => lireNombre(l[c]) ?? 0
-    zones.push({ commune: l.insee_com!, nom: l.com_lib!, departement: l.insee_dep!, locaux: lire('locaux_arcep'), fibre: lire('locaux_ftth'), fermetures: Object.fromEntries(FERMETURES.map((a) => [a, lire(colonne(a))])) })
+    const lire = (c: string) => {
+      const n = lireNombre(l[c])
+      if (n === null && l[c]!.trim()) throw new Error(`${quoi} : case ${c} illisible, « ${l[c]} »`)
+      return n
+    }
+    const exiger = (c: string) => {
+      const n = lire(c)
+      if (n === null) throw new Error(`${quoi} : case ${c} vide pour ${l.com_lib}`)
+      return n
+    }
+    const derniere = FERMETURES.at(-1)!
+    // Avant la dernière année, une case vide veut dire qu'aucun local n'est encore concerné.
+    const fermetures = Object.fromEntries(FERMETURES.map((a) => [a, a === derniere ? exiger(colonne(a)) : (lire(colonne(a)) ?? 0)]))
+    zones.push({ commune: l.insee_com!, nom: l.com_lib!, departement: l.insee_dep!, locaux: exiger('locaux_arcep'), fibre: lire('locaux_ftth'), fermetures })
   }
   const trimestre = /^(\d{4}) (T[1-4])$/.exec([...trimestres].join())
   if (!trimestre) throw new Error(`${quoi} : trimestre « ${[...trimestres].join()} » illisible`)

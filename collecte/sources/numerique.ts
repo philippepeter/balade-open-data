@@ -16,7 +16,7 @@ const RANGS = 10
 const MESURES_MIN = 1000
 const [DEPLOIEMENT, CUIVRE, OBSERVATOIRE, ALERTES] = ['547d8d7ac751df405d090fcb', '691dba38a5d5e13a5f63418f', '571f335288ee3815cba19f12', '6a30f124aa508ab03a31ff2e']
 
-const FEUILLES = ['FttH', 'Couverture', 'Départements']
+const FEUILLES = ['FttH', 'Couverture', 'Départements', 'Fermeture du cuivre']
 /** Lieu de l'enquête, nom sur le graphique, puis dans une phrase. */
 const LIEUX: [cle: string, nom: string, ou: string][] = [
   ['Zones denses, outdoor', 'Grandes villes', 'dans les grandes villes'],
@@ -35,7 +35,7 @@ const ACTIVITES: Record<string, string> = {
 const THEMES: [theme: string, nom: string][] = [['Usurpation de numéro', 'Numéro usurpé'], ['Démarchage téléphonique / abusif', 'Démarchage']]
 
 export interface SourcesNumerique {
-  /** Les feuilles « FttH », « Couverture » et « Départements » de l'observatoire. */
+  /** Les feuilles « FttH », « Couverture », « Départements » et « Fermeture du cuivre » de l'observatoire. */
   fibre: Record<string, Tableau>
   zones: Zones
   mobile: Mobile
@@ -86,9 +86,12 @@ export function construireNumerique({ fibre, zones: { zones, trimestre }, mobile
   const cumul = FERMETURES.map((x) => ({ x, y: (100 * somme((z) => z.fermetures[x]!)) / tousLocaux }))
   const recul = cumul.find((p, i) => i > 0 && p.y < cumul[i - 1]!.y)
   if (recul) throw new Error(`cuivre : le cumul baisse en ${recul.x}`)
-  const courante = cumul.find((p) => p.x === trimestre.slice(0, 4))
-  const moitie = cumul.find((p) => p.y >= 50)
-  if (!courante || !moitie) throw new Error('cuivre : le plan de fermeture a changé')
+  const ferme = plein(serieTrimestrielle(fibre['Fermeture du cuivre']!, 'France entière', 'Taux de locaux dans les communes fermées techniquement au réseau cuivre').at(-1), 'cuivre')
+  const avenir = cumul.filter((p) => p.x > ferme.x.slice(0, 4))
+  const moitie = avenir.find((p) => p.y >= 50)
+  if (!moitie) throw new Error('cuivre : le plan de fermeture a changé')
+
+  const fin = cumul.at(-1)!
 
   const lieux = LIEUX.map(([cle, x, ou]) => {
     const y = mobile.lieux[cle]
@@ -154,12 +157,13 @@ export function construireNumerique({ fibre, zones: { zones, trimestre }, mobile
       ...commun,
       id: 'numerique-cuivre',
       titre: "Quand le vieux réseau téléphonique s'arrête-t-il ?",
-      retenir: `Le réseau en cuivre, celui du téléphone fixe et de l'ADSL, s'arrête par étapes. Fermeture prévue : ${nombre(courante.y, '%', 1)} des logements et des locaux fin ${courante.x}, ${nombre(moitie.y, '%', 1)} fin ${moitie.x} et ${nombre(cumul.at(-1)!.y, '%')} fin ${cumul.at(-1)!.x}.`,
+      retenir: `Le réseau en cuivre, celui du téléphone fixe et de l'ADSL, s'arrête par étapes. Au ${lirePeriode(ferme.x)}, il est déjà fermé pour ${nombre(100 * ferme.y, '%', 1)} des logements et des locaux. Il est prévu de le fermer pour ${moitie.x === fin.x ? '' : `${nombre(moitie.y, '%', 1)} fin ${moitie.x} et pour `}${nombre(fin.y, '%')} fin ${fin.x}.`,
       graphique: { type: 'barres', unite: '%', mesure: 'Logements et locaux où le cuivre sera fermé, en cumul', axeX: 'Année', decimales: 1 },
       points: cumul.map((p) => ({ x: p.x, y: arrondir(p.y, 1) })),
       source: jeuDatagouv(CUIVRE, 'Agence nationale de la cohésion des territoires, France Très Haut Débit'),
+      autreSource: DEPLOIEMENTS,
       periode: { debut: cumul[0]!.x, fin: cumul.at(-1)!.x },
-      limite: `Plan connu au ${lirePeriode(trimestre)}, d'après le calendrier d'Orange, qui peut changer. Le téléphone fixe ne disparaît pas : il passe par la fibre ou par un autre réseau, et il faut changer d'offre avant la date.`,
+      limite: `Plan connu au ${lirePeriode(trimestre)}, d'après le calendrier d'Orange, qui peut changer. Les fermetures d'une année peuvent avoir lieu dès ses premiers mois. Le téléphone fixe ne disparaît pas : il passe par la fibre ou par un autre réseau, et il faut changer d'offre avant la date.`,
     },
     {
       ...commun,

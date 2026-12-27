@@ -87,7 +87,8 @@ button, select, input { font: inherit; color: inherit; }
 .pied { margin-top: 6rem; padding-block: 2rem 3rem; border-top: 2px solid var(--trait); }
 
 .graphique { background: var(--surface); padding: 1.1rem 1.1rem 0.9rem; border-radius: 4px; min-width: 0; }
-.graphique .toile { min-height: 300px; position: relative; }
+.graphique .toile { min-height: var(--etroite, 300px); position: relative; }
+@media (min-width: 30rem) { .graphique .toile { min-height: var(--large, 300px); } }
 .graphique svg { display: block; max-width: 100%; height: auto; overflow: visible; font-family: inherit; }
 .graphique .mesure { margin-bottom: 0.7rem; font-size: 0.95rem; }
 .graphique .legende { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-bottom: 0.7rem; font-size: 0.95rem; }

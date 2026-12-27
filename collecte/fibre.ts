@@ -18,9 +18,10 @@ export function regrouperFibre({ trimestre, zones }: Zones): Record<string, Comm
     // Les locaux sont des estimations, avec des décimales.
     const fermeture = total > 0 ? (annees.find((a) => ferme(a) > total - 0.5) ?? null) : null
     const locaux = Math.round(total)
+    const fibre = lignes.some((z) => z.fibre === null) ? null : Math.min(locaux, Math.round(somme((z) => z.fibre!)))
     const { communes } = (fichiers[`fibre/${departement}`] ??= { departement: nomComplet, trimestre, communes: {} })
     // Quelques communes ont plus de locaux raccordables que de locaux estimés.
-    communes[code] = { nom, locaux, fibre: Math.min(locaux, Math.round(somme((z) => z.fibre))), ...(debut && debut !== fermeture && { debut }), fermeture }
+    communes[code] = { nom, locaux, fibre, ...(debut && debut !== fermeture && { debut }), fermeture }
   }
   exigerDepartements(Object.values(fichiers).map((f) => f.departement), 'fibre par commune')
   return fichiers

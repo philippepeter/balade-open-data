@@ -35,12 +35,32 @@ export const estHorizontal = (g: Question['graphique']) => g.type === 'barres' &
 
 export const seriesDe = (points: Point[]) => [...new Set(points.map((p) => p.serie).filter((s) => s !== undefined))]
 
-export const HAUTEUR_LIGNE = 32
-export const HAUTEUR_GROUPE = 54
+const HAUTEUR_LIGNE = 32
+const HAUTEUR_GROUPE = 54
+/** Largeur d'un graphique sur un téléphone de 360 px, et sur un ordinateur. */
+export const LARGEURS = { etroite: 284, large: 700 }
+
+const largeurDe = (mot: string) => [...mot].reduce((l, c) => l + (c === '–' ? 14 : /\p{Lu}/u.test(c) ? 8.8 : 6.6), 0)
+/** Nombre de lignes qu'un nom occupera, coupé entre ses mots. */
+function lignesDe(nom: string, place: number): number {
+  let [lignes, reste] = [1, 0]
+  for (const mot of nom.split(/(?<=[ -])/)) {
+    if (reste && reste + largeurDe(mot.trimEnd()) > place) [lignes, reste] = [lignes + 1, 0]
+    reste += largeurDe(mot)
+  }
+  return lignes
+}
+
+/** Place des noms à gauche, et hauteur d'une barre : elles s'écartent quand un nom occupe trois lignes. */
+export function tailleBarres(noms: string[], largeur: number, groupe: boolean): { marge: number; hauteur: number } {
+  const marge = Math.min(largeur * 0.43, 26 + 7.2 * Math.max(...noms.map((n) => n.length)))
+  const lignes = Math.max(...noms.map((n) => lignesDe(n, marge - 14)))
+  return { marge, hauteur: groupe ? HAUTEUR_GROUPE : Math.max(HAUTEUR_LIGNE, 4 + 14 * lignes) }
+}
 
 /** Hauteur à réserver avant le dessin, pour que la page ne bouge pas. */
-export function hauteurBarres(g: Question['graphique'], points: Point[]): number | undefined {
+export function hauteurBarres(g: Question['graphique'], points: Point[], largeur: number): number | undefined {
   if (!estHorizontal(g)) return undefined
-  const lignes = new Set(points.map((p) => p.x)).size + (g.coupure ? 1 : 0)
-  return 24 + lignes * (seriesDe(points).length > 1 ? HAUTEUR_GROUPE : HAUTEUR_LIGNE)
+  const noms = [...new Set(points.map((p) => p.x))]
+  return 24 + (noms.length + (g.coupure ? 1 : 0)) * tailleBarres(noms, largeur, seriesDe(points).length > 1).hauteur
 }

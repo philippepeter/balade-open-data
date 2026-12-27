@@ -214,6 +214,19 @@ test('les noms des barres ne se chevauchent pas et restent à gauche des barres'
   }
 })
 
+test('la place d’un graphique est réservée avant son dessin', async ({ page }, { project }) => {
+  if (project.name === 'mobile') await page.setViewportSize({ width: 360, height: 800 })
+  for (const theme of PAR_THEME.keys()) {
+    await page.goto(`theme/${theme}/`)
+    await expect(page.locator('[data-graphique] svg').first()).toBeVisible()
+    const sauts = await page.locator('[data-toile][style]').evaluateAll((toiles) => toiles.flatMap((t) => {
+      const saut = t.querySelector('svg')!.getBoundingClientRect().height - parseFloat(getComputedStyle(t).minHeight)
+      return saut > 1 ? [`${t.closest('figure')!.getAttribute('aria-label')} : ${Math.round(saut)}`] : []
+    }))
+    expect(sauts, theme).toEqual([])
+  }
+})
+
 test('une comparaison se retrouve par son adresse', async ({ page }) => {
   await page.goto('comparer/')
   await expect(page.locator('[data-toile] svg')).toBeVisible()
