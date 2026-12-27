@@ -343,5 +343,19 @@
       "questions/transports-train.json",
       "questions/transports-avion.json"
     ]
+  },
+  "numerique": {
+    "collecteLe": "2026-12-27T17:35:01.564Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/numerique-fibre.json",
+      "questions/numerique-fibre-departements.json",
+      "questions/numerique-cuivre.json",
+      "questions/numerique-mobile.json",
+      "questions/numerique-trains.json",
+      "questions/numerique-usages.json",
+      "questions/numerique-sms.json",
+      "questions/numerique-arnaques.json"
+    ]
   }
 }

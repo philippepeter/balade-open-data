@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
 import { choisirAccidents, compterAccidents, type Accidents } from '../collecte/accidents.ts'
 import { compterAvions } from '../collecte/avions.ts'
-import { choisirMois, compterCovoiturages, type Covoiturages } from '../collecte/covoiturage.ts'
-import { lignesCsv } from '../collecte/datagouv.ts'
+import { compterCovoiturages, MOTIF_MOIS, type Covoiturages } from '../collecte/covoiturage.ts'
+import { choisirDernier, lignesCsv } from '../collecte/datagouv.ts'
 import { habitantsParDepartement } from '../collecte/organismes.ts'
 import { construireTransports, type SourcesTransports } from '../collecte/sources/transports.ts'
 import { chiffresCles } from '../src/chiffres.ts'
@@ -91,7 +91,7 @@ test('les covoiturages, un trajet compté une fois', async () => {
 })
 test('le dernier mois, sans ses variantes', () => {
   const jeu = { resources: ['2025-12-sans-covoit-idfm.csv', '2025-12.csv', '2025-11.csv'].map((title) => ({ title, url: `https://exemple/${title}` })) }
-  expect(choisirMois(jeu)).toBe('https://exemple/2025-12.csv')
+  expect(choisirDernier(jeu, MOTIF_MOIS, 'covoiturage')).toBe('https://exemple/2025-12.csv')
 })
 test('où l’on covoiture, rapporté à la population', () => {
   const q = question('transports-covoiturage')

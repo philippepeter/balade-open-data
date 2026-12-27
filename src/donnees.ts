@@ -25,6 +25,7 @@ const ORDRE = [
   'risques-catastrophes', 'risques-air', 'risques-chaleur', 'risques-gaz', 'risques-dechets',
   'agriculture-bio', 'agriculture-bio-evolution', 'agriculture-cultures', 'agriculture-vaches', 'agriculture-pesticides', 'agriculture-empreinte',
   'transports-heures', 'transports-morts', 'transports-victimes', 'transports-covoiturage', 'transports-voitures', 'transports-carburants', 'transports-train', 'transports-avion',
+  'numerique-fibre', 'numerique-fibre-departements', 'numerique-cuivre', 'numerique-mobile', 'numerique-trains', 'numerique-usages', 'numerique-sms', 'numerique-arnaques',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

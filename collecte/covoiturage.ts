@@ -1,5 +1,4 @@
-import { corps, lignesCsv } from './datagouv.ts'
-import { telecharger } from './moteur.ts'
+import { corps, dernierFichier, lignesCsv } from './datagouv.ts'
 
 const JEU = '5e8ee97c16601da4ee24ffb7'
 const QUOI = 'covoiturage'
@@ -37,15 +36,9 @@ export async function compterCovoiturages(lignes: AsyncIterable<Record<string, s
 }
 
 /** Un fichier par mois. Certains mois ont des variantes, au titre plus long. */
-export function choisirMois(jeu: unknown): string {
-  const { resources = [] } = (jeu ?? {}) as { resources?: { title: string; url: string }[] }
-  const mois = resources.filter((r) => /^\d{4}-\d\d\.csv$/.test(r.title)).sort((a, b) => a.title.localeCompare(b.title)).at(-1)
-  if (!mois) throw new Error(`${QUOI} : fichier introuvable`)
-  return mois.url
-}
+export const MOTIF_MOIS = /^\d{4}-\d\d\.csv$/
 
 export async function telechargerCovoiturages(): Promise<Covoiturages> {
-  const url = choisirMois(await (await telecharger(`https://www.data.gouv.fr/api/1/datasets/${JEU}/`)).json())
-  const flux = corps(await telecharger(url, { delai: DELAI }), QUOI)
+  const flux = corps(await dernierFichier(JEU, MOTIF_MOIS, QUOI, DELAI), QUOI)
   return compterCovoiturages(lignesCsv(flux, { colonnes: ['journey_id', 'journey_start_date', 'journey_start_department'], quoi: QUOI, separateur: ';' }))
 }

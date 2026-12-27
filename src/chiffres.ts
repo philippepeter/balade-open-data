@@ -192,6 +192,14 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(essence.y, '€', 2), nom: 'le litre de sans-plomb 95', detail: `en ${lirePeriode(essence.x)}` },
     ]
   },
+  numerique: (q) => {
+    const [fibre, mobile, sms] = [dernier(q('numerique-fibre')), q('numerique-mobile'), dernier(q('numerique-sms'))]
+    return [
+      { valeur: nombre(fibre.y, 'millions', 1), nom: 'de logements et de locaux raccordables à la fibre', detail: lirePeriode(fibre.x) },
+      { valeur: nombre(mobile.points.find((p) => p.x === 'Campagne')!.y, '%', 1), nom: 'des pages web se chargent en moins de 10 secondes à la campagne', detail: `en ${mobile.periode.fin}` },
+      { valeur: nombre(sms.y, 'milliards', 1), nom: 'de SMS envoyés', detail: `en ${sms.x}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

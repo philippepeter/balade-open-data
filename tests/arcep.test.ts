@@ -27,7 +27,7 @@ test('le même libellé dans deux blocs', () => {
 })
 
 test('une série par trimestre, quelle que soit son écriture', () => {
-  const total = serieTrimestrielle(feuille('fibre.xlsx', 'FttH'), 'Total des locaux raccordables')
+  const total = serieTrimestrielle(feuille('fibre.xlsx', 'FttH'), 'Total des locaux raccordables', 'France')
   expect(total).toHaveLength(59)
   expect([total[0], total.at(-1)]).toEqual([{ x: '2012-T1', y: 1_776_000 }, { x: '2026-T3', y: 43_302_000 }])
   const taux = serieTrimestrielle(feuille('fibre.xlsx', 'Couverture'), 'France entière', 'Taux de locaux éligibles au FttH')

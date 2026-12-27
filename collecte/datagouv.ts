@@ -15,6 +15,19 @@ export function choisirFichier(jeu: unknown, motif: RegExp, quoi: string): strin
   return trouves[0]!.url
 }
 
+/** Un fichier par trimestre ou par an, daté dans son titre : le plus récent. */
+export function choisirDernier(jeu: unknown, motif: RegExp, quoi: string): string {
+  const { resources = [] } = (jeu ?? {}) as { resources?: { title: string; url: string }[] }
+  const trouves = resources.filter((r) => motif.test(r.title))
+  if (!trouves.length) throw new Error(`${quoi} : fichier introuvable`)
+  return trouves.reduce((a, b) => (b.title > a.title ? b : a)).url
+}
+
+export async function dernierFichier(id: string, motif: RegExp, quoi: string, delai?: number): Promise<Response> {
+  const jeu = await (await telecharger(`https://www.data.gouv.fr/api/1/datasets/${id}/`)).json()
+  return telecharger(choisirDernier(jeu, motif, quoi), delai ? { delai } : {})
+}
+
 export async function fichierDatagouv(id: string, motif: RegExp, quoi: string, delai?: number): Promise<Response> {
   const jeu = await (await telecharger(`https://www.data.gouv.fr/api/1/datasets/${id}/`)).json()
   return telecharger(choisirFichier(jeu, motif, quoi), delai ? { delai } : {})
