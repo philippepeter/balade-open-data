@@ -103,14 +103,26 @@ const DELAI = 60_000
 interface Options {
   fetch?: typeof fetch
   pause?: number
+  attendre?: (ms: number) => Promise<unknown>
+}
+
+const ATTENTE_DEBIT = 30_000
+const ATTENTE_MAX = 60_000
+
+/** Temps à laisser passer quand un serveur limite le débit. */
+function attenteDebit(reponse: Response): number {
+  const secondes = Number(reponse.headers.get('retry-after') ?? NaN)
+  return secondes > 0 ? Math.min(1000 * secondes, ATTENTE_MAX) : ATTENTE_DEBIT
 }
 
 /** Le délai couvre aussi la lecture du corps : les gros fichiers en demandent un plus long. */
 export async function telecharger(url: string, options: Options & { delai?: number } = {}): Promise<Response> {
-  const { fetch: appeler = fetch, pause = 2000, delai = DELAI } = options
+  const { fetch: appeler = fetch, pause = 2000, delai = DELAI, attendre = (ms) => new Promise((r) => setTimeout(r, ms)) } = options
   let derniere: unknown
+  let attente = 0
   for (let essai = 1; essai <= ESSAIS; essai++) {
-    if (essai > 1) await new Promise((r) => setTimeout(r, pause * (essai - 1)))
+    if (essai > 1) await attendre(attente || pause * (essai - 1))
+    attente = 0
     let reponse: Response
     try {
       reponse = await appeler(url, { signal: AbortSignal.timeout(delai), headers: { 'user-agent': 'balade-open-data/1.0' } })
@@ -120,7 +132,8 @@ export async function telecharger(url: string, options: Options & { delai?: numb
     }
     if (reponse.ok) return reponse
     derniere = new Error(`${reponse.status} pour ${url}`)
-    if (reponse.status !== 429 && reponse.status < 500) break
+    if (reponse.status === 429) attente = attenteDebit(reponse)
+    else if (reponse.status < 500) break
   }
   throw derniere
 }

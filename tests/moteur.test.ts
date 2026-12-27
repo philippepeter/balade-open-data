@@ -148,4 +148,12 @@ describe('telecharger', () => {
     await expect(telecharger('https://example.org', { fetch: f, pause: 0 })).rejects.toThrow('404')
     expect(f).toHaveBeenCalledTimes(1)
   })
+  test.each([['2', 2000], [null, 30_000], ['3600', 60_000]])('après un 429 (Retry-After : %s), attend %i ms', async (delai, attendu) => {
+    const f = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response('', { status: 429, headers: delai ? { 'retry-after': delai } : {} }))
+      .mockResolvedValueOnce(new Response('ok'))
+    const attendre = vi.fn(async (_ms: number) => {})
+    await telecharger('https://example.org', { fetch: f, attendre })
+    expect(attendre.mock.calls).toEqual([[attendu]])
+  })
 })
