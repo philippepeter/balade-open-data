@@ -1,11 +1,15 @@
 import * as Plot from '@observablehq/plot'
-import { decimalesPour, lirePeriode, nombre } from '../format.ts'
+import { lirePeriode, nombre, precision } from '../format.ts'
 import type { Point, Question } from '../modele.ts'
+import { estHorizontal, HAUTEUR_GROUPE, HAUTEUR_LIGNE, reperesTemps, seriesDe } from '../reperes.ts'
 
 const CALME = matchMedia('(prefers-reduced-motion: reduce)')
-const HORIZONTALES = new Set(['Filière', 'Département', 'Ville', 'Type de logement'])
 
-const valeur = (v: number, unite: string) => nombre(v, unite, decimalesPour(v, unite))
+type Mesure = { unite: string; decimales?: number }
+const valeur = (v: number, g: Mesure) => nombre(v, g.unite, precision(g, v))
+/** Au bout d'une barre, « €/m² » se lit « € ». */
+const etiquette = (v: number, g: Mesure) => nombre(v, g.unite.replace('/m²', ''), precision(g, v))
+const couleur = (rang: number) => `var(--serie-${rang + 1})`
 const graduation = (v: number) => nombre(v, undefined, Number.isInteger(v) ? 0 : 1)
 const style = { fontSize: '14px', color: 'var(--encre-2)', background: 'transparent' }
 const bulle = { fill: 'var(--surface)', stroke: 'var(--trait)', fontSize: 14, textPadding: 9 }
@@ -18,7 +22,7 @@ export function animer(svg: Element) {
       const l = p.getTotalLength()
       p.animate([{ strokeDasharray: `${l} ${l}`, strokeDashoffset: l }, { strokeDasharray: `${l} ${l}`, strokeDashoffset: 0 }], { duration: 1000, easing: 'cubic-bezier(.4,0,.2,1)' })
     }
-    for (const [classe, depart, origine] of [['trace-colonnes', 'scaleY(0)', '50% 100%'], ['trace-barres', 'scaleX(0)', '0 50%'], ['trace-aires', 'scaleY(0)', '50% 100%']] as const) {
+    for (const [classe, depart, origine] of [['trace-colonnes', 'scaleY(0)', '50% 100%'], ['trace-colonnes-moins', 'scaleY(0)', '50% 0'], ['trace-barres', 'scaleX(0)', '0 50%'], ['trace-barres-moins', 'scaleX(0)', '100% 50%'], ['trace-aires', 'scaleY(0)', '50% 100%']] as const) {
       const marques = [...svg.querySelectorAll<SVGElement>(`.${classe} > *`)]
       marques.forEach((m, i) => {
         m.style.transformBox = 'fill-box'
@@ -44,12 +48,14 @@ export interface Ligne {
 interface OptionsCourbe {
   largeur: number
   unite: string
+  decimales?: number | undefined
   /** Couleur de chaque série : elle suit la série, jamais son rang. */
   couleurs: Map<string, string>
   description: string
 }
 
-export function courbe(lignes: Ligne[], { largeur, unite, couleurs, description }: OptionsCourbe) {
+export function courbe(lignes: Ligne[], { largeur, unite, decimales, couleurs, description }: OptionsCourbe) {
+  const mesure: Mesure = { unite, ...(decimales !== undefined && { decimales }) }
   const plusieurs = couleurs.size > 1
   const xs = [...new Set(lignes.map((l) => l.x))]
   const nombres = typeof xs[0] === 'number'
@@ -57,13 +63,11 @@ export function courbe(lignes: Ligne[], { largeur, unite, couleurs, description 
   const parX = Map.groupBy(lignes, (l) => l.x)
   const bulles = xs.map((x) => {
     const ici = [...parX.get(x)!].sort((a, b) => b.y - a.y)
-    const detail = ici.map((l) => (plusieurs ? `${valeur(l.y, unite)}  ${l.serie}` : valeur(l.y, unite)))
+    const detail = ici.map((l) => (plusieurs ? `${valeur(l.y, mesure)}  ${l.serie}` : valeur(l.y, mesure)))
     return { x, y: ici[0]!.y, texte: [lirePeriode(String(x)), ...detail].join('\n') }
   })
   const fins = [...Map.groupBy(lignes, (l) => l.serie).values()].map((s) => s.at(-1)!)
-  const pas = Math.ceil(xs.length / (largeur < 500 ? 4 : 8))
   const heures = xs.every((x) => /^\d\d:\d\d$/.test(String(x)))
-  const reperes = heures ? xs.filter((_, i) => i % (largeur < 500 ? 12 : 6) === 0) : xs.filter((x) => String(x).endsWith('-T1')).filter((_, i) => largeur >= 500 || i % 2 === 0)
   return Plot.plot({
     width: largeur,
     height: Math.max(300, Math.min(420, largeur * 0.5)),
@@ -74,10 +78,11 @@ export function courbe(lignes: Ligne[], { largeur, unite, couleurs, description 
     ariaLabel: description,
     x: nombres
       ? { label: null, tickFormat: (d: number) => String(d), ticks: Math.max(3, Math.floor(largeur / 90)), interval: 1 }
-      : { type: 'point', domain: xs, label: null, ticks: reperes.length ? reperes : xs.filter((_, i) => i % pas === 0), tickFormat: (d: string) => (heures ? `${Number(d.slice(0, 2))} h` : d.slice(0, 4)) },
+      : { type: 'point', domain: xs, label: null, ticks: reperesTemps(xs.map(String), largeur), tickFormat: (d: string) => (heures ? `${Number(d.slice(0, 2))} h` : d.slice(0, 4)) },
     y: { label: unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true },
     marks: [
       Plot.gridY({ stroke: 'var(--grille)', strokeOpacity: 1, ticks: 5 }),
+      ...(lignes.some((l) => l.y < 0) ? [Plot.ruleY([0], { stroke: 'var(--encre-2)' })] : []),
       Plot.ruleX(bulles, Plot.pointerX({ x: 'x', stroke: 'var(--encre-2)' })),
       Plot.line(lignes, { x: 'x', y: 'y', z: 'serie', stroke: (l: Ligne) => couleurs.get(l.serie), strokeWidth: 2.25, strokeLinejoin: 'round', strokeLinecap: 'round', className: 'trace-ligne' }),
       Plot.dot(fins, { x: 'x', y: 'y', r: 4.5, fill: (l: Ligne) => couleurs.get(l.serie), stroke: 'var(--surface)', strokeWidth: 2 }),
@@ -95,35 +100,62 @@ function ancrage(position: number, bande: number): { textAnchor: 'start' | 'midd
   return { textAnchor: 'middle', dx: 0 }
 }
 
-function barres(points: Plein[], q: Question['graphique'], largeur: number, description: string) {
-  const texte = (p: Plein) => `${lirePeriode(p.x)}\n${valeur(p.y, q.unite)}`
+/** Rappel sous le doigt ou la souris : le nom, puis chaque valeur. */
+const rappel = (p: Plein, g: Mesure) => [lirePeriode(p.x), `${valeur(p.y, g)}${p.serie ? `  ${p.serie}` : ''}`].join('\n')
+
+function barresHorizontales(points: Plein[], q: Question['graphique'], series: string[], largeur: number, description: string) {
+  const groupe = series.length > 1
+  const noms = [...new Set(points.map((p) => p.x))]
+  if (q.coupure) noms.splice(q.coupure, 0, '…')
+  const marge = Math.min(largeur * 0.4, 26 + 7.2 * Math.max(...noms.map((n) => n.length)))
+  const [min, max] = [Math.min(0, ...points.map((p) => p.y)), Math.max(0, ...points.map((p) => p.y))]
+  const [hausses, baisses] = [points.filter((p) => p.y >= 0), points.filter((p) => p.y < 0)]
+  const place = (l: Plein[]) => 14 + 7.6 * Math.max(4, ...l.map((p) => etiquette(p.y, q).length))
+  // Un nom trop long passe sur deux lignes.
+  const axe = { anchor: 'left' as const, label: null, tickSize: 0, lineWidth: (marge - 14) / 14, fontSize: 14, lineHeight: 1 }
+  const position = groupe ? { x: 'y', y: 'serie', fy: 'x' } : { x: 'y', y: 'x' }
+  const barre = { ...position, fill: (p: Plein) => couleur(groupe ? series.indexOf(p.serie!) : 0) }
+  const texte = { ...position, text: (p: Plein) => etiquette(p.y, q), fill: 'var(--encre)', fontSize: 14 }
+  return Plot.plot({
+    width: largeur,
+    height: 24 + noms.length * (groupe ? HAUTEUR_GROUPE : HAUTEUR_LIGNE),
+    marginLeft: marge,
+    marginRight: place(hausses),
+    marginTop: 4,
+    marginBottom: 12,
+    style,
+    ariaLabel: description,
+    x: { axis: null, domain: [min, max], insetLeft: baisses.length ? place(baisses) : 0 },
+    ...(groupe
+      ? { fy: { domain: noms, axis: null, padding: 0.2 }, y: { domain: series, axis: null, padding: 0.08 } }
+      : { y: { domain: noms, axis: null, padding: 0.28 } }),
+    marks: [
+      groupe
+        ? Plot.text(noms.map((nom) => ({ nom })), { fy: 'nom', text: 'nom', frameAnchor: 'left', textAnchor: 'end', dx: -10, lineWidth: axe.lineWidth, lineHeight: 1, fontSize: 14 })
+        : Plot.axisY(noms, axe),
+      Plot.barX(hausses, { ...barre, rx2: 4, className: 'trace-barres' }),
+      Plot.barX(baisses, { ...barre, rx1: 4, className: 'trace-barres-moins' }),
+      ...(baisses.length ? [Plot.ruleX([0], { stroke: 'var(--encre-2)' })] : []),
+      Plot.text(hausses, { ...texte, textAnchor: 'start', dx: 7 }),
+      Plot.text(baisses, { ...texte, textAnchor: 'end', dx: -7 }),
+      Plot.tip(points, Plot.pointerY({ ...position, title: (p: Plein) => rappel(p, q), ...bulle })),
+    ],
+  })
+}
+
+function barres(points: Plein[], q: Question['graphique'], series: string[], largeur: number, description: string) {
+  if (estHorizontal(q)) return barresHorizontales(points, q, series, largeur, description)
   const max = points.reduce((a, b) => (b.y > a.y ? b : a))
-  if (HORIZONTALES.has(q.axeX)) {
-    const noms = points.map((p) => p.x)
-    if (q.coupure) noms.splice(q.coupure, 0, '…')
-    const marge = Math.min(largeur * 0.4, 26 + 7.2 * Math.max(...noms.map((n) => n.length)))
-    return Plot.plot({
-      width: largeur,
-      height: 24 + noms.length * 32,
-      marginLeft: marge,
-      marginRight: 74,
-      marginTop: 4,
-      marginBottom: 12,
-      style,
-      ariaLabel: description,
-      x: { axis: null, domain: [0, max.y] },
-      y: { domain: noms, label: null, tickSize: 0, padding: 0.28 },
-      marks: [
-        Plot.barX(points, { x: 'y', y: 'x', fill: 'var(--serie-1)', rx2: 4, className: 'trace-barres' }),
-        Plot.text(points, { x: 'y', y: 'x', text: (p: Plein) => nombre(p.y, q.unite.replace('/m²', ''), decimalesPour(p.y, q.unite)), textAnchor: 'start', dx: 7, fill: 'var(--encre)', fontSize: 14 }),
-        Plot.tip(points, Plot.pointerY({ x: 'y', y: 'x', title: texte, ...bulle })),
-      ],
-    })
-  }
+  const min = points.reduce((a, b) => (b.y < a.y ? b : a))
+  const [hausses, baisses] = [points.filter((p) => p.y >= 0), points.filter((p) => p.y < 0)]
   const noms = points.map((p) => p.x)
   const bande = (largeur - 80) / noms.length
   const pas = Math.ceil(noms.length / Math.max(4, Math.floor(largeur / 80)))
   const annees = noms.every((n) => /^\d{4}$/.test(n))
+  const cote = Math.max(0.75, (bande - 30) / 2)
+  const arrondi = bande > 12 ? 4 : 1
+  const colonne = { x: 'x', y: 'y', fill: 'var(--serie-1)', inset: 0, insetLeft: cote, insetRight: cote }
+  const repere = (p: Plein, dy: number) => Plot.text([p], { x: 'x', y: 'y', text: () => valeur(p.y, q), dy, ...ancrage(points.indexOf(p) / (points.length - 1), bande), fill: 'var(--encre)', fontSize: 14 })
   return Plot.plot({
     width: largeur,
     height: Math.max(300, Math.min(400, largeur * 0.5)),
@@ -136,10 +168,12 @@ function barres(points: Plein[], q: Question['graphique'], largeur: number, desc
     y: { label: q.unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true, zero: true },
     marks: [
       Plot.gridY({ stroke: 'var(--grille)', strokeOpacity: 1, ticks: 5 }),
-      Plot.barY(points, { x: 'x', y: 'y', fill: 'var(--serie-1)', inset: 0, insetLeft: Math.max(0.75, (bande - 30) / 2), insetRight: Math.max(0.75, (bande - 30) / 2), ry1: bande > 12 ? 4 : 1, className: 'trace-colonnes' }),
-      Plot.ruleY([0], { stroke: 'var(--trait)' }),
-      Plot.text([max], { x: 'x', y: 'y', text: (p: Plein) => valeur(p.y, q.unite), dy: -10, ...ancrage(points.indexOf(max) / (points.length - 1), bande), fill: 'var(--encre)', fontSize: 14 }),
-      Plot.tip(points, Plot.pointerX({ x: 'x', y: 'y', title: texte, ...bulle })),
+      Plot.barY(hausses, { ...colonne, ry1: arrondi, className: 'trace-colonnes' }),
+      Plot.barY(baisses, { ...colonne, ry2: arrondi, className: 'trace-colonnes-moins' }),
+      Plot.ruleY([0], { stroke: baisses.length ? 'var(--encre-2)' : 'var(--trait)' }),
+      repere(max, -10),
+      ...(min.y < 0 ? [repere(min, 12)] : []),
+      Plot.tip(points, Plot.pointerX({ x: 'x', y: 'y', title: (p: Plein) => rappel(p, q), ...bulle })),
     ],
   })
 }
@@ -150,7 +184,7 @@ function aires(points: Plein[], q: Question['graphique'], largeur: number, descr
   const totaux = [...Map.groupBy(lignes, (l) => l.x)].map(([x, l]) => ({
     x,
     y: l.reduce((s, p) => s + p.y, 0),
-    texte: [String(x), ...l.map((p) => `${valeur(p.y, q.unite)}  ${p.serie}`)].join('\n'),
+    texte: [String(x), ...l.map((p) => `${valeur(p.y, q)}  ${p.serie}`)].join('\n'),
   }))
   return Plot.plot({
     width: largeur,
@@ -175,9 +209,11 @@ function aires(points: Plein[], q: Question['graphique'], largeur: number, descr
 export function dessiner(q: Question['graphique'], points: Point[], largeur: number, description: string) {
   const pleins = points.filter((p): p is Plein => p.y !== null)
   if (!pleins.length) return null
-  if (q.type === 'barres') return barres(pleins, q, largeur, description)
+  const series = seriesDe(points)
+  if (q.type === 'barres') return barres(pleins, q, series, largeur, description)
   if (q.type === 'aires') return aires(pleins, q, largeur, description)
   const annees = pleins.every((p) => /^\d{4}$/.test(p.x))
-  const lignes = pleins.map((p) => ({ x: annees ? Number(p.x) : p.x, y: p.y, serie: '' }))
-  return courbe(lignes, { largeur, unite: q.unite, couleurs: new Map([['', 'var(--serie-1)']]), description })
+  const lignes = pleins.map((p) => ({ x: annees ? Number(p.x) : p.x, y: p.y, serie: p.serie ?? '' }))
+  const couleurs = new Map((series.length ? series : ['']).map((s, i) => [s, couleur(i)]))
+  return courbe(lignes, { largeur, unite: q.unite, decimales: q.decimales, couleurs, description })
 }

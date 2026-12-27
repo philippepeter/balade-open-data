@@ -1,5 +1,6 @@
-import { decimalesPour, lirePeriode, nombre } from '../format.ts'
+import { lirePeriode, nombre, precision } from '../format.ts'
 import type { Point, Question } from '../modele.ts'
+import { seriesDe } from '../reperes.ts'
 import { animer, dessiner } from './trace.ts'
 
 for (const figure of document.querySelectorAll<HTMLElement>('[data-graphique]')) {
@@ -26,7 +27,8 @@ for (const figure of document.querySelectorAll<HTMLElement>('[data-graphique]'))
       ...liste.map((p) => {
         const tr = document.createElement('tr')
         tr.insertCell().textContent = lirePeriode(p.x)
-        tr.insertCell().textContent = p.y === null ? nombre(null) : nombre(p.y, undefined, decimalesPour(p.y, graphique.unite))
+        if (seriesDe(points).length > 1) tr.insertCell().textContent = p.serie ?? ''
+        tr.insertCell().textContent = p.y === null ? nombre(null) : nombre(p.y, undefined, precision(graphique, p.y))
         return tr
       }),
     )

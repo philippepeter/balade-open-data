@@ -1,20 +1,16 @@
 ---
 import { collecteQuestion } from '../donnees.ts'
-import { decimalesPour, lireDate, lireIntervalle, lirePeriode, nombre, typo } from '../format.ts'
+import { lireDate, lireIntervalle, lirePeriode, nombre, precision, typo } from '../format.ts'
 import type { Question } from '../modele.ts'
+import { hauteurBarres, seriesDe } from '../reperes.ts'
 
 interface Props { q: Question }
 const { q } = Astro.props
 const territoires = [...new Set(q.points.map((p) => p.territoire).filter((t) => t !== undefined))]
-const series = [...new Set(q.points.map((p) => p.serie).filter((s) => s !== undefined))]
+const series = seriesDe(q.points)
 const visibles = territoires.length ? q.points.filter((p) => p.territoire === territoires[0]) : q.points
-const hauteur = graphiqueCourt(q)
+const hauteur = hauteurBarres(q.graphique, visibles)
 const { id, titre, graphique, points } = q
-
-/** Un graphique à quelques barres n'a pas besoin de réserver toute la hauteur. */
-function graphiqueCourt({ points: p, graphique: g }: Question) {
-  return g.axeX === 'Type de logement' ? 24 + p.length * 32 : undefined
-}
 ---
 <figure class="graphique" data-graphique aria-label={titre}>
   {territoires.length > 0 && (
@@ -34,7 +30,7 @@ function graphiqueCourt({ points: p, graphique: g }: Question) {
         <thead><tr><th scope="col">{graphique.axeX}</th>{series.length > 1 && <th scope="col">Série</th>}<th scope="col">{graphique.unite}</th></tr></thead>
         <tbody data-lignes>
           {visibles.map((p) => (
-            <tr><td>{lirePeriode(p.x)}</td>{series.length > 1 && <td>{p.serie}</td>}<td>{p.y === null ? nombre(null) : nombre(p.y, undefined, decimalesPour(p.y, graphique.unite))}</td></tr>
+            <tr><td>{lirePeriode(p.x)}</td>{series.length > 1 && <td>{p.serie}</td>}<td>{p.y === null ? nombre(null) : nombre(p.y, undefined, precision(graphique, p.y))}</td></tr>
           ))}
         </tbody>
       </table>

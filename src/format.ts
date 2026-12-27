@@ -38,6 +38,9 @@ export function decimalesPour(v: number, unite = ''): number {
   return a >= 1000 ? 0 : a >= 10 ? 1 : 2
 }
 
+/** La précision de la source quand elle est connue. */
+export const precision = (g: { unite: string; decimales?: number }, v: number) => g.decimales ?? decimalesPour(v, g.unite)
+
 export function lireIntervalle(debut: string, fin: string): string {
   if (debut === fin) return lirePeriode(debut)
   if (fin === "aujourd'hui") return `depuis ${lirePeriode(debut)}`
