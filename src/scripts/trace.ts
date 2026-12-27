@@ -107,12 +107,12 @@ function barresHorizontales(points: Plein[], q: Question['graphique'], series: s
   const groupe = series.length > 1
   const noms = [...new Set(points.map((p) => p.x))]
   if (q.coupure) noms.splice(q.coupure, 0, '…')
-  const marge = Math.min(largeur * 0.4, 26 + 7.2 * Math.max(...noms.map((n) => n.length)))
+  const marge = Math.min(largeur * 0.43, 26 + 7.2 * Math.max(...noms.map((n) => n.length)))
   const [min, max] = [Math.min(0, ...points.map((p) => p.y)), Math.max(0, ...points.map((p) => p.y))]
   const [hausses, baisses] = [points.filter((p) => p.y >= 0), points.filter((p) => p.y < 0)]
   const place = (l: Plein[]) => 14 + 7.6 * Math.max(4, ...l.map((p) => etiquette(p.y, q).length))
   // Un nom trop long passe sur deux lignes.
-  const axe = { anchor: 'left' as const, label: null, tickSize: 0, lineWidth: (marge - 14) / 14, fontSize: 14, lineHeight: 1 }
+  const axe = { anchor: 'left' as const, label: null, tickSize: 0, lineWidth: (marge - 14) / 14, fontSize: 14, lineHeight: 1, className: 'noms' }
   const position = groupe ? { x: 'y', y: 'serie', fy: 'x' } : { x: 'y', y: 'x' }
   const barre = { ...position, fill: (p: Plein) => couleur(groupe ? series.indexOf(p.serie!) : 0) }
   const texte = { ...position, text: (p: Plein) => etiquette(p.y, q), fill: 'var(--encre)', fontSize: 14 }
@@ -120,24 +120,24 @@ function barresHorizontales(points: Plein[], q: Question['graphique'], series: s
     width: largeur,
     height: 24 + noms.length * (groupe ? HAUTEUR_GROUPE : HAUTEUR_LIGNE),
     marginLeft: marge,
-    marginRight: place(hausses),
+    marginRight: place(points),
     marginTop: 4,
     marginBottom: 12,
     style,
     ariaLabel: description,
-    x: { axis: null, domain: [min, max], insetLeft: baisses.length ? place(baisses) : 0 },
+    x: { axis: null, domain: [min, max] },
     ...(groupe
       ? { fy: { domain: noms, axis: null, padding: 0.2 }, y: { domain: series, axis: null, padding: 0.08 } }
       : { y: { domain: noms, axis: null, padding: 0.28 } }),
     marks: [
       groupe
-        ? Plot.text(noms.map((nom) => ({ nom })), { fy: 'nom', text: 'nom', frameAnchor: 'left', textAnchor: 'end', dx: -10, lineWidth: axe.lineWidth, lineHeight: 1, fontSize: 14 })
+        ? Plot.text(noms.map((nom) => ({ nom })), { fy: 'nom', text: 'nom', frameAnchor: 'left', textAnchor: 'end', dx: -10, lineWidth: axe.lineWidth, lineHeight: 1, fontSize: 14, className: 'noms' })
         : Plot.axisY(noms, axe),
       Plot.barX(hausses, { ...barre, rx2: 4, className: 'trace-barres' }),
       Plot.barX(baisses, { ...barre, rx1: 4, className: 'trace-barres-moins' }),
       ...(baisses.length ? [Plot.ruleX([0], { stroke: 'var(--encre-2)' })] : []),
       Plot.text(hausses, { ...texte, textAnchor: 'start', dx: 7 }),
-      Plot.text(baisses, { ...texte, textAnchor: 'end', dx: -7 }),
+      Plot.text(baisses, { ...texte, x: () => 0, textAnchor: 'start', dx: 7 }),
       Plot.tip(points, Plot.pointerY({ ...position, title: (p: Plein) => rappel(p, q), ...bulle })),
     ],
   })
@@ -165,7 +165,7 @@ function barres(points: Plein[], q: Question['graphique'], series: string[], lar
     style,
     ariaLabel: description,
     x: { domain: noms, label: null, tickSize: 0, padding: 0, ticks: annees ? noms.filter((n) => Number(n) % (pas > 10 ? 20 : 10) === 0) : noms, tickFormat: (d: string) => (largeur < 500 && noms.length === 12 ? d.slice(0, 1) : d) },
-    y: { label: q.unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true, zero: true },
+    y: { label: q.unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true, zero: true, insetBottom: baisses.length ? 18 : 0 },
     marks: [
       Plot.gridY({ stroke: 'var(--grille)', strokeOpacity: 1, ticks: 5 }),
       Plot.barY(hausses, { ...colonne, ry1: arrondi, className: 'trace-colonnes' }),

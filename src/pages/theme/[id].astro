@@ -18,7 +18,7 @@ const chiffres = chiffresCles(theme.id as ThemePret, QUESTIONS)
   <div class="cadre">
     <h1><span class:list={['balise', theme.univers]} aria-hidden="true"></span>{theme.nom}</h1>
     <ul class="chiffres">
-      {chiffres.map((c) => <li><strong>{c.valeur}</strong><span>{c.nom}</span><span class="discret">{c.detail}</span></li>)}
+      {chiffres.map((c) => <li><strong>{c.valeur}</strong><span>{typo(c.nom)}</span><span class="discret">{c.detail}</span></li>)}
     </ul>
     {questions.map((q) => (
       <section>

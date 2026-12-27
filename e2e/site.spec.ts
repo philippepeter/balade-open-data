@@ -65,6 +65,19 @@ test('chaque graphique a son tableau', async ({ page }) => {
   }
 })
 
+test('les noms des barres ne se chevauchent pas', async ({ page }) => {
+  for (const theme of ['croissance', 'prix']) {
+    await page.goto(`theme/${theme}/`)
+    await expect(page.locator('[data-graphique] svg').first()).toBeVisible()
+    await expect(page.locator('.noms text').first()).toBeVisible()
+    const chevauchements = await page.locator('[data-toile] svg').evaluateAll((svgs) => svgs.flatMap((svg) => {
+      const noms = [...svg.querySelectorAll('.noms text')].map((t) => t.getBoundingClientRect()).sort((a, b) => a.top - b.top)
+      return noms.slice(1).filter((n, i) => n.top < noms[i]!.bottom - 3)
+    }))
+    expect(chevauchements, theme).toHaveLength(0)
+  }
+})
+
 test('une comparaison se retrouve par son adresse', async ({ page }) => {
   await page.goto('comparer/')
   await expect(page.locator('[data-toile] svg')).toBeVisible()

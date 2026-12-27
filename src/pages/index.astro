@@ -41,7 +41,7 @@ const ouverts = VITRINE.map(({ id, question }) => {
             <h3><span class:list={['balise', theme.univers]} aria-hidden="true"></span>{theme.nom}</h3>
             <p class="question">{typo(vedette.titre)}</p>
             <Etincelle valeurs={valeurs} />
-            <p class="chiffre"><strong>{chiffre.valeur}</strong> {chiffre.nom}, <span class="discret">{chiffre.detail}</span></p>
+            <p class="chiffre"><strong>{chiffre.valeur}</strong> {typo(chiffre.nom)}, <span class="discret">{chiffre.detail}</span></p>
           </a>
         </li>
       ))}

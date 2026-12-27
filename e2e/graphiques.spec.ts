@@ -58,8 +58,9 @@ for (const largeur of [360, 900]) {
     const textes = await boites(page, 'svg text')
     const etiquette = textes.find((t) => t.texte.startsWith('-23,4'))!
     const nom = textes.find((t) => t.texte.startsWith('Information'))!
-    expect(etiquette.right).toBeLessThanOrEqual(moins[1]!.left)
-    expect(nom.right).toBeLessThanOrEqual(etiquette.left)
+    expect(etiquette.left).toBeGreaterThan(zero)
+    expect(nom.right).toBeLessThanOrEqual(moins[1]!.left)
+    expect(plus[0]!.right - plus[0]!.left).toBeGreaterThan(largeur * 0.2)
     await dansLeCadre(page, largeur)
   })
 
@@ -70,6 +71,9 @@ for (const largeur of [360, 900]) {
     const [hausse] = await boites(page, '.trace-colonnes > *')
     expect(Math.abs(recul!.top - hausse!.bottom)).toBeLessThan(1.5)
     expect(recul!.bottom).toBeGreaterThan(recul!.top + 20)
+    const textes = await boites(page, 'svg text')
+    const repere = textes.find((t) => t.texte === '2020')!
+    expect(textes.find((t) => t.texte.startsWith('-7,4'))!.bottom).toBeLessThanOrEqual(repere.top + 1)
     await dansLeCadre(page, largeur)
   })
 

@@ -13,7 +13,7 @@ const FRANCE = { GEO: 'FRANCE-F' }
 const CATEGORIES: Record<string, string> = {
   '01': 'Alimentation', '02': 'Alcool et tabac', '03': 'Vêtements et chaussures', '04': 'Logement, eau et énergie', '05': 'Meubles et entretien',
   '06': 'Santé', '07': 'Transports', '08': 'Téléphone et informatique', '09': 'Loisirs, sport et culture', 10: 'Enseignement',
-  11: 'Restaurants et hôtels', 12: 'Banque et assurance', 13: 'Soins et services divers',
+  11: 'Restaurants et hôtels', 12: 'Banque et assurance', 13: 'Services divers',
 }
 
 const IPC = jeuInsee('DS_IPC_PRINC', 'indice des prix à la consommation')

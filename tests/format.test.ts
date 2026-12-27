@@ -43,3 +43,8 @@ describe('typographie', () => {
     expect(lireIntervalle('2021-07', "aujourd'hui")).toBe('depuis juillet 2021')
   })
 })
+
+test('une somme et une inversion ne se coupent pas en fin de ligne', () => {
+  expect(typo("Que valent 100 € d'il y a 20 ans ?")).toBe("Que valent 100\u00a0€ d'il y a 20 ans\u00a0?")
+  expect(typo("Quelles années l'activité a-t-elle reculé ?")).toContain('a-\u2060t-\u2060elle')
+})

@@ -33,7 +33,7 @@ export function parPeriode(observations: Observation[], quoi: string): { x: stri
 export const SECTEURS: Record<string, string> = {
   A: 'Agriculture', B: 'Énergie, eau et mines', C: 'Industrie', D: 'Énergie, eau et mines', E: 'Énergie, eau et mines', F: 'Construction',
   G: 'Commerce', H: 'Transports et livraison', I: 'Hôtels et restaurants', J: 'Information et communication', K: 'Banque et assurance', L: 'Immobilier',
-  M: 'Conseil, sciences et technique', N: 'Services aux entreprises', O: 'Administration et défense', P: 'Enseignement', Q: 'Santé et action sociale',
+  M: 'Conseil et recherche', N: 'Services aux entreprises', O: 'Administration et défense', P: 'Enseignement', Q: 'Santé et action sociale',
   R: 'Arts et loisirs', S: 'Autres services', T: 'Emplois à domicile',
 }
 /** Total par secteur, du plus grand au plus petit. */
