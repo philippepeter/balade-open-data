@@ -2,7 +2,8 @@
 
 Un site pour se promener dans les données publiques : la France par thème, et environ 200 pays à comparer.
 
-- **Dix thèmes ouverts** : énergie, climat, logement, et toute l'économie (croissance, prix, emploi, entreprises, épargne, argent public, commerce extérieur). 19 autres sont prévus.
+- **Quinze thèmes ouverts** : vivre et apprendre (population, santé, revenus et solidarité, logement, éducation, enseignement supérieur), l'économie (croissance, prix, emploi, entreprises, épargne, argent public, commerce extérieur), énergie et climat. 14 autres sont prévus.
+- **Votre prénom** : combien de bébés l'ont reçu chaque année depuis 1900. La recherche se fait dans le navigateur, rien n'est envoyé.
 - **Comparateur** : 19 indicateurs, jusqu'à 6 pays, en courbes, classement, carte ou globe 3D.
 - **Sans serveur ni clé d'API** : une collecte nocturne écrit des fichiers JSON, le site est statique.
 
@@ -28,7 +29,7 @@ npm run dev
 | `npm run verifier` | Types, tests et construction |
 | `npm run e2e` | Tests dans un navigateur (`npx playwright install chromium` la première fois) |
 
-Sources disponibles : `energie`, `immobilier`, `climat`, `croissance`, `prix`, `emploi`, `entreprises`, `epargne`, `argent-public`, `commerce`, `pays`, `dette`, `electricite`.
+Sources disponibles : `energie`, `immobilier`, `climat`, `croissance`, `prix`, `emploi`, `entreprises`, `epargne`, `argent-public`, `commerce`, `population`, `sante`, `solidarite`, `education`, `superieur`, `pays`, `dette`, `electricite`.
 
 ## Publication
 
@@ -46,6 +47,8 @@ Une collecte est refusée si elle perd plus de 20 % de ses valeurs, si sa pério
 4. Choisir sa question d'accueil dans `src/pages/index.astro`.
 
 ## Sources des données
+
+La population, les revenus et les médecins viennent de l'Insee ; les médicaments de l'Assurance maladie ; les causes de décès et les retraites de la Drees ; les lieux accessibles d'Acceslibre ; l'école et l'université des portails de leurs ministères.
 
 L'économie vient de l'Insee (API Melodi et BDM), d'Eurostat, de la BCE et de la DGFiP. L'Insee arrête parfois une série pour la remplacer : la collecte échoue alors en donnant son numéro, à changer dans le collecteur.
 

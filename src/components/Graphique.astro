@@ -39,7 +39,7 @@ const { id, titre, graphique, points } = q
   </details>
   <figcaption class="source">
     {q.limite && <p>{typo(q.limite)}</p>}
-    <p>{q.autreSource ? 'Sources' : 'Source'} : <a href={q.source.url}>{q.source.nom}</a> ({q.source.licence}){q.autreSource && <> et <a href={q.autreSource.url}>{q.autreSource.nom}</a> ({q.autreSource.licence})</>}. Période : {lireIntervalle(q.periode.debut, q.periode.fin)}. Données collectées le {lireDate(collecteQuestion(q))}.</p>
+    <p>{q.autreSource ? 'Sources' : 'Source'}&nbsp;: <a href={q.source.url}>{q.source.nom}</a> ({q.source.licence}){q.autreSource && <> et <a href={q.autreSource.url}>{q.autreSource.nom}</a> ({q.autreSource.licence})</>}. Période&nbsp;: {lireIntervalle(q.periode.debut, q.periode.fin)}. Données collectées le {lireDate(collecteQuestion(q))}.</p>
   </figcaption>
   <script type="application/json" data-donnees set:html={JSON.stringify({ graphique, points }).replace(/</g, '\\u003c')} />
 </figure>

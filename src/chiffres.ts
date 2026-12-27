@@ -126,16 +126,16 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
     const [femmes, hommes] = [dernier(retraites, 'Femmes'), dernier(retraites, 'Hommes')]
     const modestes = dernier(ecart, 'Une personne sur dix a moins')
     return [
+      { valeur: nombre(femmes.y, '€'), nom: `de retraite moyenne pour les femmes, ${nombre(hommes.y, '€')} pour les hommes`, detail: `en ${femmes.x}` },
       { valeur: nombre(modestes.y, '€'), nom: 'par an : une personne sur dix vit avec moins', detail: `en ${modestes.x}` },
       { valeur: nombre(premier(pauvrete).y, '%', 1), nom: `de personnes pauvres, département de ${premier(pauvrete).x}`, detail: `en ${pauvrete.periode.fin}` },
-      { valeur: nombre(femmes.y, '€'), nom: `de retraite moyenne pour les femmes, ${nombre(hommes.y, '€')} pour les hommes`, detail: `en ${femmes.x}` },
     ]
   },
   education: (q) => {
     const [bac, generation, milieu] = [dernier(q('education-bac')), dernier(q('education-generation')), q('education-milieu')]
     return [
-      { valeur: nombre(bac.y, '%', 1), nom: 'de réussite au bac', detail: `en ${bac.x}` },
       { valeur: nombre(generation.y, '%', 1), nom: "d'une génération a le bac", detail: `en ${generation.x}` },
+      { valeur: nombre(bac.y, '%', 1), nom: 'de réussite au bac', detail: `en ${bac.x}` },
       { valeur: nombre(milieu.points.find((p) => p.x === 'Ouvriers')!.y, '%', 1), nom: `de bacs généraux chez les bacheliers enfants d'ouvriers, ${nombre(premier(milieu).y, '%', 1)} chez les enfants de cadres`, detail: `en ${milieu.periode.fin}` },
     ]
   },

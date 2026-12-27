@@ -118,7 +118,7 @@ export function construireSuperieur(effectifs: Ligne[], villes: Ligne[], pays: L
       id: 'superieur-theses',
       titre: 'Sur quoi portent les thèses, et qui les écrit ?',
       retenir: `En ${anneeTheses}, ${nombre(totalTheses)} thèses ont été soutenues, dont ${nombre((100 * femmes) / totalTheses, '%', 1)} par des femmes. Premier domaine : « ${tete.x} », avec ${nombre(tete.total)} d'entre elles. Celui où la part des femmes est la plus faible : « ${rares.x} » (${nombre(rares.y, '%', 1)}).`,
-      graphique: { type: 'barres', unite: '', mesure: 'Thèses soutenues', axeX: 'Discipline' },
+      graphique: { type: 'barres', unite: '', mesure: 'Thèses soutenues', axeX: 'Discipline', decimales: 0 },
       points: domaines.flatMap((d) => [{ x: d.x, y: d.femmes, serie: 'Femmes' }, { x: d.x, y: d.hommes, serie: 'Hommes' }]),
       source: source(THESES, 'doctorants et docteurs'),
       periode: { debut: anneeTheses, fin: anneeTheses },

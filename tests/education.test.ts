@@ -29,7 +29,7 @@ test('une génération : un seul périmètre par année, le plus large', () => {
 })
 test('le bac obtenu selon le milieu', () => {
   const q = question('education-milieu')
-  expect(q.points[0]).toEqual({ x: 'Cadres, professions intellectuelles', y: 77.6 })
+  expect(q.points[0]).toEqual({ x: 'Cadres', y: 77.6 })
   expect(q.points.find((p) => p.x === 'Ouvriers')).toEqual({ x: 'Ouvriers', y: 38.5 })
   expect(q.points).toHaveLength(8)
   expect(lisible(q.retenir)).toMatch(/77,6 %.*38,5 %/)

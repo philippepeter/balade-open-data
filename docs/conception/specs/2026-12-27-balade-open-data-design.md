@@ -50,12 +50,12 @@ Inventaire du 27/12/2026 sur data.gouv.fr (78 320 jeux, 1 655 API) : les 200 jeu
 
 | Univers | Thème | Deux premières questions | Source envisagée |
 |---|---|---|---|
-| **Vivre et apprendre** | Population et prénoms | Quels prénoms ont marqué chaque époque ? Où la population augmente-t-elle ? | INSEE |
-|  | Santé | Quels médicaments pèsent le plus dans les dépenses ? Où manque-t-on de médecins ? | Assurance Maladie, Annuaire Santé |
-|  | Revenus et solidarité (retraites, handicap, égalité) | Où vit-on avec le moins ? Les lieux publics sont-ils accessibles ? | INSEE, Acceslibre |
+| **Vivre et apprendre** | Population et prénoms | Quels prénoms ont marqué chaque époque ? Où la population augmente-t-elle ? | Insee |
+|  | Santé | Quels médicaments pèsent le plus dans les dépenses ? Où manque-t-on de médecins ? | Assurance maladie (Open Medic), Insee, Drees. L'Annuaire Santé est écarté : il liste des personnes |
+|  | Revenus et solidarité (retraites, handicap, égalité) | Où vit-on avec le moins ? Peut-on entrer partout en fauteuil roulant ? | Insee, Drees, Acceslibre |
 |  | Logement et immobilier | *Pilote, voir plus bas* | DVF, DPE |
-|  | Éducation | Comment évolue la réussite au bac ? Quels écarts sociaux entre écoles ? | Éducation nationale |
-|  | Enseignement supérieur et recherche | Sur quoi portent les thèses ? Où étudie-t-on ? | theses.fr, Enseignement supérieur |
+|  | Éducation | Comment évolue la réussite au bac ? Le milieu social pèse-t-il sur le bac obtenu ? | Éducation nationale |
+|  | Enseignement supérieur et recherche | Sur quoi portent les thèses ? Où étudie-t-on ? | Enseignement supérieur. Le fichier de theses.fr (2 Go) est remplacé par les totaux du ministère |
 | **L'économie** | Croissance et activité | La France s'enrichit-elle ? Quels secteurs portent l'activité ? | Insee |
 |  | Prix et pouvoir d'achat | Qu'est-ce qui a le plus augmenté ? Que valent 100 € d'il y a 20 ans ? | Insee (indices des prix) |
 |  | Emploi, chômage, salaires et formation | Comment évolue le chômage ? Combien gagne-t-on dans le privé et le public ? | Insee ; France Travail et France compétences plus tard |

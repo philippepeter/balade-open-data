@@ -86,13 +86,19 @@ test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
   const ouverts = page.locator('#themes')
   await expect(ouverts.getByRole('link')).toHaveCount(PAR_THEME.size)
   await expect(ouverts.getByRole('heading', { level: 3 })).toHaveText(['Vivre et apprendre', "L'économie", 'La planète'])
+  const vivre = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'Vivre et apprendre' }) })
+  await expect(vivre.getByRole('link')).toHaveCount(6)
+  // Le chiffre d'une carte répond à la question posée au-dessus.
+  await expect(vivre.locator('li').filter({ hasText: 'Combien de jeunes ont le bac' })).toContainText("d'une génération a le bac")
+  await expect(vivre.locator('li').filter({ hasText: 'la même retraite' })).toContainText('de retraite moyenne pour les femmes')
   await sansDebordement(page)
   await ouverts.getByRole('link', { name: /Croissance/ }).click()
   const suites = page.locator('main').getByRole('link', { name: /^(Entreprises|Commerce extérieur)$/ })
   await expect(suites).toHaveCount(2)
 })
 
-test('les noms des barres ne se chevauchent pas et restent à gauche des barres', async ({ page }) => {
+test('les noms des barres ne se chevauchent pas et restent à gauche des barres', async ({ page }, { project }) => {
+  if (project.name === 'mobile') await page.setViewportSize({ width: 360, height: 800 })
   for (const theme of PAR_THEME.keys()) {
     await page.goto(`theme/${theme}/`)
     await expect(page.locator('[data-graphique] svg').first()).toBeVisible()
@@ -103,6 +109,7 @@ test('les noms des barres ne se chevauchent pas et restent à gauche des barres'
       return [...noms.slice(1).filter((n, i) => n.top < noms[i]!.bottom - 1), ...recouverts].map((n) => svg.closest('[data-graphique]')!.id + ' ' + Math.round(n.top))
     }))
     expect(chevauchements, theme).toEqual([])
+    await sansDebordement(page)
   }
 })
 

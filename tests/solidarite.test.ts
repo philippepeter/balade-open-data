@@ -35,7 +35,7 @@ test('l’écart entre modestes et aisés suit les chiffres', () => {
 test('treize privations, l’indicateur global à part', () => {
   const q = question('solidarite-privations')
   expect(q.points).toHaveLength(13)
-  expect(q.points[0]).toEqual({ x: 'Faire face à une dépense imprévue', y: 27.1 })
+  expect(q.points[0]).toEqual({ x: 'Dépense imprévue', y: 27.1 })
   expect(lisible(q.retenir)).toContain('12,6 %')
   expect(() => construire(pauvrete, niveaux, entrees, privations.filter((o) => o.dims.SRCV_MEASURE !== 'DIF_VIANDE'))).toThrow('DIF_VIANDE')
 })

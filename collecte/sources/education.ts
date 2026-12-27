@@ -14,13 +14,13 @@ const source = (jeu: string, nom: string) => ({ nom: `Éducation nationale, ${no
 const ENSEMBLE = 'Ensemble'
 /** Les grandes catégories ; le fichier donne aussi deux sous-catégories, déjà comptées ici. */
 const MILIEUX: Record<string, string> = {
-  'Cadres, professions intellectuelles supérieures': 'Cadres, professions intellectuelles',
+  'Cadres, professions intellectuelles supérieures': 'Cadres',
   'Professions intermédiaires': 'Professions intermédiaires',
   'Agriculteurs exploitants': 'Agriculteurs',
-  "Artisans, commerçants, chefs d'entreprise": "Artisans, commerçants, chefs d'entreprise",
+  "Artisans, commerçants, chefs d'entreprise": 'Artisans, commerçants',
   Employés: 'Employés',
   Retraités: 'Retraités',
-  'Autres personnes sans activité professionnelle': 'Sans activité professionnelle',
+  'Autres personnes sans activité professionnelle': 'Sans activité',
   Ouvriers: 'Ouvriers',
 }
 const [LARGE, ETROIT] = ['France hors Mayotte', 'France hors DROM']
@@ -94,7 +94,7 @@ export function construireEducation(reussite: Ligne[], generation: Ligne[], coll
       points: milieux,
       source: source(REUSSITE, "réussite au baccalauréat selon l'origine sociale"),
       periode: { debut: dernier.x, fin: dernier.x },
-      limite: "Un bac général n'est pas meilleur qu'un autre. Le chiffre montre un écart, pas sa cause. Les bacheliers dont on ne connaît pas le milieu ne sont pas montrés.",
+      limite: "Un bac général n'est pas meilleur qu'un autre. Le chiffre montre un écart, pas sa cause. « Cadres » comprend les professeurs et les autres professions intellectuelles, « Artisans, commerçants » les chefs d'entreprise. Les bacheliers dont on ne connaît pas le milieu ne sont pas montrés.",
     },
     {
       ...commun,

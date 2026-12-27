@@ -12,28 +12,31 @@ const COUPURE = 5
 const FAMILLES = 10
 
 const NOMS_MEDICAMENTS: Record<string, string> = {
-  A02: "Acidité de l'estomac", A10: 'Diabète', A16: 'Autres maladies digestives', B01: 'Caillots de sang', B02: 'Hémophilie et saignements', B03: 'Anémie',
-  C07: 'Bêtabloquants', C08: 'Tension (inhibiteurs calciques)', C09: 'Tension et insuffisance cardiaque', C10: 'Cholestérol', D11: 'Eczéma et autres maladies de peau',
-  G03: 'Hormones sexuelles et contraception', H01: 'Hormones de croissance et voisines', J01: 'Antibiotiques', J05: 'Antiviraux (VIH, hépatites…)', J07: 'Vaccins',
+  A02: "Acidité de l'estomac", A10: 'Diabète', A16: 'Maladies digestives', B01: 'Caillots de sang', B02: 'Hémophilie et saignements', B03: 'Anémie',
+  C07: 'Bêtabloquants', C08: 'Tension artérielle', C09: 'Tension et cœur', C10: 'Cholestérol', D11: 'Eczéma et peau',
+  G03: 'Hormones sexuelles', H01: 'Hormones de croissance', J01: 'Antibiotiques', J05: 'Antiviraux (VIH, hépatites…)', J07: 'Vaccins',
   L01: 'Cancers', L02: 'Hormones contre le cancer', L03: "Stimulants de l'immunité", L04: 'Maladies auto-immunes', M05: 'Os', N02: 'Douleur', N03: 'Épilepsie',
-  N04: 'Parkinson', N05: 'Anxiété, sommeil et psychoses', N06: 'Dépression', N07: 'Autres maladies nerveuses', R03: 'Asthme et bronchite chronique',
-  R07: 'Mucoviscidose et autres maladies respiratoires', S01: 'Yeux',
+  N04: 'Parkinson', N05: 'Anxiété et psychoses', N06: 'Dépression', N07: 'Autres maladies nerveuses', R03: 'Asthme et bronchite',
+  R07: 'Mucoviscidose et respiration', S01: 'Yeux',
 }
 
 const MAL_DEFINIES = 'Symptômes et états morbides mal définis'
+const NERVEUX = 'Maladies du système nerveux et des organes des sens'
+const MENTAUX = 'Troubles mentaux et du comportement'
+const VIOLENTES = 'Causes externes de morbidité et mortalité'
 const AUTRES = 'Autres causes'
 /** Les grands groupes seulement : le fichier donne aussi leurs sous-groupes. */
 const GROUPES: Record<string, string> = {
   Tumeurs: 'Cancers et autres tumeurs',
   'Maladies de l’appareil circulatoire': 'Cœur et vaisseaux',
   [MAL_DEFINIES]: 'Cause inconnue ou mal définie',
-  'Maladies de l’appareil respiratoire': 'Poumons et voies respiratoires',
-  'Causes externes de morbidité et mortalité': 'Accidents, suicides et autres causes externes',
-  'Maladies du système nerveux et des organes des sens': 'Système nerveux, dont Alzheimer',
+  'Maladies de l’appareil respiratoire': 'Poumons et bronches',
+  [VIOLENTES]: 'Accidents et suicides',
+  [NERVEUX]: 'Système nerveux',
   'Maladies de l’appareil digestif': 'Appareil digestif',
   'Maladies endocriniennes, nutritionnelles et métaboliques': 'Diabète et métabolisme',
-  'Troubles mentaux et du comportement': 'Démences et troubles mentaux',
-  'Maladies de l’appareil génito-urinaire': 'Reins et voies urinaires',
+  [MENTAUX]: 'Troubles mentaux',
+  'Maladies de l’appareil génito-urinaire': 'Reins, voies urinaires',
   'Maladies infectieuses et parasitaires': 'Infections',
   'COVID-19': 'Covid-19',
   'Maladies du système ostéo-articulaire, des muscles et du tissu conjonctif': AUTRES,
@@ -153,7 +156,7 @@ export function construireSante(esperance: Observation[], medecins: Observation[
       points: deces.groupes,
       source: jeuDrees('causes-de-deces', 'causes de décès'),
       periode: { debut: deces.annee, fin: deces.annee },
-      limite: `Cause principale notée sur le certificat de décès. Dans ${nombre(inconnue.y, '%', 1)} des cas, elle est inconnue ou mal définie. Ces chiffres ne disent rien du risque de chacun, qui dépend beaucoup de l'âge.`,
+      limite: `Cause principale notée sur le certificat de décès. Dans ${nombre(inconnue.y, '%', 1)} des cas, elle est inconnue ou mal définie. « ${GROUPES[NERVEUX]} » comprend la maladie d'Alzheimer, « ${GROUPES[MENTAUX]} » les autres démences, « ${GROUPES[VIOLENTES]} » toutes les morts violentes. Ces chiffres ne disent rien du risque de chacun, qui dépend beaucoup de l'âge.`,
     },
   ]
 }
