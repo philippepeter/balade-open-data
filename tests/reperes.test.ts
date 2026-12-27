@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { nommerRepere, reperesTemps } from '../src/reperes.ts'
+import { nommerRepere, reperesAnnees, reperesTemps } from '../src/reperes.ts'
 
 const mois = Array.from({ length: 322 }, (_, i) => `${2000 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`)
 const trimestres = Array.from({ length: 124 }, (_, i) => `${1995 + Math.floor((i + 3) / 4)}-T${((i + 3) % 4) + 1}`)
@@ -35,4 +35,11 @@ test('des années seules donnent des repères ronds', () => {
 })
 test('un repère se lit en entier, sauf une date réduite à son année', () => {
   expect(['2021-07', '2021-T3', '2021', '06:00', 'Septembre'].map(nommerRepere)).toEqual(['2021', '2021', '2021', '6 h', 'Septembre'])
+})
+test('les barres d’une série courte gardent des années lisibles', () => {
+  const de = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i))
+  expect(reperesAnnees(de(2014, 2025), 900)).toEqual(['2014', '2016', '2018', '2020', '2022', '2024'])
+  expect(reperesAnnees(de(2014, 2025), 330)).toEqual(['2015', '2020', '2025'])
+  expect(reperesAnnees(de(1950, 2025), 900)).toEqual(de(1950, 2025).filter((a) => Number(a) % 10 === 0))
+  expect(reperesAnnees(de(1950, 2025), 330)).toEqual(['1960', '1980', '2000', '2020'])
 })

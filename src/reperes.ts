@@ -19,6 +19,13 @@ export function reperesTemps(xs: string[], largeur: number): string[] {
   return debuts.filter((_, i) => i % Math.ceil(debuts.length / max) === 0)
 }
 
+/** Années écrites sous des colonnes, une par an : autant que la largeur le permet, sur des années rondes. */
+export function reperesAnnees(annees: string[], largeur: number): string[] {
+  const serre = annees.length / Math.max(4, Math.floor(largeur / 80))
+  const pas = PAS_ANNEES.find((p) => p >= serre) ?? 100
+  return annees.filter((a) => Number(a) % pas === 0)
+}
+
 /** Nom d'un repère sous l'axe : l'année d'une date, l'heure ronde, ou le mot entier. */
 export const nommerRepere = (x: string) => (/^\d\d:\d\d$/.test(x) ? `${Number(x.slice(0, 2))} h` : /^\d{4}-/.test(x) ? x.slice(0, 4) : x)
 

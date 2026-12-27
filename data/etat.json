@@ -205,5 +205,16 @@
       "questions/nature-hirondelles.json",
       "questions/nature-especes.json"
     ]
+  },
+  "risques": {
+    "collecteLe": "2026-12-27T16:00:44.821Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/risques-catastrophes.json",
+      "questions/risques-air.json",
+      "questions/risques-chaleur.json",
+      "questions/risques-gaz.json",
+      "questions/risques-dechets.json"
+    ]
   }
 }

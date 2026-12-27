@@ -165,6 +165,15 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(foret.y, '%'), nom: `de forêt, département de ${foret.x}`, detail: `en ${q('nature-foret').periode.fin}` },
     ]
   },
+  risques: (q) => {
+    const [gaz, dechets, chaleur] = [q('risques-gaz'), q('risques-dechets'), dernier(q('risques-chaleur'))]
+    const transports = dernier(gaz, 'Transports')
+    return [
+      { valeur: nombre(dernier(dechets, 'Recyclage et compost').y, 'kg'), nom: 'de déchets recyclés ou compostés par habitant', detail: `en ${dechets.periode.fin}` },
+      { valeur: nombre(transports.y, 'millions'), nom: 'de tonnes de gaz à effet de serre émises par les transports', detail: `en ${transports.x}` },
+      { valeur: nombre(100 * Math.round(chaleur.y! / 100)), nom: 'décès environ attribués à la chaleur', detail: `à l'été ${chaleur.x}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

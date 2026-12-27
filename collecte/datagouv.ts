@@ -47,13 +47,15 @@ interface OptionsCsv {
   separateur?: ',' | ';'
   /** Noms des colonnes d'un fichier qui commence directement par des données. */
   sansEntete?: string[]
+  /** Un fichier où les guillemets font partie du texte, au lieu d'entourer une case. */
+  guillemetsSimples?: boolean
 }
 
 /** Lit au fil de l'eau : le fichier ne tient jamais en entier en mémoire. */
-export async function* lignesCsv(flux: AsyncIterable<Uint8Array>, { colonnes, quoi, separateur = ',', sansEntete }: OptionsCsv): AsyncGenerator<Record<string, string>> {
+export async function* lignesCsv(flux: AsyncIterable<Uint8Array>, { colonnes, quoi, separateur = ',', sansEntete, guillemetsSimples = false }: OptionsCsv): AsyncGenerator<Record<string, string>> {
   let rangs: number[] | undefined
   let vide = true
-  const lignes = pipeline(Readable.from(flux), parse({ bom: true, skip_empty_lines: true, delimiter: separateur }), () => {})
+  const lignes = pipeline(Readable.from(flux), parse({ bom: true, skip_empty_lines: true, delimiter: separateur, ...(guillemetsSimples && { quote: false }) }), () => {})
   for await (const ligne of lignes as AsyncIterable<string[]>) {
     if (!rangs) {
       const noms = sansEntete ?? ligne

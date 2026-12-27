@@ -1,7 +1,7 @@
 import * as Plot from '@observablehq/plot'
 import { lirePeriode, lireValeur, nombre, precision } from '../format.ts'
 import type { Point, Question } from '../modele.ts'
-import { estHorizontal, HAUTEUR_GROUPE, HAUTEUR_LIGNE, nommerRepere, reperesTemps, seriesDe } from '../reperes.ts'
+import { estHorizontal, HAUTEUR_GROUPE, HAUTEUR_LIGNE, nommerRepere, reperesAnnees, reperesTemps, seriesDe } from '../reperes.ts'
 
 const CALME = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -157,7 +157,6 @@ function barres(points: Plein[], q: Question['graphique'], series: string[], lar
   const [hausses, baisses] = [points.filter((p) => p.y >= 0), points.filter((p) => p.y < 0)]
   const noms = points.map((p) => p.x)
   const bande = (largeur - 80) / noms.length
-  const pas = Math.ceil(noms.length / Math.max(4, Math.floor(largeur / 80)))
   const annees = noms.every((n) => /^\d{4}$/.test(n))
   const cote = Math.max(0.75, (bande - 30) / 2)
   const arrondi = bande > 12 ? 4 : 1
@@ -171,7 +170,7 @@ function barres(points: Plein[], q: Question['graphique'], series: string[], lar
     marginTop: 28,
     style,
     ariaLabel: description,
-    x: { domain: noms, label: null, tickSize: 0, padding: 0, ticks: annees ? noms.filter((n) => Number(n) % (pas > 10 ? 20 : 10) === 0) : noms, tickFormat: (d: string) => (largeur < 500 && noms.length === 12 ? d.slice(0, 1) : d) },
+    x: { domain: noms, label: null, tickSize: 0, padding: 0, ticks: annees ? reperesAnnees(noms, largeur) : noms, tickFormat: (d: string) => (largeur < 500 && noms.length === 12 ? d.slice(0, 1) : d) },
     y: { label: q.unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true, zero: true, insetBottom: baisses.length ? 18 : 0 },
     marks: [
       Plot.gridY({ stroke: 'var(--grille)', strokeOpacity: 1, ticks: 5 }),

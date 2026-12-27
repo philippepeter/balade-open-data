@@ -1,0 +1,1153 @@
+date_mesure,geocode_departement,libelle_departement,borne_inf,borne_sup,classe_age_deces_chaleur,type_periode,valeur
+2014-01-01,01,Ain,-3.0,19.0,Tous Ages,surveillance,9.0
+2014-01-01,01,Ain,-2.0,15.0,Plus de 75 ans,surveillance,7.0
+2014-01-01,01,Ain,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,01,Ain,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,02,Aisne,-1.0,22.0,Plus de 75 ans,surveillance,11.0
+2014-01-01,02,Aisne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,02,Aisne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,02,Aisne,1.0,32.0,Tous Ages,surveillance,17.0
+2014-01-01,03,Allier,-7.0,20.0,Tous Ages,surveillance,7.0
+2014-01-01,03,Allier,-4.0,17.0,Plus de 75 ans,surveillance,7.0
+2014-01-01,03,Allier,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,03,Allier,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,04,Alpes-de-Haute-Provence,-1.0,3.0,Plus de 75 ans,surveillance,1.0
+2014-01-01,04,Alpes-de-Haute-Provence,-1.0,4.0,Tous Ages,surveillance,2.0
+2014-01-01,04,Alpes-de-Haute-Provence,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,04,Alpes-de-Haute-Provence,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,05,Hautes-Alpes,-1.0,3.0,Plus de 75 ans,surveillance,1.0
+2014-01-01,05,Hautes-Alpes,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,05,Hautes-Alpes,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,05,Hautes-Alpes,0.0,4.0,Tous Ages,surveillance,2.0
+2014-01-01,06,Alpes-Maritimes,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,06,Alpes-Maritimes,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,06,Alpes-Maritimes,2.0,18.0,Plus de 75 ans,surveillance,11.0
+2014-01-01,06,Alpes-Maritimes,7.0,27.0,Tous Ages,surveillance,17.0
+2014-01-01,07,Ardèche,-1.0,5.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,07,Ardèche,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,07,Ardèche,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,07,Ardèche,0.0,7.0,Tous Ages,surveillance,4.0
+2014-01-01,08,Ardennes,-3.0,15.0,Tous Ages,surveillance,6.0
+2014-01-01,08,Ardennes,-2.0,11.0,Plus de 75 ans,surveillance,4.0
+2014-01-01,08,Ardennes,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,08,Ardennes,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,09,Ariège,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,09,Ariège,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,09,Ariège,0.0,6.0,Plus de 75 ans,surveillance,3.0
+2014-01-01,09,Ariège,0.0,7.0,Tous Ages,surveillance,3.0
+2014-01-01,10,Aube,-2.0,10.0,Plus de 75 ans,surveillance,4.0
+2014-01-01,10,Aube,-2.0,13.0,Tous Ages,surveillance,5.0
+2014-01-01,10,Aube,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,10,Aube,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,11,Aude,-1.0,10.0,Tous Ages,surveillance,5.0
+2014-01-01,11,Aude,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,11,Aude,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,11,Aude,0.0,8.0,Plus de 75 ans,surveillance,4.0
+2014-01-01,12,Aveyron,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,12,Aveyron,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,12,Aveyron,0.0,13.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,12,Aveyron,0.0,16.0,Tous Ages,surveillance,8.0
+2014-01-01,13,Bouches-du-Rhône,-6.0,33.0,Tous Ages,surveillance,14.0
+2014-01-01,13,Bouches-du-Rhône,-5.0,24.0,Plus de 75 ans,surveillance,9.0
+2014-01-01,13,Bouches-du-Rhône,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,13,Bouches-du-Rhône,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,14,Calvados,-13.0,18.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,14,Calvados,-10.0,35.0,Tous Ages,surveillance,13.0
+2014-01-01,14,Calvados,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,14,Calvados,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,15,Cantal,-2.0,9.0,Tous Ages,surveillance,4.0
+2014-01-01,15,Cantal,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,15,Cantal,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,15,Cantal,0.0,9.0,Plus de 75 ans,surveillance,5.0
+2014-01-01,16,Charente,-7.0,11.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,16,Charente,-5.0,16.0,Tous Ages,surveillance,5.0
+2014-01-01,16,Charente,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,16,Charente,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,17,Charente-Maritime,-11.0,27.0,Plus de 75 ans,surveillance,9.0
+2014-01-01,17,Charente-Maritime,-8.0,38.0,Tous Ages,surveillance,16.0
+2014-01-01,17,Charente-Maritime,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,17,Charente-Maritime,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,18,Cher,-4.0,12.0,Plus de 75 ans,surveillance,4.0
+2014-01-01,18,Cher,-3.0,15.0,Tous Ages,surveillance,6.0
+2014-01-01,18,Cher,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,18,Cher,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,19,Corrèze,-2.0,9.0,Plus de 75 ans,surveillance,4.0
+2014-01-01,19,Corrèze,-2.0,11.0,Tous Ages,surveillance,4.0
+2014-01-01,19,Corrèze,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,19,Corrèze,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,21,Côte-d'Or,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,21,Côte-d'Or,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,21,Côte-d'Or,0.0,16.0,Plus de 75 ans,surveillance,8.0
+2014-01-01,21,Côte-d'Or,0.0,21.0,Tous Ages,surveillance,10.0
+2014-01-01,22,Côtes-d'Armor,-17.0,29.0,Tous Ages,surveillance,6.0
+2014-01-01,22,Côtes-d'Armor,-16.0,18.0,Plus de 75 ans,surveillance,1.0
+2014-01-01,22,Côtes-d'Armor,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,22,Côtes-d'Armor,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,23,Creuse,-3.0,6.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,23,Creuse,-3.0,9.0,Tous Ages,surveillance,3.0
+2014-01-01,23,Creuse,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,23,Creuse,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,24,Dordogne,-4.0,20.0,Tous Ages,surveillance,8.0
+2014-01-01,24,Dordogne,-3.0,16.0,Plus de 75 ans,surveillance,7.0
+2014-01-01,24,Dordogne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,24,Dordogne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,25,Doubs,-6.0,18.0,Tous Ages,surveillance,7.0
+2014-01-01,25,Doubs,-2.0,15.0,Plus de 75 ans,surveillance,7.0
+2014-01-01,25,Doubs,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,25,Doubs,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,26,Drôme,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,26,Drôme,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,26,Drôme,1.0,12.0,Plus de 75 ans,surveillance,7.0
+2014-01-01,26,Drôme,1.0,15.0,Tous Ages,surveillance,8.0
+2014-01-01,27,Eure,-2.0,12.0,Plus de 75 ans,surveillance,5.0
+2014-01-01,27,Eure,-1.0,18.0,Tous Ages,surveillance,10.0
+2014-01-01,27,Eure,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,27,Eure,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,28,Eure-et-Loir,-1.0,18.0,Tous Ages,surveillance,9.0
+2014-01-01,28,Eure-et-Loir,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,28,Eure-et-Loir,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,28,Eure-et-Loir,0.0,15.0,Plus de 75 ans,surveillance,8.0
+2014-01-01,29,Finistère,-21.0,44.0,Plus de 75 ans,surveillance,10.0
+2014-01-01,29,Finistère,-16.0,72.0,Tous Ages,surveillance,27.0
+2014-01-01,29,Finistère,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,29,Finistère,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,2A,Corse-du-Sud,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,2A,Corse-du-Sud,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,2A,Corse-du-Sud,0.0,2.0,Plus de 75 ans,surveillance,1.0
+2014-01-01,2A,Corse-du-Sud,0.0,3.0,Tous Ages,surveillance,2.0
+2014-01-01,2B,Haute-Corse,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,2B,Haute-Corse,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,2B,Haute-Corse,0.0,1.0,Plus de 75 ans,surveillance,0.0
+2014-01-01,2B,Haute-Corse,0.0,1.0,Tous Ages,surveillance,0.0
+2014-01-01,30,Gard,-3.0,11.0,Plus de 75 ans,surveillance,4.0
+2014-01-01,30,Gard,-2.0,15.0,Tous Ages,surveillance,7.0
+2014-01-01,30,Gard,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,30,Gard,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,31,Haute-Garonne,-5.0,23.0,Plus de 75 ans,surveillance,10.0
+2014-01-01,31,Haute-Garonne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,31,Haute-Garonne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,31,Haute-Garonne,1.0,41.0,Tous Ages,surveillance,22.0
+2014-01-01,32,Gers,-3.0,7.0,Tous Ages,surveillance,2.0
+2014-01-01,32,Gers,-2.0,6.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,32,Gers,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,32,Gers,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,33,Gironde,-10.0,60.0,Tous Ages,surveillance,26.0
+2014-01-01,33,Gironde,-7.0,41.0,Plus de 75 ans,surveillance,17.0
+2014-01-01,33,Gironde,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,33,Gironde,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,34,Hérault,-31.0,16.0,Tous Ages,surveillance,0.0
+2014-01-01,34,Hérault,-27.0,9.0,Plus de 75 ans,surveillance,0.0
+2014-01-01,34,Hérault,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,34,Hérault,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,35,Ille-et-Vilaine,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,35,Ille-et-Vilaine,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,35,Ille-et-Vilaine,1.0,39.0,Plus de 75 ans,surveillance,21.0
+2014-01-01,35,Ille-et-Vilaine,10.0,62.0,Tous Ages,surveillance,38.0
+2014-01-01,36,Indre,-6.0,13.0,Tous Ages,surveillance,4.0
+2014-01-01,36,Indre,-3.0,13.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,36,Indre,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,36,Indre,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,37,Indre-et-Loire,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,37,Indre-et-Loire,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,37,Indre-et-Loire,5.0,28.0,Plus de 75 ans,surveillance,16.0
+2014-01-01,37,Indre-et-Loire,8.0,37.0,Tous Ages,surveillance,22.0
+2014-01-01,38,Isère,-8.0,21.0,Tous Ages,surveillance,7.0
+2014-01-01,38,Isère,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,38,Isère,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,38,Isère,0.0,21.0,Plus de 75 ans,surveillance,10.0
+2014-01-01,39,Jura,-2.0,6.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,39,Jura,-2.0,8.0,Tous Ages,surveillance,3.0
+2014-01-01,39,Jura,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,39,Jura,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,40,Landes,-4.0,15.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,40,Landes,-4.0,21.0,Tous Ages,surveillance,9.0
+2014-01-01,40,Landes,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,40,Landes,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,41,Loir-et-Cher,-3.0,13.0,Plus de 75 ans,surveillance,5.0
+2014-01-01,41,Loir-et-Cher,-3.0,16.0,Tous Ages,surveillance,7.0
+2014-01-01,41,Loir-et-Cher,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,41,Loir-et-Cher,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,42,Loire,-1.0,38.0,Tous Ages,surveillance,19.0
+2014-01-01,42,Loire,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,42,Loire,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,42,Loire,5.0,36.0,Plus de 75 ans,surveillance,21.0
+2014-01-01,43,Haute-Loire,-2.0,6.0,Tous Ages,surveillance,2.0
+2014-01-01,43,Haute-Loire,-1.0,4.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,43,Haute-Loire,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,43,Haute-Loire,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,44,Loire-Atlantique,-10.0,62.0,Tous Ages,surveillance,26.0
+2014-01-01,44,Loire-Atlantique,-7.0,44.0,Plus de 75 ans,surveillance,19.0
+2014-01-01,44,Loire-Atlantique,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,44,Loire-Atlantique,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,45,Loiret,-3.0,15.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,45,Loiret,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,45,Loiret,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,45,Loiret,2.0,25.0,Tous Ages,surveillance,14.0
+2014-01-01,46,Lot,-1.0,7.0,Plus de 75 ans,surveillance,3.0
+2014-01-01,46,Lot,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,46,Lot,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,46,Lot,0.0,10.0,Tous Ages,surveillance,4.0
+2014-01-01,47,Lot-et-Garonne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,47,Lot-et-Garonne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,47,Lot-et-Garonne,0.0,22.0,Tous Ages,surveillance,11.0
+2014-01-01,47,Lot-et-Garonne,1.0,18.0,Plus de 75 ans,surveillance,10.0
+2014-01-01,48,Lozère,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,48,Lozère,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,48,Lozère,0.0,2.0,Plus de 75 ans,surveillance,1.0
+2014-01-01,48,Lozère,0.0,2.0,Tous Ages,surveillance,1.0
+2014-01-01,49,Maine-et-Loire,-2.0,25.0,Plus de 75 ans,surveillance,12.0
+2014-01-01,49,Maine-et-Loire,-2.0,35.0,Tous Ages,surveillance,17.0
+2014-01-01,49,Maine-et-Loire,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,49,Maine-et-Loire,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,50,Manche,-14.0,22.0,Tous Ages,surveillance,4.0
+2014-01-01,50,Manche,-13.0,15.0,Plus de 75 ans,surveillance,1.0
+2014-01-01,50,Manche,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,50,Manche,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,51,Marne,-6.0,16.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,51,Marne,-5.0,30.0,Tous Ages,surveillance,14.0
+2014-01-01,51,Marne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,51,Marne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,52,Haute-Marne,-3.0,5.0,Plus de 75 ans,surveillance,1.0
+2014-01-01,52,Haute-Marne,-2.0,8.0,Tous Ages,surveillance,3.0
+2014-01-01,52,Haute-Marne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,52,Haute-Marne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,53,Mayenne,-2.0,11.0,Plus de 75 ans,surveillance,4.0
+2014-01-01,53,Mayenne,-2.0,13.0,Tous Ages,surveillance,6.0
+2014-01-01,53,Mayenne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,53,Mayenne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,54,Meurthe-et-Moselle,-3.0,20.0,Plus de 75 ans,surveillance,9.0
+2014-01-01,54,Meurthe-et-Moselle,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,54,Meurthe-et-Moselle,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,54,Meurthe-et-Moselle,1.0,33.0,Tous Ages,surveillance,18.0
+2014-01-01,55,Meuse,-3.0,7.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,55,Meuse,-3.0,10.0,Tous Ages,surveillance,4.0
+2014-01-01,55,Meuse,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,55,Meuse,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,56,Morbihan,-25.0,44.0,Tous Ages,surveillance,10.0
+2014-01-01,56,Morbihan,-20.0,34.0,Plus de 75 ans,surveillance,8.0
+2014-01-01,56,Morbihan,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,56,Morbihan,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,57,Moselle,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,57,Moselle,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,57,Moselle,4.0,38.0,Plus de 75 ans,surveillance,21.0
+2014-01-01,57,Moselle,15.0,61.0,Tous Ages,surveillance,37.0
+2014-01-01,58,Nièvre,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,58,Nièvre,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,58,Nièvre,2.0,16.0,Plus de 75 ans,surveillance,9.0
+2014-01-01,58,Nièvre,4.0,22.0,Tous Ages,surveillance,13.0
+2014-01-01,59,Nord,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,59,Nord,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,59,Nord,15.0,70.0,Plus de 75 ans,surveillance,45.0
+2014-01-01,59,Nord,25.0,104.0,Tous Ages,surveillance,68.0
+2014-01-01,60,Oise,-8.0,13.0,Plus de 75 ans,surveillance,3.0
+2014-01-01,60,Oise,-3.0,25.0,Tous Ages,surveillance,11.0
+2014-01-01,60,Oise,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,60,Oise,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,61,Orne,-1.0,11.0,Plus de 75 ans,surveillance,5.0
+2014-01-01,61,Orne,-1.0,13.0,Tous Ages,surveillance,6.0
+2014-01-01,61,Orne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,61,Orne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,62,Pas-de-Calais,-1.0,50.0,Plus de 75 ans,surveillance,26.0
+2014-01-01,62,Pas-de-Calais,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,62,Pas-de-Calais,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,62,Pas-de-Calais,0.0,74.0,Tous Ages,surveillance,38.0
+2014-01-01,63,Puy-de-Dôme,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,63,Puy-de-Dôme,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,63,Puy-de-Dôme,2.0,22.0,Plus de 75 ans,surveillance,12.0
+2014-01-01,63,Puy-de-Dôme,2.0,29.0,Tous Ages,surveillance,16.0
+2014-01-01,64,Pyrénées-Atlantiques,-11.0,23.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,64,Pyrénées-Atlantiques,-9.0,33.0,Tous Ages,surveillance,12.0
+2014-01-01,64,Pyrénées-Atlantiques,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,64,Pyrénées-Atlantiques,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,65,Hautes-Pyrénées,-5.0,9.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,65,Hautes-Pyrénées,-3.0,15.0,Tous Ages,surveillance,6.0
+2014-01-01,65,Hautes-Pyrénées,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,65,Hautes-Pyrénées,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,66,Pyrénées-Orientales,-4.0,16.0,Tous Ages,surveillance,6.0
+2014-01-01,66,Pyrénées-Orientales,-1.0,14.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,66,Pyrénées-Orientales,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,66,Pyrénées-Orientales,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,67,Bas-Rhin,3.0,37.0,Tous Ages,surveillance,20.0
+2014-01-01,67,Bas-Rhin,6.0,12.0,Plus de 75 ans,canicule,9.0
+2014-01-01,67,Bas-Rhin,6.0,33.0,Plus de 75 ans,surveillance,20.0
+2014-01-01,67,Bas-Rhin,11.0,16.0,Tous Ages,canicule,14.0
+2014-01-01,68,Haut-Rhin,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,68,Haut-Rhin,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,68,Haut-Rhin,8.0,31.0,Plus de 75 ans,surveillance,20.0
+2014-01-01,68,Haut-Rhin,9.0,38.0,Tous Ages,surveillance,25.0
+2014-01-01,69,Rhône,-11.0,24.0,Plus de 75 ans,surveillance,8.0
+2014-01-01,69,Rhône,-10.0,40.0,Tous Ages,surveillance,16.0
+2014-01-01,69,Rhône,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,69,Rhône,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,70,Haute-Saône,-2.0,8.0,Plus de 75 ans,surveillance,3.0
+2014-01-01,70,Haute-Saône,-2.0,10.0,Tous Ages,surveillance,4.0
+2014-01-01,70,Haute-Saône,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,70,Haute-Saône,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,71,Saône-et-Loire,-2.0,22.0,Tous Ages,surveillance,10.0
+2014-01-01,71,Saône-et-Loire,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,71,Saône-et-Loire,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,71,Saône-et-Loire,2.0,20.0,Plus de 75 ans,surveillance,11.0
+2014-01-01,72,Sarthe,-2.0,21.0,Plus de 75 ans,surveillance,10.0
+2014-01-01,72,Sarthe,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,72,Sarthe,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,72,Sarthe,1.0,30.0,Tous Ages,surveillance,16.0
+2014-01-01,73,Savoie,-3.0,8.0,Plus de 75 ans,surveillance,3.0
+2014-01-01,73,Savoie,-3.0,12.0,Tous Ages,surveillance,5.0
+2014-01-01,73,Savoie,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,73,Savoie,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,74,Haute-Savoie,-5.0,18.0,Tous Ages,surveillance,7.0
+2014-01-01,74,Haute-Savoie,-2.0,13.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,74,Haute-Savoie,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,74,Haute-Savoie,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,75,Paris,-3.0,39.0,Plus de 75 ans,surveillance,18.0
+2014-01-01,75,Paris,2.0,13.0,Plus de 75 ans,canicule,7.0
+2014-01-01,75,Paris,7.0,74.0,Tous Ages,surveillance,41.0
+2014-01-01,75,Paris,8.0,23.0,Tous Ages,canicule,15.0
+2014-01-01,76,Seine-Maritime,-3.0,51.0,Tous Ages,surveillance,24.0
+2014-01-01,76,Seine-Maritime,-2.0,33.0,Plus de 75 ans,surveillance,16.0
+2014-01-01,76,Seine-Maritime,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,76,Seine-Maritime,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,77,Seine-et-Marne,-12.0,24.0,Tous Ages,surveillance,6.0
+2014-01-01,77,Seine-et-Marne,-10.0,15.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,77,Seine-et-Marne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,77,Seine-et-Marne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,78,Yvelines,-2.0,22.0,Plus de 75 ans,surveillance,10.0
+2014-01-01,78,Yvelines,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,78,Yvelines,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,78,Yvelines,0.0,33.0,Tous Ages,surveillance,16.0
+2014-01-01,79,Deux-Sèvres,-6.0,11.0,Plus de 75 ans,surveillance,3.0
+2014-01-01,79,Deux-Sèvres,-2.0,17.0,Tous Ages,surveillance,7.0
+2014-01-01,79,Deux-Sèvres,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,79,Deux-Sèvres,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,80,Somme,-8.0,19.0,Tous Ages,surveillance,6.0
+2014-01-01,80,Somme,-5.0,15.0,Plus de 75 ans,surveillance,5.0
+2014-01-01,80,Somme,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,80,Somme,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,81,Tarn,-4.0,10.0,Plus de 75 ans,surveillance,3.0
+2014-01-01,81,Tarn,-4.0,14.0,Tous Ages,surveillance,5.0
+2014-01-01,81,Tarn,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,81,Tarn,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,82,Tarn-et-Garonne,-3.0,6.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,82,Tarn-et-Garonne,-2.0,9.0,Tous Ages,surveillance,4.0
+2014-01-01,82,Tarn-et-Garonne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,82,Tarn-et-Garonne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,83,Var,-17.0,33.0,Plus de 75 ans,surveillance,9.0
+2014-01-01,83,Var,-14.0,41.0,Tous Ages,surveillance,13.0
+2014-01-01,83,Var,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,83,Var,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,84,Vaucluse,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,84,Vaucluse,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,84,Vaucluse,0.0,11.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,84,Vaucluse,0.0,15.0,Tous Ages,surveillance,8.0
+2014-01-01,85,Vendée,-11.0,32.0,Tous Ages,surveillance,11.0
+2014-01-01,85,Vendée,-10.0,22.0,Plus de 75 ans,surveillance,6.0
+2014-01-01,85,Vendée,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,85,Vendée,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,86,Vienne,-7.0,20.0,Tous Ages,surveillance,7.0
+2014-01-01,86,Vienne,-6.0,13.0,Plus de 75 ans,surveillance,4.0
+2014-01-01,86,Vienne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,86,Vienne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,87,Haute-Vienne,-1.0,16.0,Plus de 75 ans,surveillance,8.0
+2014-01-01,87,Haute-Vienne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,87,Haute-Vienne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,87,Haute-Vienne,0.0,21.0,Tous Ages,surveillance,11.0
+2014-01-01,88,Vosges,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,88,Vosges,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,88,Vosges,1.0,16.0,Plus de 75 ans,surveillance,8.0
+2014-01-01,88,Vosges,2.0,21.0,Tous Ages,surveillance,12.0
+2014-01-01,89,Yonne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,89,Yonne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,89,Yonne,0.0,18.0,Plus de 75 ans,surveillance,9.0
+2014-01-01,89,Yonne,1.0,23.0,Tous Ages,surveillance,13.0
+2014-01-01,90,Territoire de Belfort,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,90,Territoire de Belfort,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,90,Territoire de Belfort,0.0,4.0,Plus de 75 ans,surveillance,2.0
+2014-01-01,90,Territoire de Belfort,0.0,6.0,Tous Ages,surveillance,3.0
+2014-01-01,91,Essonne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,91,Essonne,0.0,0.0,Tous Ages,canicule,0.0
+2014-01-01,91,Essonne,1.0,30.0,Tous Ages,surveillance,15.0
+2014-01-01,91,Essonne,5.0,26.0,Plus de 75 ans,surveillance,16.0
+2014-01-01,92,Hauts-de-Seine,-11.0,33.0,Tous Ages,surveillance,11.0
+2014-01-01,92,Hauts-de-Seine,-8.0,23.0,Plus de 75 ans,surveillance,7.0
+2014-01-01,92,Hauts-de-Seine,0.0,8.0,Plus de 75 ans,canicule,4.0
+2014-01-01,92,Hauts-de-Seine,1.0,11.0,Tous Ages,canicule,6.0
+2014-01-01,93,Seine-Saint-Denis,-4.0,20.0,Plus de 75 ans,surveillance,8.0
+2014-01-01,93,Seine-Saint-Denis,-4.0,33.0,Tous Ages,surveillance,16.0
+2014-01-01,93,Seine-Saint-Denis,1.0,7.0,Plus de 75 ans,canicule,4.0
+2014-01-01,93,Seine-Saint-Denis,2.0,10.0,Tous Ages,canicule,6.0
+2014-01-01,94,Val-de-Marne,-5.0,32.0,Tous Ages,surveillance,15.0
+2014-01-01,94,Val-de-Marne,-1.0,24.0,Plus de 75 ans,surveillance,12.0
+2014-01-01,94,Val-de-Marne,2.0,9.0,Plus de 75 ans,canicule,6.0
+2014-01-01,94,Val-de-Marne,2.0,11.0,Tous Ages,canicule,7.0
+2014-01-01,95,Val-d'Oise,-6.0,22.0,Tous Ages,surveillance,8.0
+2014-01-01,95,Val-d'Oise,-4.0,17.0,Plus de 75 ans,surveillance,7.0
+2014-01-01,95,Val-d'Oise,0.0,0.0,Plus de 75 ans,canicule,0.0
+2014-01-01,95,Val-d'Oise,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,01,Ain,-7.0,54.0,Tous Ages,surveillance,26.0
+2022-01-01,01,Ain,-4.0,7.0,Plus de 75 ans,canicule,2.0
+2022-01-01,01,Ain,-4.0,8.0,Tous Ages,canicule,3.0
+2022-01-01,01,Ain,-4.0,39.0,Plus de 75 ans,surveillance,20.0
+2022-01-01,02,Aisne,-3.0,75.0,Tous Ages,surveillance,36.0
+2022-01-01,02,Aisne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,02,Aisne,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,02,Aisne,13.0,43.0,Plus de 75 ans,surveillance,30.0
+2022-01-01,03,Allier,0.0,7.0,Plus de 75 ans,canicule,4.0
+2022-01-01,03,Allier,2.0,10.0,Tous Ages,canicule,7.0
+2022-01-01,03,Allier,3.0,52.0,Tous Ages,surveillance,29.0
+2022-01-01,03,Allier,10.0,32.0,Plus de 75 ans,surveillance,22.0
+2022-01-01,04,Alpes-de-Haute-Provence,-6.0,42.0,Plus de 75 ans,canicule,22.0
+2022-01-01,04,Alpes-de-Haute-Provence,-3.0,57.0,Plus de 75 ans,surveillance,32.0
+2022-01-01,04,Alpes-de-Haute-Provence,8.0,54.0,Tous Ages,canicule,35.0
+2022-01-01,04,Alpes-de-Haute-Provence,15.0,73.0,Tous Ages,surveillance,49.0
+2022-01-01,05,Hautes-Alpes,-2.0,9.0,Plus de 75 ans,canicule,5.0
+2022-01-01,05,Hautes-Alpes,-2.0,12.0,Tous Ages,canicule,6.0
+2022-01-01,05,Hautes-Alpes,-2.0,43.0,Plus de 75 ans,surveillance,25.0
+2022-01-01,05,Hautes-Alpes,0.0,53.0,Tous Ages,surveillance,30.0
+2022-01-01,06,Alpes-Maritimes,14.0,127.0,Plus de 75 ans,canicule,79.0
+2022-01-01,06,Alpes-Maritimes,28.0,162.0,Tous Ages,canicule,99.0
+2022-01-01,06,Alpes-Maritimes,33.0,262.0,Tous Ages,surveillance,154.0
+2022-01-01,06,Alpes-Maritimes,52.0,186.0,Plus de 75 ans,surveillance,125.0
+2022-01-01,07,Ardèche,-19.0,74.0,Plus de 75 ans,surveillance,32.0
+2022-01-01,07,Ardèche,-10.0,21.0,Plus de 75 ans,canicule,8.0
+2022-01-01,07,Ardèche,-2.0,30.0,Tous Ages,canicule,15.0
+2022-01-01,07,Ardèche,6.0,103.0,Tous Ages,surveillance,55.0
+2022-01-01,08,Ardennes,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,08,Ardennes,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,08,Ardennes,3.0,36.0,Tous Ages,surveillance,20.0
+2022-01-01,08,Ardennes,6.0,20.0,Plus de 75 ans,surveillance,13.0
+2022-01-01,09,Ariège,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,09,Ariège,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,09,Ariège,8.0,37.0,Plus de 75 ans,surveillance,24.0
+2022-01-01,09,Ariège,8.0,50.0,Tous Ages,surveillance,31.0
+2022-01-01,10,Aube,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,10,Aube,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,10,Aube,0.0,41.0,Tous Ages,surveillance,20.0
+2022-01-01,10,Aube,1.0,22.0,Plus de 75 ans,surveillance,12.0
+2022-01-01,11,Aude,0.0,11.0,Plus de 75 ans,canicule,7.0
+2022-01-01,11,Aude,0.0,14.0,Tous Ages,canicule,8.0
+2022-01-01,11,Aude,9.0,96.0,Tous Ages,surveillance,58.0
+2022-01-01,11,Aude,18.0,65.0,Plus de 75 ans,surveillance,44.0
+2022-01-01,12,Aveyron,7.0,28.0,Tous Ages,canicule,18.0
+2022-01-01,12,Aveyron,8.0,25.0,Plus de 75 ans,canicule,17.0
+2022-01-01,12,Aveyron,25.0,91.0,Tous Ages,surveillance,57.0
+2022-01-01,12,Aveyron,27.0,72.0,Plus de 75 ans,surveillance,51.0
+2022-01-01,13,Bouches-du-Rhône,-21.0,54.0,Plus de 75 ans,canicule,20.0
+2022-01-01,13,Bouches-du-Rhône,-16.0,289.0,Plus de 75 ans,surveillance,147.0
+2022-01-01,13,Bouches-du-Rhône,-7.0,81.0,Tous Ages,canicule,42.0
+2022-01-01,13,Bouches-du-Rhône,63.0,454.0,Tous Ages,surveillance,274.0
+2022-01-01,14,Calvados,-5.0,92.0,Tous Ages,surveillance,46.0
+2022-01-01,14,Calvados,-2.0,20.0,Tous Ages,canicule,10.0
+2022-01-01,14,Calvados,1.0,17.0,Plus de 75 ans,canicule,10.0
+2022-01-01,14,Calvados,22.0,59.0,Plus de 75 ans,surveillance,41.0
+2022-01-01,15,Cantal,-2.0,18.0,Plus de 75 ans,canicule,10.0
+2022-01-01,15,Cantal,2.0,38.0,Plus de 75 ans,surveillance,23.0
+2022-01-01,15,Cantal,3.0,23.0,Tous Ages,canicule,14.0
+2022-01-01,15,Cantal,9.0,50.0,Tous Ages,surveillance,32.0
+2022-01-01,16,Charente,2.0,43.0,Plus de 75 ans,canicule,25.0
+2022-01-01,16,Charente,13.0,69.0,Plus de 75 ans,surveillance,44.0
+2022-01-01,16,Charente,14.0,60.0,Tous Ages,canicule,38.0
+2022-01-01,16,Charente,24.0,105.0,Tous Ages,surveillance,64.0
+2022-01-01,17,Charente-Maritime,5.0,59.0,Tous Ages,canicule,36.0
+2022-01-01,17,Charente-Maritime,10.0,53.0,Plus de 75 ans,canicule,35.0
+2022-01-01,17,Charente-Maritime,18.0,141.0,Tous Ages,surveillance,84.0
+2022-01-01,17,Charente-Maritime,34.0,104.0,Plus de 75 ans,surveillance,74.0
+2022-01-01,18,Cher,-1.0,6.0,Plus de 75 ans,canicule,3.0
+2022-01-01,18,Cher,0.0,8.0,Tous Ages,canicule,4.0
+2022-01-01,18,Cher,3.0,59.0,Tous Ages,surveillance,33.0
+2022-01-01,18,Cher,6.0,39.0,Plus de 75 ans,surveillance,24.0
+2022-01-01,19,Corrèze,-4.0,13.0,Plus de 75 ans,canicule,6.0
+2022-01-01,19,Corrèze,-2.0,41.0,Plus de 75 ans,surveillance,20.0
+2022-01-01,19,Corrèze,-2.0,54.0,Tous Ages,surveillance,27.0
+2022-01-01,19,Corrèze,0.0,16.0,Tous Ages,canicule,9.0
+2022-01-01,21,Côte-d'Or,1.0,22.0,Plus de 75 ans,canicule,12.0
+2022-01-01,21,Côte-d'Or,2.0,31.0,Tous Ages,canicule,18.0
+2022-01-01,21,Côte-d'Or,14.0,66.0,Plus de 75 ans,surveillance,43.0
+2022-01-01,21,Côte-d'Or,14.0,112.0,Tous Ages,surveillance,65.0
+2022-01-01,22,Côtes-d'Armor,-1.0,15.0,Plus de 75 ans,canicule,8.0
+2022-01-01,22,Côtes-d'Armor,2.0,20.0,Tous Ages,canicule,12.0
+2022-01-01,22,Côtes-d'Armor,17.0,50.0,Plus de 75 ans,surveillance,35.0
+2022-01-01,22,Côtes-d'Armor,21.0,98.0,Tous Ages,surveillance,60.0
+2022-01-01,23,Creuse,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,23,Creuse,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,23,Creuse,3.0,30.0,Tous Ages,surveillance,18.0
+2022-01-01,23,Creuse,6.0,21.0,Plus de 75 ans,surveillance,14.0
+2022-01-01,24,Dordogne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,24,Dordogne,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,24,Dordogne,15.0,94.0,Tous Ages,surveillance,56.0
+2022-01-01,24,Dordogne,27.0,79.0,Plus de 75 ans,surveillance,54.0
+2022-01-01,25,Doubs,-6.0,30.0,Plus de 75 ans,canicule,15.0
+2022-01-01,25,Doubs,-6.0,42.0,Tous Ages,canicule,22.0
+2022-01-01,25,Doubs,-2.0,83.0,Tous Ages,surveillance,44.0
+2022-01-01,25,Doubs,2.0,53.0,Plus de 75 ans,surveillance,31.0
+2022-01-01,26,Drôme,-9.0,78.0,Plus de 75 ans,canicule,39.0
+2022-01-01,26,Drôme,0.0,100.0,Tous Ages,canicule,57.0
+2022-01-01,26,Drôme,0.0,102.0,Plus de 75 ans,surveillance,57.0
+2022-01-01,26,Drôme,15.0,140.0,Tous Ages,surveillance,83.0
+2022-01-01,27,Eure,-1.0,9.0,Plus de 75 ans,canicule,5.0
+2022-01-01,27,Eure,0.0,12.0,Tous Ages,canicule,7.0
+2022-01-01,27,Eure,7.0,74.0,Tous Ages,surveillance,42.0
+2022-01-01,27,Eure,13.0,41.0,Plus de 75 ans,surveillance,28.0
+2022-01-01,28,Eure-et-Loir,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,28,Eure-et-Loir,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,28,Eure-et-Loir,5.0,74.0,Tous Ages,surveillance,41.0
+2022-01-01,28,Eure-et-Loir,17.0,43.0,Plus de 75 ans,surveillance,31.0
+2022-01-01,29,Finistère,37.0,90.0,Tous Ages,canicule,66.0
+2022-01-01,29,Finistère,42.0,78.0,Plus de 75 ans,canicule,62.0
+2022-01-01,29,Finistère,79.0,228.0,Tous Ages,surveillance,152.0
+2022-01-01,29,Finistère,96.0,172.0,Plus de 75 ans,surveillance,136.0
+2022-01-01,2A,Corse-du-Sud,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,2A,Corse-du-Sud,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,2A,Corse-du-Sud,3.0,39.0,Tous Ages,surveillance,22.0
+2022-01-01,2A,Corse-du-Sud,5.0,22.0,Plus de 75 ans,surveillance,14.0
+2022-01-01,2B,Haute-Corse,-13.0,25.0,Plus de 75 ans,canicule,9.0
+2022-01-01,2B,Haute-Corse,-10.0,35.0,Plus de 75 ans,surveillance,16.0
+2022-01-01,2B,Haute-Corse,-4.0,38.0,Tous Ages,canicule,19.0
+2022-01-01,2B,Haute-Corse,-1.0,52.0,Tous Ages,surveillance,27.0
+2022-01-01,30,Gard,25.0,116.0,Plus de 75 ans,canicule,74.0
+2022-01-01,30,Gard,32.0,144.0,Tous Ages,canicule,93.0
+2022-01-01,30,Gard,42.0,154.0,Plus de 75 ans,surveillance,103.0
+2022-01-01,30,Gard,43.0,199.0,Tous Ages,surveillance,128.0
+2022-01-01,31,Haute-Garonne,-24.0,70.0,Plus de 75 ans,canicule,28.0
+2022-01-01,31,Haute-Garonne,-22.0,90.0,Tous Ages,canicule,38.0
+2022-01-01,31,Haute-Garonne,-14.0,215.0,Tous Ages,surveillance,110.0
+2022-01-01,31,Haute-Garonne,-11.0,154.0,Plus de 75 ans,surveillance,78.0
+2022-01-01,32,Gers,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,32,Gers,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,32,Gers,7.0,59.0,Tous Ages,surveillance,34.0
+2022-01-01,32,Gers,8.0,46.0,Plus de 75 ans,surveillance,28.0
+2022-01-01,33,Gironde,13.0,113.0,Plus de 75 ans,canicule,67.0
+2022-01-01,33,Gironde,29.0,144.0,Tous Ages,canicule,89.0
+2022-01-01,33,Gironde,62.0,230.0,Plus de 75 ans,surveillance,150.0
+2022-01-01,33,Gironde,77.0,323.0,Tous Ages,surveillance,200.0
+2022-01-01,34,Hérault,13.0,118.0,Plus de 75 ans,canicule,72.0
+2022-01-01,34,Hérault,18.0,146.0,Tous Ages,canicule,89.0
+2022-01-01,34,Hérault,35.0,278.0,Tous Ages,surveillance,166.0
+2022-01-01,34,Hérault,40.0,214.0,Plus de 75 ans,surveillance,138.0
+2022-01-01,35,Ille-et-Vilaine,6.0,22.0,Plus de 75 ans,canicule,16.0
+2022-01-01,35,Ille-et-Vilaine,13.0,33.0,Tous Ages,canicule,24.0
+2022-01-01,35,Ille-et-Vilaine,46.0,108.0,Plus de 75 ans,surveillance,79.0
+2022-01-01,35,Ille-et-Vilaine,53.0,199.0,Tous Ages,surveillance,130.0
+2022-01-01,36,Indre,-5.0,39.0,Tous Ages,surveillance,20.0
+2022-01-01,36,Indre,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,36,Indre,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,36,Indre,1.0,27.0,Plus de 75 ans,surveillance,15.0
+2022-01-01,37,Indre-et-Loire,-21.0,98.0,Tous Ages,surveillance,41.0
+2022-01-01,37,Indre-et-Loire,-15.0,27.0,Tous Ages,canicule,8.0
+2022-01-01,37,Indre-et-Loire,-9.0,23.0,Plus de 75 ans,canicule,10.0
+2022-01-01,37,Indre-et-Loire,-2.0,69.0,Plus de 75 ans,surveillance,38.0
+2022-01-01,38,Isère,16.0,146.0,Plus de 75 ans,canicule,91.0
+2022-01-01,38,Isère,31.0,169.0,Plus de 75 ans,surveillance,109.0
+2022-01-01,38,Isère,52.0,190.0,Tous Ages,canicule,123.0
+2022-01-01,38,Isère,58.0,219.0,Tous Ages,surveillance,139.0
+2022-01-01,39,Jura,2.0,25.0,Tous Ages,canicule,15.0
+2022-01-01,39,Jura,2.0,44.0,Tous Ages,surveillance,24.0
+2022-01-01,39,Jura,3.0,21.0,Plus de 75 ans,canicule,13.0
+2022-01-01,39,Jura,8.0,34.0,Plus de 75 ans,surveillance,23.0
+2022-01-01,40,Landes,-1.0,12.0,Plus de 75 ans,canicule,7.0
+2022-01-01,40,Landes,0.0,14.0,Tous Ages,canicule,8.0
+2022-01-01,40,Landes,4.0,102.0,Tous Ages,surveillance,55.0
+2022-01-01,40,Landes,16.0,82.0,Plus de 75 ans,surveillance,52.0
+2022-01-01,41,Loir-et-Cher,0.0,8.0,Plus de 75 ans,canicule,4.0
+2022-01-01,41,Loir-et-Cher,0.0,9.0,Tous Ages,canicule,5.0
+2022-01-01,41,Loir-et-Cher,5.0,75.0,Tous Ages,surveillance,42.0
+2022-01-01,41,Loir-et-Cher,7.0,53.0,Plus de 75 ans,surveillance,32.0
+2022-01-01,42,Loire,22.0,52.0,Plus de 75 ans,canicule,39.0
+2022-01-01,42,Loire,27.0,62.0,Tous Ages,canicule,46.0
+2022-01-01,42,Loire,61.0,125.0,Plus de 75 ans,surveillance,95.0
+2022-01-01,42,Loire,64.0,168.0,Tous Ages,surveillance,118.0
+2022-01-01,43,Haute-Loire,-6.0,43.0,Plus de 75 ans,surveillance,22.0
+2022-01-01,43,Haute-Loire,-5.0,15.0,Plus de 75 ans,canicule,7.0
+2022-01-01,43,Haute-Loire,-3.0,18.0,Tous Ages,canicule,10.0
+2022-01-01,43,Haute-Loire,-1.0,53.0,Tous Ages,surveillance,29.0
+2022-01-01,44,Loire-Atlantique,26.0,68.0,Plus de 75 ans,canicule,50.0
+2022-01-01,44,Loire-Atlantique,32.0,90.0,Tous Ages,canicule,64.0
+2022-01-01,44,Loire-Atlantique,83.0,184.0,Plus de 75 ans,surveillance,138.0
+2022-01-01,44,Loire-Atlantique,98.0,296.0,Tous Ages,surveillance,199.0
+2022-01-01,45,Loiret,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,45,Loiret,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,45,Loiret,5.0,94.0,Tous Ages,surveillance,52.0
+2022-01-01,45,Loiret,12.0,59.0,Plus de 75 ans,surveillance,36.0
+2022-01-01,46,Lot,4.0,13.0,Plus de 75 ans,canicule,9.0
+2022-01-01,46,Lot,4.0,15.0,Tous Ages,canicule,10.0
+2022-01-01,46,Lot,10.0,48.0,Tous Ages,surveillance,30.0
+2022-01-01,46,Lot,14.0,40.0,Plus de 75 ans,surveillance,29.0
+2022-01-01,47,Lot-et-Garonne,-1.0,12.0,Plus de 75 ans,canicule,7.0
+2022-01-01,47,Lot-et-Garonne,1.0,14.0,Tous Ages,canicule,9.0
+2022-01-01,47,Lot-et-Garonne,17.0,86.0,Plus de 75 ans,surveillance,56.0
+2022-01-01,47,Lot-et-Garonne,33.0,121.0,Tous Ages,surveillance,81.0
+2022-01-01,48,Lozère,-3.0,23.0,Plus de 75 ans,surveillance,11.0
+2022-01-01,48,Lozère,-3.0,27.0,Tous Ages,surveillance,13.0
+2022-01-01,48,Lozère,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,48,Lozère,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,49,Maine-et-Loire,7.0,22.0,Plus de 75 ans,canicule,15.0
+2022-01-01,49,Maine-et-Loire,9.0,28.0,Tous Ages,canicule,19.0
+2022-01-01,49,Maine-et-Loire,26.0,155.0,Tous Ages,surveillance,94.0
+2022-01-01,49,Maine-et-Loire,43.0,98.0,Plus de 75 ans,surveillance,73.0
+2022-01-01,50,Manche,16.0,45.0,Tous Ages,canicule,33.0
+2022-01-01,50,Manche,19.0,38.0,Plus de 75 ans,canicule,30.0
+2022-01-01,50,Manche,36.0,118.0,Tous Ages,surveillance,80.0
+2022-01-01,50,Manche,47.0,90.0,Plus de 75 ans,surveillance,70.0
+2022-01-01,51,Marne,-8.0,84.0,Tous Ages,surveillance,42.0
+2022-01-01,51,Marne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,51,Marne,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,51,Marne,22.0,45.0,Plus de 75 ans,surveillance,34.0
+2022-01-01,52,Haute-Marne,-2.0,30.0,Tous Ages,surveillance,16.0
+2022-01-01,52,Haute-Marne,-1.0,7.0,Plus de 75 ans,canicule,3.0
+2022-01-01,52,Haute-Marne,0.0,10.0,Tous Ages,canicule,6.0
+2022-01-01,52,Haute-Marne,1.0,19.0,Plus de 75 ans,surveillance,11.0
+2022-01-01,53,Mayenne,1.0,9.0,Plus de 75 ans,canicule,6.0
+2022-01-01,53,Mayenne,1.0,10.0,Tous Ages,canicule,6.0
+2022-01-01,53,Mayenne,10.0,58.0,Tous Ages,surveillance,36.0
+2022-01-01,53,Mayenne,11.0,41.0,Plus de 75 ans,surveillance,27.0
+2022-01-01,54,Meurthe-et-Moselle,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,54,Meurthe-et-Moselle,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,54,Meurthe-et-Moselle,8.0,66.0,Plus de 75 ans,surveillance,40.0
+2022-01-01,54,Meurthe-et-Moselle,13.0,120.0,Tous Ages,surveillance,71.0
+2022-01-01,55,Meuse,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,55,Meuse,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,55,Meuse,2.0,34.0,Tous Ages,surveillance,18.0
+2022-01-01,55,Meuse,7.0,21.0,Plus de 75 ans,surveillance,15.0
+2022-01-01,56,Morbihan,7.0,25.0,Plus de 75 ans,canicule,17.0
+2022-01-01,56,Morbihan,8.0,32.0,Tous Ages,canicule,21.0
+2022-01-01,56,Morbihan,27.0,184.0,Tous Ages,surveillance,108.0
+2022-01-01,56,Morbihan,51.0,130.0,Plus de 75 ans,surveillance,94.0
+2022-01-01,57,Moselle,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,57,Moselle,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,57,Moselle,6.0,90.0,Plus de 75 ans,surveillance,50.0
+2022-01-01,57,Moselle,35.0,197.0,Tous Ages,surveillance,118.0
+2022-01-01,58,Nièvre,-1.0,40.0,Tous Ages,surveillance,19.0
+2022-01-01,58,Nièvre,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,58,Nièvre,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,58,Nièvre,10.0,26.0,Plus de 75 ans,surveillance,18.0
+2022-01-01,59,Nord,55.0,96.0,Plus de 75 ans,canicule,76.0
+2022-01-01,59,Nord,82.0,155.0,Tous Ages,canicule,121.0
+2022-01-01,59,Nord,130.0,226.0,Plus de 75 ans,surveillance,177.0
+2022-01-01,59,Nord,142.0,428.0,Tous Ages,surveillance,282.0
+2022-01-01,60,Oise,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,60,Oise,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,60,Oise,3.0,83.0,Tous Ages,surveillance,46.0
+2022-01-01,60,Oise,18.0,44.0,Plus de 75 ans,surveillance,32.0
+2022-01-01,61,Orne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,61,Orne,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,61,Orne,5.0,58.0,Tous Ages,surveillance,33.0
+2022-01-01,61,Orne,14.0,39.0,Plus de 75 ans,surveillance,28.0
+2022-01-01,62,Pas-de-Calais,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,62,Pas-de-Calais,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,62,Pas-de-Calais,41.0,229.0,Tous Ages,surveillance,137.0
+2022-01-01,62,Pas-de-Calais,80.0,159.0,Plus de 75 ans,surveillance,122.0
+2022-01-01,63,Puy-de-Dôme,-1.0,24.0,Plus de 75 ans,canicule,13.0
+2022-01-01,63,Puy-de-Dôme,1.0,33.0,Tous Ages,canicule,19.0
+2022-01-01,63,Puy-de-Dôme,3.0,89.0,Tous Ages,surveillance,48.0
+2022-01-01,63,Puy-de-Dôme,12.0,57.0,Plus de 75 ans,surveillance,37.0
+2022-01-01,64,Pyrénées-Atlantiques,7.0,52.0,Tous Ages,canicule,33.0
+2022-01-01,64,Pyrénées-Atlantiques,13.0,50.0,Plus de 75 ans,canicule,34.0
+2022-01-01,64,Pyrénées-Atlantiques,35.0,177.0,Tous Ages,surveillance,109.0
+2022-01-01,64,Pyrénées-Atlantiques,52.0,132.0,Plus de 75 ans,surveillance,96.0
+2022-01-01,65,Hautes-Pyrénées,2.0,29.0,Tous Ages,canicule,17.0
+2022-01-01,65,Hautes-Pyrénées,3.0,24.0,Plus de 75 ans,canicule,15.0
+2022-01-01,65,Hautes-Pyrénées,11.0,78.0,Tous Ages,surveillance,46.0
+2022-01-01,65,Hautes-Pyrénées,14.0,56.0,Plus de 75 ans,surveillance,37.0
+2022-01-01,66,Pyrénées-Orientales,5.0,66.0,Plus de 75 ans,canicule,41.0
+2022-01-01,66,Pyrénées-Orientales,18.0,93.0,Tous Ages,canicule,59.0
+2022-01-01,66,Pyrénées-Orientales,20.0,120.0,Plus de 75 ans,surveillance,78.0
+2022-01-01,66,Pyrénées-Orientales,42.0,183.0,Tous Ages,surveillance,116.0
+2022-01-01,67,Bas-Rhin,0.0,21.0,Plus de 75 ans,canicule,12.0
+2022-01-01,67,Bas-Rhin,5.0,29.0,Tous Ages,canicule,18.0
+2022-01-01,67,Bas-Rhin,29.0,114.0,Plus de 75 ans,surveillance,76.0
+2022-01-01,67,Bas-Rhin,52.0,194.0,Tous Ages,surveillance,125.0
+2022-01-01,68,Haut-Rhin,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,68,Haut-Rhin,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,68,Haut-Rhin,14.0,136.0,Tous Ages,surveillance,79.0
+2022-01-01,68,Haut-Rhin,18.0,87.0,Plus de 75 ans,surveillance,57.0
+2022-01-01,69,Rhône,-31.0,103.0,Tous Ages,canicule,43.0
+2022-01-01,69,Rhône,-11.0,97.0,Plus de 75 ans,canicule,48.0
+2022-01-01,69,Rhône,-10.0,175.0,Tous Ages,surveillance,89.0
+2022-01-01,69,Rhône,11.0,138.0,Plus de 75 ans,surveillance,79.0
+2022-01-01,70,Haute-Saône,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,70,Haute-Saône,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,70,Haute-Saône,3.0,34.0,Tous Ages,surveillance,19.0
+2022-01-01,70,Haute-Saône,6.0,23.0,Plus de 75 ans,surveillance,14.0
+2022-01-01,71,Saône-et-Loire,2.0,30.0,Plus de 75 ans,canicule,17.0
+2022-01-01,71,Saône-et-Loire,2.0,36.0,Tous Ages,canicule,20.0
+2022-01-01,71,Saône-et-Loire,12.0,113.0,Tous Ages,surveillance,64.0
+2022-01-01,71,Saône-et-Loire,19.0,80.0,Plus de 75 ans,surveillance,52.0
+2022-01-01,72,Sarthe,2.0,15.0,Plus de 75 ans,canicule,10.0
+2022-01-01,72,Sarthe,5.0,20.0,Tous Ages,canicule,13.0
+2022-01-01,72,Sarthe,12.0,109.0,Tous Ages,surveillance,65.0
+2022-01-01,72,Sarthe,25.0,73.0,Plus de 75 ans,surveillance,51.0
+2022-01-01,73,Savoie,-1.0,24.0,Plus de 75 ans,canicule,14.0
+2022-01-01,73,Savoie,6.0,35.0,Tous Ages,canicule,22.0
+2022-01-01,73,Savoie,11.0,75.0,Plus de 75 ans,surveillance,47.0
+2022-01-01,73,Savoie,30.0,117.0,Tous Ages,surveillance,75.0
+2022-01-01,74,Haute-Savoie,8.0,49.0,Tous Ages,canicule,30.0
+2022-01-01,74,Haute-Savoie,9.0,44.0,Plus de 75 ans,canicule,28.0
+2022-01-01,74,Haute-Savoie,30.0,156.0,Tous Ages,surveillance,99.0
+2022-01-01,74,Haute-Savoie,41.0,130.0,Plus de 75 ans,surveillance,90.0
+2022-01-01,75,Paris,15.0,49.0,Plus de 75 ans,canicule,34.0
+2022-01-01,75,Paris,28.0,82.0,Tous Ages,canicule,56.0
+2022-01-01,75,Paris,34.0,239.0,Tous Ages,surveillance,142.0
+2022-01-01,75,Paris,53.0,128.0,Plus de 75 ans,surveillance,93.0
+2022-01-01,76,Seine-Maritime,7.0,26.0,Plus de 75 ans,canicule,18.0
+2022-01-01,76,Seine-Maritime,12.0,38.0,Tous Ages,canicule,27.0
+2022-01-01,76,Seine-Maritime,49.0,113.0,Plus de 75 ans,surveillance,82.0
+2022-01-01,76,Seine-Maritime,85.0,238.0,Tous Ages,surveillance,162.0
+2022-01-01,77,Seine-et-Marne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,77,Seine-et-Marne,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,77,Seine-et-Marne,1.0,127.0,Tous Ages,surveillance,66.0
+2022-01-01,77,Seine-et-Marne,29.0,76.0,Plus de 75 ans,surveillance,54.0
+2022-01-01,78,Yvelines,4.0,16.0,Plus de 75 ans,canicule,11.0
+2022-01-01,78,Yvelines,7.0,22.0,Tous Ages,canicule,16.0
+2022-01-01,78,Yvelines,20.0,127.0,Tous Ages,surveillance,75.0
+2022-01-01,78,Yvelines,33.0,74.0,Plus de 75 ans,surveillance,55.0
+2022-01-01,79,Deux-Sèvres,1.0,41.0,Tous Ages,canicule,23.0
+2022-01-01,79,Deux-Sèvres,2.0,35.0,Plus de 75 ans,canicule,21.0
+2022-01-01,79,Deux-Sèvres,3.0,77.0,Tous Ages,surveillance,40.0
+2022-01-01,79,Deux-Sèvres,13.0,57.0,Plus de 75 ans,surveillance,37.0
+2022-01-01,80,Somme,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,80,Somme,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,80,Somme,28.0,107.0,Tous Ages,surveillance,70.0
+2022-01-01,80,Somme,38.0,68.0,Plus de 75 ans,surveillance,54.0
+2022-01-01,81,Tarn,-1.0,48.0,Plus de 75 ans,canicule,26.0
+2022-01-01,81,Tarn,10.0,62.0,Tous Ages,canicule,37.0
+2022-01-01,81,Tarn,11.0,93.0,Plus de 75 ans,surveillance,56.0
+2022-01-01,81,Tarn,19.0,122.0,Tous Ages,surveillance,73.0
+2022-01-01,82,Tarn-et-Garonne,-1.0,8.0,Plus de 75 ans,canicule,5.0
+2022-01-01,82,Tarn-et-Garonne,1.0,11.0,Tous Ages,canicule,7.0
+2022-01-01,82,Tarn-et-Garonne,7.0,55.0,Plus de 75 ans,surveillance,35.0
+2022-01-01,82,Tarn-et-Garonne,14.0,79.0,Tous Ages,surveillance,48.0
+2022-01-01,83,Var,-4.0,222.0,Tous Ages,surveillance,112.0
+2022-01-01,83,Var,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,83,Var,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,83,Var,16.0,165.0,Plus de 75 ans,surveillance,94.0
+2022-01-01,84,Vaucluse,5.0,101.0,Tous Ages,canicule,58.0
+2022-01-01,84,Vaucluse,7.0,88.0,Plus de 75 ans,canicule,53.0
+2022-01-01,84,Vaucluse,17.0,154.0,Tous Ages,surveillance,91.0
+2022-01-01,84,Vaucluse,23.0,121.0,Plus de 75 ans,surveillance,78.0
+2022-01-01,85,Vendée,11.0,33.0,Plus de 75 ans,canicule,23.0
+2022-01-01,85,Vendée,14.0,41.0,Tous Ages,canicule,29.0
+2022-01-01,85,Vendée,27.0,149.0,Tous Ages,surveillance,91.0
+2022-01-01,85,Vendée,48.0,106.0,Plus de 75 ans,surveillance,78.0
+2022-01-01,86,Vienne,2.0,10.0,Plus de 75 ans,canicule,7.0
+2022-01-01,86,Vienne,4.0,15.0,Tous Ages,canicule,10.0
+2022-01-01,86,Vienne,21.0,72.0,Plus de 75 ans,surveillance,49.0
+2022-01-01,86,Vienne,28.0,111.0,Tous Ages,surveillance,71.0
+2022-01-01,87,Haute-Vienne,3.0,31.0,Tous Ages,canicule,19.0
+2022-01-01,87,Haute-Vienne,4.0,28.0,Plus de 75 ans,canicule,18.0
+2022-01-01,87,Haute-Vienne,19.0,103.0,Tous Ages,surveillance,65.0
+2022-01-01,87,Haute-Vienne,23.0,82.0,Plus de 75 ans,surveillance,56.0
+2022-01-01,88,Vosges,0.0,9.0,Plus de 75 ans,canicule,6.0
+2022-01-01,88,Vosges,2.0,13.0,Tous Ages,canicule,8.0
+2022-01-01,88,Vosges,9.0,64.0,Tous Ages,surveillance,37.0
+2022-01-01,88,Vosges,12.0,38.0,Plus de 75 ans,surveillance,26.0
+2022-01-01,89,Yonne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,89,Yonne,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,89,Yonne,5.0,68.0,Tous Ages,surveillance,38.0
+2022-01-01,89,Yonne,19.0,44.0,Plus de 75 ans,surveillance,32.0
+2022-01-01,90,Territoire de Belfort,1.0,23.0,Tous Ages,canicule,14.0
+2022-01-01,90,Territoire de Belfort,2.0,21.0,Plus de 75 ans,canicule,12.0
+2022-01-01,90,Territoire de Belfort,4.0,42.0,Tous Ages,surveillance,25.0
+2022-01-01,90,Territoire de Belfort,8.0,33.0,Plus de 75 ans,surveillance,21.0
+2022-01-01,91,Essonne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2022-01-01,91,Essonne,0.0,0.0,Tous Ages,canicule,0.0
+2022-01-01,91,Essonne,6.0,108.0,Tous Ages,surveillance,59.0
+2022-01-01,91,Essonne,24.0,72.0,Plus de 75 ans,surveillance,50.0
+2022-01-01,92,Hauts-de-Seine,9.0,44.0,Tous Ages,canicule,27.0
+2022-01-01,92,Hauts-de-Seine,15.0,153.0,Tous Ages,surveillance,84.0
+2022-01-01,92,Hauts-de-Seine,17.0,38.0,Plus de 75 ans,canicule,29.0
+2022-01-01,92,Hauts-de-Seine,52.0,103.0,Plus de 75 ans,surveillance,79.0
+2022-01-01,93,Seine-Saint-Denis,2.0,18.0,Plus de 75 ans,canicule,11.0
+2022-01-01,93,Seine-Saint-Denis,7.0,34.0,Tous Ages,canicule,21.0
+2022-01-01,93,Seine-Saint-Denis,17.0,56.0,Plus de 75 ans,surveillance,38.0
+2022-01-01,93,Seine-Saint-Denis,17.0,123.0,Tous Ages,surveillance,73.0
+2022-01-01,94,Val-de-Marne,7.0,27.0,Plus de 75 ans,canicule,18.0
+2022-01-01,94,Val-de-Marne,8.0,38.0,Tous Ages,canicule,25.0
+2022-01-01,94,Val-de-Marne,13.0,138.0,Tous Ages,surveillance,82.0
+2022-01-01,94,Val-de-Marne,29.0,77.0,Plus de 75 ans,surveillance,56.0
+2022-01-01,95,Val-d'Oise,6.0,16.0,Plus de 75 ans,canicule,12.0
+2022-01-01,95,Val-d'Oise,10.0,22.0,Tous Ages,canicule,17.0
+2022-01-01,95,Val-d'Oise,32.0,67.0,Plus de 75 ans,surveillance,51.0
+2022-01-01,95,Val-d'Oise,36.0,127.0,Tous Ages,surveillance,81.0
+2025-01-01,01,Ain,-16.0,66.0,Tous Ages,surveillance,29.0
+2025-01-01,01,Ain,-15.0,53.0,Plus de 75 ans,surveillance,24.0
+2025-01-01,01,Ain,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,01,Ain,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,02,Aisne,-5.0,62.0,Tous Ages,surveillance,29.0
+2025-01-01,02,Aisne,0.0,9.0,Plus de 75 ans,canicule,5.0
+2025-01-01,02,Aisne,2.0,13.0,Tous Ages,canicule,8.0
+2025-01-01,02,Aisne,12.0,34.0,Plus de 75 ans,surveillance,24.0
+2025-01-01,03,Allier,0.0,9.0,Plus de 75 ans,canicule,5.0
+2025-01-01,03,Allier,2.0,12.0,Tous Ages,canicule,8.0
+2025-01-01,03,Allier,9.0,48.0,Plus de 75 ans,surveillance,31.0
+2025-01-01,03,Allier,11.0,68.0,Tous Ages,surveillance,41.0
+2025-01-01,04,Alpes-de-Haute-Provence,-7.0,29.0,Plus de 75 ans,canicule,15.0
+2025-01-01,04,Alpes-de-Haute-Provence,-4.0,43.0,Plus de 75 ans,surveillance,24.0
+2025-01-01,04,Alpes-de-Haute-Provence,4.0,41.0,Tous Ages,canicule,27.0
+2025-01-01,04,Alpes-de-Haute-Provence,11.0,58.0,Tous Ages,surveillance,39.0
+2025-01-01,05,Hautes-Alpes,-6.0,27.0,Tous Ages,canicule,15.0
+2025-01-01,05,Hautes-Alpes,-5.0,21.0,Plus de 75 ans,canicule,12.0
+2025-01-01,05,Hautes-Alpes,-4.0,40.0,Plus de 75 ans,surveillance,23.0
+2025-01-01,05,Hautes-Alpes,-3.0,50.0,Tous Ages,surveillance,28.0
+2025-01-01,06,Alpes-Maritimes,-9.0,167.0,Plus de 75 ans,canicule,96.0
+2025-01-01,06,Alpes-Maritimes,8.0,187.0,Plus de 75 ans,surveillance,116.0
+2025-01-01,06,Alpes-Maritimes,17.0,200.0,Tous Ages,canicule,124.0
+2025-01-01,06,Alpes-Maritimes,32.0,237.0,Tous Ages,surveillance,148.0
+2025-01-01,07,Ardèche,-35.0,75.0,Plus de 75 ans,surveillance,27.0
+2025-01-01,07,Ardèche,-29.0,45.0,Plus de 75 ans,canicule,14.0
+2025-01-01,07,Ardèche,-9.0,56.0,Tous Ages,canicule,28.0
+2025-01-01,07,Ardèche,-6.0,94.0,Tous Ages,surveillance,49.0
+2025-01-01,08,Ardennes,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,08,Ardennes,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,08,Ardennes,5.0,23.0,Plus de 75 ans,surveillance,15.0
+2025-01-01,08,Ardennes,6.0,37.0,Tous Ages,surveillance,22.0
+2025-01-01,09,Ariège,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,09,Ariège,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,09,Ariège,6.0,35.0,Plus de 75 ans,surveillance,22.0
+2025-01-01,09,Ariège,6.0,42.0,Tous Ages,surveillance,26.0
+2025-01-01,10,Aube,-8.0,28.0,Plus de 75 ans,surveillance,12.0
+2025-01-01,10,Aube,-7.0,6.0,Plus de 75 ans,canicule,0.0
+2025-01-01,10,Aube,-6.0,7.0,Tous Ages,canicule,2.0
+2025-01-01,10,Aube,-4.0,44.0,Tous Ages,surveillance,20.0
+2025-01-01,11,Aude,-1.0,22.0,Plus de 75 ans,canicule,12.0
+2025-01-01,11,Aude,-1.0,27.0,Tous Ages,canicule,16.0
+2025-01-01,11,Aude,10.0,74.0,Plus de 75 ans,surveillance,46.0
+2025-01-01,11,Aude,13.0,96.0,Tous Ages,surveillance,59.0
+2025-01-01,12,Aveyron,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,12,Aveyron,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,12,Aveyron,20.0,59.0,Plus de 75 ans,surveillance,41.0
+2025-01-01,12,Aveyron,20.0,72.0,Tous Ages,surveillance,47.0
+2025-01-01,13,Bouches-du-Rhône,-137.0,323.0,Plus de 75 ans,surveillance,123.0
+2025-01-01,13,Bouches-du-Rhône,-103.0,157.0,Plus de 75 ans,canicule,49.0
+2025-01-01,13,Bouches-du-Rhône,-70.0,238.0,Tous Ages,canicule,110.0
+2025-01-01,13,Bouches-du-Rhône,-53.0,480.0,Tous Ages,surveillance,256.0
+2025-01-01,14,Calvados,-5.0,73.0,Tous Ages,surveillance,34.0
+2025-01-01,14,Calvados,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,14,Calvados,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,14,Calvados,18.0,42.0,Plus de 75 ans,surveillance,30.0
+2025-01-01,15,Cantal,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,15,Cantal,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,15,Cantal,1.0,32.0,Plus de 75 ans,surveillance,19.0
+2025-01-01,15,Cantal,7.0,39.0,Tous Ages,surveillance,24.0
+2025-01-01,16,Charente,-2.0,39.0,Plus de 75 ans,canicule,21.0
+2025-01-01,16,Charente,6.0,60.0,Plus de 75 ans,surveillance,36.0
+2025-01-01,16,Charente,11.0,55.0,Tous Ages,canicule,35.0
+2025-01-01,16,Charente,22.0,86.0,Tous Ages,surveillance,55.0
+2025-01-01,17,Charente-Maritime,1.0,19.0,Tous Ages,canicule,12.0
+2025-01-01,17,Charente-Maritime,3.0,16.0,Plus de 75 ans,canicule,11.0
+2025-01-01,17,Charente-Maritime,14.0,105.0,Tous Ages,surveillance,63.0
+2025-01-01,17,Charente-Maritime,26.0,77.0,Plus de 75 ans,surveillance,56.0
+2025-01-01,18,Cher,-4.0,22.0,Plus de 75 ans,canicule,11.0
+2025-01-01,18,Cher,-1.0,29.0,Tous Ages,canicule,15.0
+2025-01-01,18,Cher,1.0,49.0,Plus de 75 ans,surveillance,28.0
+2025-01-01,18,Cher,4.0,65.0,Tous Ages,surveillance,37.0
+2025-01-01,19,Corrèze,-14.0,42.0,Plus de 75 ans,surveillance,17.0
+2025-01-01,19,Corrèze,-11.0,16.0,Plus de 75 ans,canicule,4.0
+2025-01-01,19,Corrèze,-2.0,20.0,Tous Ages,canicule,10.0
+2025-01-01,19,Corrèze,0.0,53.0,Tous Ages,surveillance,28.0
+2025-01-01,21,Côte-d'Or,-5.0,43.0,Plus de 75 ans,canicule,23.0
+2025-01-01,21,Côte-d'Or,-5.0,54.0,Tous Ages,canicule,28.0
+2025-01-01,21,Côte-d'Or,4.0,69.0,Plus de 75 ans,surveillance,41.0
+2025-01-01,21,Côte-d'Or,8.0,94.0,Tous Ages,surveillance,55.0
+2025-01-01,22,Côtes-d'Armor,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,22,Côtes-d'Armor,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,22,Côtes-d'Armor,13.0,78.0,Tous Ages,surveillance,45.0
+2025-01-01,22,Côtes-d'Armor,14.0,35.0,Plus de 75 ans,surveillance,25.0
+2025-01-01,23,Creuse,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,23,Creuse,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,23,Creuse,4.0,27.0,Plus de 75 ans,surveillance,16.0
+2025-01-01,23,Creuse,6.0,36.0,Tous Ages,surveillance,22.0
+2025-01-01,24,Dordogne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,24,Dordogne,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,24,Dordogne,21.0,78.0,Plus de 75 ans,surveillance,52.0
+2025-01-01,24,Dordogne,21.0,96.0,Tous Ages,surveillance,62.0
+2025-01-01,25,Doubs,-9.0,30.0,Plus de 75 ans,canicule,14.0
+2025-01-01,25,Doubs,-8.0,41.0,Tous Ages,canicule,21.0
+2025-01-01,25,Doubs,-4.0,48.0,Plus de 75 ans,surveillance,26.0
+2025-01-01,25,Doubs,-4.0,68.0,Tous Ages,surveillance,37.0
+2025-01-01,26,Drôme,-10.0,66.0,Plus de 75 ans,canicule,33.0
+2025-01-01,26,Drôme,-4.0,76.0,Plus de 75 ans,surveillance,41.0
+2025-01-01,26,Drôme,-4.0,84.0,Tous Ages,canicule,47.0
+2025-01-01,26,Drôme,5.0,102.0,Tous Ages,surveillance,60.0
+2025-01-01,27,Eure,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,27,Eure,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,27,Eure,5.0,61.0,Tous Ages,surveillance,35.0
+2025-01-01,27,Eure,12.0,34.0,Plus de 75 ans,surveillance,23.0
+2025-01-01,28,Eure-et-Loir,0.0,10.0,Tous Ages,canicule,6.0
+2025-01-01,28,Eure-et-Loir,2.0,9.0,Plus de 75 ans,canicule,6.0
+2025-01-01,28,Eure-et-Loir,5.0,60.0,Tous Ages,surveillance,34.0
+2025-01-01,28,Eure-et-Loir,15.0,40.0,Plus de 75 ans,surveillance,28.0
+2025-01-01,29,Finistère,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,29,Finistère,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,29,Finistère,32.0,133.0,Tous Ages,surveillance,83.0
+2025-01-01,29,Finistère,51.0,91.0,Plus de 75 ans,surveillance,72.0
+2025-01-01,2A,Corse-du-Sud,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,2A,Corse-du-Sud,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,2A,Corse-du-Sud,1.0,24.0,Tous Ages,surveillance,13.0
+2025-01-01,2A,Corse-du-Sud,4.0,15.0,Plus de 75 ans,surveillance,10.0
+2025-01-01,2B,Haute-Corse,-20.0,32.0,Plus de 75 ans,surveillance,13.0
+2025-01-01,2B,Haute-Corse,-18.0,20.0,Plus de 75 ans,canicule,7.0
+2025-01-01,2B,Haute-Corse,-8.0,28.0,Tous Ages,canicule,14.0
+2025-01-01,2B,Haute-Corse,-6.0,44.0,Tous Ages,surveillance,24.0
+2025-01-01,30,Gard,9.0,68.0,Plus de 75 ans,canicule,42.0
+2025-01-01,30,Gard,14.0,90.0,Tous Ages,canicule,55.0
+2025-01-01,30,Gard,28.0,132.0,Plus de 75 ans,surveillance,85.0
+2025-01-01,30,Gard,38.0,168.0,Tous Ages,surveillance,109.0
+2025-01-01,31,Haute-Garonne,-48.0,98.0,Tous Ages,canicule,34.0
+2025-01-01,31,Haute-Garonne,-42.0,80.0,Plus de 75 ans,canicule,27.0
+2025-01-01,31,Haute-Garonne,-28.0,120.0,Plus de 75 ans,surveillance,55.0
+2025-01-01,31,Haute-Garonne,-27.0,162.0,Tous Ages,surveillance,77.0
+2025-01-01,32,Gers,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,32,Gers,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,32,Gers,4.0,31.0,Plus de 75 ans,surveillance,19.0
+2025-01-01,32,Gers,4.0,36.0,Tous Ages,surveillance,21.0
+2025-01-01,33,Gironde,4.0,62.0,Plus de 75 ans,canicule,36.0
+2025-01-01,33,Gironde,12.0,76.0,Tous Ages,canicule,46.0
+2025-01-01,33,Gironde,46.0,168.0,Plus de 75 ans,surveillance,110.0
+2025-01-01,33,Gironde,56.0,233.0,Tous Ages,surveillance,144.0
+2025-01-01,34,Hérault,6.0,133.0,Plus de 75 ans,canicule,80.0
+2025-01-01,34,Hérault,15.0,177.0,Tous Ages,canicule,107.0
+2025-01-01,34,Hérault,31.0,197.0,Plus de 75 ans,surveillance,126.0
+2025-01-01,34,Hérault,37.0,264.0,Tous Ages,surveillance,161.0
+2025-01-01,35,Ille-et-Vilaine,6.0,21.0,Plus de 75 ans,canicule,15.0
+2025-01-01,35,Ille-et-Vilaine,13.0,32.0,Tous Ages,canicule,23.0
+2025-01-01,35,Ille-et-Vilaine,38.0,89.0,Plus de 75 ans,surveillance,66.0
+2025-01-01,35,Ille-et-Vilaine,45.0,159.0,Tous Ages,surveillance,105.0
+2025-01-01,36,Indre,-9.0,35.0,Plus de 75 ans,surveillance,16.0
+2025-01-01,36,Indre,-9.0,46.0,Tous Ages,surveillance,23.0
+2025-01-01,36,Indre,-5.0,9.0,Plus de 75 ans,canicule,3.0
+2025-01-01,36,Indre,-5.0,12.0,Tous Ages,canicule,5.0
+2025-01-01,37,Indre-et-Loire,-17.0,78.0,Tous Ages,surveillance,33.0
+2025-01-01,37,Indre-et-Loire,-10.0,15.0,Tous Ages,canicule,4.0
+2025-01-01,37,Indre-et-Loire,-7.0,14.0,Plus de 75 ans,canicule,5.0
+2025-01-01,37,Indre-et-Loire,-2.0,57.0,Plus de 75 ans,surveillance,31.0
+2025-01-01,38,Isère,4.0,138.0,Plus de 75 ans,canicule,82.0
+2025-01-01,38,Isère,20.0,182.0,Plus de 75 ans,surveillance,114.0
+2025-01-01,38,Isère,44.0,178.0,Tous Ages,canicule,117.0
+2025-01-01,38,Isère,65.0,230.0,Tous Ages,surveillance,151.0
+2025-01-01,39,Jura,2.0,16.0,Plus de 75 ans,canicule,10.0
+2025-01-01,39,Jura,2.0,18.0,Tous Ages,canicule,11.0
+2025-01-01,39,Jura,2.0,40.0,Tous Ages,surveillance,22.0
+2025-01-01,39,Jura,7.0,32.0,Plus de 75 ans,surveillance,21.0
+2025-01-01,40,Landes,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,40,Landes,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,40,Landes,2.0,74.0,Tous Ages,surveillance,39.0
+2025-01-01,40,Landes,12.0,55.0,Plus de 75 ans,surveillance,35.0
+2025-01-01,41,Loir-et-Cher,-2.0,10.0,Plus de 75 ans,canicule,5.0
+2025-01-01,41,Loir-et-Cher,-2.0,13.0,Tous Ages,canicule,6.0
+2025-01-01,41,Loir-et-Cher,3.0,40.0,Plus de 75 ans,surveillance,23.0
+2025-01-01,41,Loir-et-Cher,3.0,58.0,Tous Ages,surveillance,32.0
+2025-01-01,42,Loire,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,42,Loire,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,42,Loire,60.0,131.0,Plus de 75 ans,surveillance,98.0
+2025-01-01,42,Loire,71.0,168.0,Tous Ages,surveillance,120.0
+2025-01-01,43,Haute-Loire,-11.0,44.0,Plus de 75 ans,surveillance,22.0
+2025-01-01,43,Haute-Loire,-5.0,54.0,Tous Ages,surveillance,29.0
+2025-01-01,43,Haute-Loire,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,43,Haute-Loire,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,44,Loire-Atlantique,8.0,21.0,Plus de 75 ans,canicule,15.0
+2025-01-01,44,Loire-Atlantique,10.0,28.0,Tous Ages,canicule,20.0
+2025-01-01,44,Loire-Atlantique,51.0,110.0,Plus de 75 ans,surveillance,82.0
+2025-01-01,44,Loire-Atlantique,56.0,187.0,Tous Ages,surveillance,123.0
+2025-01-01,45,Loiret,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,45,Loiret,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,45,Loiret,4.0,58.0,Plus de 75 ans,surveillance,32.0
+2025-01-01,45,Loiret,6.0,84.0,Tous Ages,surveillance,46.0
+2025-01-01,46,Lot,2.0,11.0,Plus de 75 ans,canicule,7.0
+2025-01-01,46,Lot,2.0,11.0,Tous Ages,canicule,7.0
+2025-01-01,46,Lot,7.0,33.0,Tous Ages,surveillance,21.0
+2025-01-01,46,Lot,10.0,29.0,Plus de 75 ans,surveillance,20.0
+2025-01-01,47,Lot-et-Garonne,-2.0,26.0,Plus de 75 ans,canicule,15.0
+2025-01-01,47,Lot-et-Garonne,1.0,31.0,Tous Ages,canicule,19.0
+2025-01-01,47,Lot-et-Garonne,4.0,66.0,Plus de 75 ans,surveillance,42.0
+2025-01-01,47,Lot-et-Garonne,18.0,88.0,Tous Ages,surveillance,58.0
+2025-01-01,48,Lozère,-7.0,24.0,Tous Ages,surveillance,12.0
+2025-01-01,48,Lozère,-6.0,21.0,Plus de 75 ans,surveillance,10.0
+2025-01-01,48,Lozère,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,48,Lozère,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,49,Maine-et-Loire,6.0,19.0,Plus de 75 ans,canicule,13.0
+2025-01-01,49,Maine-et-Loire,8.0,24.0,Tous Ages,canicule,16.0
+2025-01-01,49,Maine-et-Loire,19.0,118.0,Tous Ages,surveillance,71.0
+2025-01-01,49,Maine-et-Loire,34.0,75.0,Plus de 75 ans,surveillance,55.0
+2025-01-01,50,Manche,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,50,Manche,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,50,Manche,11.0,67.0,Tous Ages,surveillance,39.0
+2025-01-01,50,Manche,22.0,43.0,Plus de 75 ans,surveillance,33.0
+2025-01-01,51,Marne,4.0,16.0,Plus de 75 ans,canicule,11.0
+2025-01-01,51,Marne,6.0,23.0,Tous Ages,canicule,16.0
+2025-01-01,51,Marne,11.0,83.0,Tous Ages,surveillance,50.0
+2025-01-01,51,Marne,22.0,51.0,Plus de 75 ans,surveillance,39.0
+2025-01-01,52,Haute-Marne,-5.0,13.0,Plus de 75 ans,canicule,6.0
+2025-01-01,52,Haute-Marne,-2.0,15.0,Tous Ages,canicule,8.0
+2025-01-01,52,Haute-Marne,-2.0,22.0,Plus de 75 ans,surveillance,12.0
+2025-01-01,52,Haute-Marne,-1.0,28.0,Tous Ages,surveillance,15.0
+2025-01-01,53,Mayenne,1.0,6.0,Plus de 75 ans,canicule,4.0
+2025-01-01,53,Mayenne,1.0,8.0,Tous Ages,canicule,5.0
+2025-01-01,53,Mayenne,7.0,44.0,Tous Ages,surveillance,27.0
+2025-01-01,53,Mayenne,9.0,31.0,Plus de 75 ans,surveillance,21.0
+2025-01-01,54,Meurthe-et-Moselle,-20.0,36.0,Plus de 75 ans,canicule,14.0
+2025-01-01,54,Meurthe-et-Moselle,-15.0,48.0,Tous Ages,canicule,21.0
+2025-01-01,54,Meurthe-et-Moselle,-10.0,61.0,Plus de 75 ans,surveillance,31.0
+2025-01-01,54,Meurthe-et-Moselle,4.0,90.0,Tous Ages,surveillance,50.0
+2025-01-01,55,Meuse,0.0,6.0,Plus de 75 ans,canicule,3.0
+2025-01-01,55,Meuse,0.0,7.0,Tous Ages,canicule,4.0
+2025-01-01,55,Meuse,3.0,26.0,Tous Ages,surveillance,15.0
+2025-01-01,55,Meuse,6.0,20.0,Plus de 75 ans,surveillance,14.0
+2025-01-01,56,Morbihan,9.0,40.0,Tous Ages,canicule,25.0
+2025-01-01,56,Morbihan,10.0,31.0,Plus de 75 ans,canicule,22.0
+2025-01-01,56,Morbihan,12.0,128.0,Tous Ages,surveillance,72.0
+2025-01-01,56,Morbihan,37.0,88.0,Plus de 75 ans,surveillance,63.0
+2025-01-01,57,Moselle,-33.0,38.0,Plus de 75 ans,canicule,9.0
+2025-01-01,57,Moselle,-19.0,68.0,Plus de 75 ans,surveillance,31.0
+2025-01-01,57,Moselle,-8.0,66.0,Tous Ages,canicule,36.0
+2025-01-01,57,Moselle,19.0,132.0,Tous Ages,surveillance,80.0
+2025-01-01,58,Nièvre,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,58,Nièvre,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,58,Nièvre,5.0,47.0,Tous Ages,surveillance,26.0
+2025-01-01,58,Nièvre,10.0,38.0,Plus de 75 ans,surveillance,26.0
+2025-01-01,59,Nord,23.0,40.0,Plus de 75 ans,canicule,31.0
+2025-01-01,59,Nord,35.0,61.0,Tous Ages,canicule,49.0
+2025-01-01,59,Nord,79.0,298.0,Tous Ages,surveillance,185.0
+2025-01-01,59,Nord,85.0,153.0,Plus de 75 ans,surveillance,118.0
+2025-01-01,60,Oise,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,60,Oise,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,60,Oise,0.0,68.0,Tous Ages,surveillance,37.0
+2025-01-01,60,Oise,14.0,35.0,Plus de 75 ans,surveillance,26.0
+2025-01-01,61,Orne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,61,Orne,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,61,Orne,4.0,44.0,Tous Ages,surveillance,25.0
+2025-01-01,61,Orne,11.0,30.0,Plus de 75 ans,surveillance,22.0
+2025-01-01,62,Pas-de-Calais,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,62,Pas-de-Calais,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,62,Pas-de-Calais,6.0,142.0,Tous Ages,surveillance,76.0
+2025-01-01,62,Pas-de-Calais,48.0,93.0,Plus de 75 ans,surveillance,72.0
+2025-01-01,63,Puy-de-Dôme,-5.0,38.0,Plus de 75 ans,canicule,21.0
+2025-01-01,63,Puy-de-Dôme,-2.0,50.0,Tous Ages,canicule,29.0
+2025-01-01,63,Puy-de-Dôme,4.0,78.0,Plus de 75 ans,surveillance,48.0
+2025-01-01,63,Puy-de-Dôme,9.0,110.0,Tous Ages,surveillance,63.0
+2025-01-01,64,Pyrénées-Atlantiques,9.0,59.0,Tous Ages,canicule,37.0
+2025-01-01,64,Pyrénées-Atlantiques,15.0,54.0,Plus de 75 ans,canicule,37.0
+2025-01-01,64,Pyrénées-Atlantiques,29.0,141.0,Tous Ages,surveillance,87.0
+2025-01-01,64,Pyrénées-Atlantiques,41.0,107.0,Plus de 75 ans,surveillance,78.0
+2025-01-01,65,Hautes-Pyrénées,2.0,29.0,Tous Ages,canicule,17.0
+2025-01-01,65,Hautes-Pyrénées,3.0,25.0,Plus de 75 ans,canicule,15.0
+2025-01-01,65,Hautes-Pyrénées,7.0,56.0,Tous Ages,surveillance,33.0
+2025-01-01,65,Hautes-Pyrénées,10.0,42.0,Plus de 75 ans,surveillance,28.0
+2025-01-01,66,Pyrénées-Orientales,-10.0,85.0,Plus de 75 ans,canicule,50.0
+2025-01-01,66,Pyrénées-Orientales,1.0,116.0,Plus de 75 ans,surveillance,71.0
+2025-01-01,66,Pyrénées-Orientales,2.0,114.0,Tous Ages,canicule,68.0
+2025-01-01,66,Pyrénées-Orientales,24.0,159.0,Tous Ages,surveillance,101.0
+2025-01-01,67,Bas-Rhin,-1.0,35.0,Plus de 75 ans,canicule,20.0
+2025-01-01,67,Bas-Rhin,8.0,48.0,Tous Ages,canicule,30.0
+2025-01-01,67,Bas-Rhin,16.0,95.0,Plus de 75 ans,surveillance,59.0
+2025-01-01,67,Bas-Rhin,44.0,145.0,Tous Ages,surveillance,97.0
+2025-01-01,68,Haut-Rhin,-2.0,25.0,Plus de 75 ans,canicule,14.0
+2025-01-01,68,Haut-Rhin,2.0,36.0,Tous Ages,canicule,22.0
+2025-01-01,68,Haut-Rhin,9.0,83.0,Plus de 75 ans,surveillance,51.0
+2025-01-01,68,Haut-Rhin,18.0,118.0,Tous Ages,surveillance,74.0
+2025-01-01,69,Rhône,-34.0,89.0,Tous Ages,canicule,32.0
+2025-01-01,69,Rhône,-14.0,84.0,Plus de 75 ans,canicule,38.0
+2025-01-01,69,Rhône,-14.0,147.0,Tous Ages,surveillance,71.0
+2025-01-01,69,Rhône,4.0,123.0,Plus de 75 ans,surveillance,66.0
+2025-01-01,70,Haute-Saône,-1.0,10.0,Tous Ages,canicule,5.0
+2025-01-01,70,Haute-Saône,0.0,8.0,Plus de 75 ans,canicule,4.0
+2025-01-01,70,Haute-Saône,3.0,39.0,Tous Ages,surveillance,22.0
+2025-01-01,70,Haute-Saône,4.0,33.0,Plus de 75 ans,surveillance,19.0
+2025-01-01,71,Saône-et-Loire,1.0,33.0,Plus de 75 ans,canicule,18.0
+2025-01-01,71,Saône-et-Loire,1.0,37.0,Tous Ages,canicule,20.0
+2025-01-01,71,Saône-et-Loire,10.0,68.0,Plus de 75 ans,surveillance,42.0
+2025-01-01,71,Saône-et-Loire,11.0,86.0,Tous Ages,surveillance,49.0
+2025-01-01,72,Sarthe,2.0,10.0,Plus de 75 ans,canicule,6.0
+2025-01-01,72,Sarthe,3.0,13.0,Tous Ages,canicule,8.0
+2025-01-01,72,Sarthe,9.0,84.0,Tous Ages,surveillance,50.0
+2025-01-01,72,Sarthe,20.0,58.0,Plus de 75 ans,surveillance,40.0
+2025-01-01,73,Savoie,-2.0,19.0,Plus de 75 ans,canicule,11.0
+2025-01-01,73,Savoie,3.0,26.0,Tous Ages,canicule,16.0
+2025-01-01,73,Savoie,6.0,65.0,Plus de 75 ans,surveillance,39.0
+2025-01-01,73,Savoie,22.0,92.0,Tous Ages,surveillance,59.0
+2025-01-01,74,Haute-Savoie,11.0,74.0,Tous Ages,canicule,46.0
+2025-01-01,74,Haute-Savoie,13.0,62.0,Plus de 75 ans,canicule,40.0
+2025-01-01,74,Haute-Savoie,28.0,129.0,Tous Ages,surveillance,83.0
+2025-01-01,74,Haute-Savoie,31.0,108.0,Plus de 75 ans,surveillance,73.0
+2025-01-01,75,Paris,6.0,22.0,Plus de 75 ans,canicule,15.0
+2025-01-01,75,Paris,13.0,38.0,Tous Ages,canicule,26.0
+2025-01-01,75,Paris,18.0,192.0,Tous Ages,surveillance,110.0
+2025-01-01,75,Paris,45.0,106.0,Plus de 75 ans,surveillance,77.0
+2025-01-01,76,Seine-Maritime,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,76,Seine-Maritime,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,76,Seine-Maritime,28.0,61.0,Plus de 75 ans,surveillance,45.0
+2025-01-01,76,Seine-Maritime,45.0,159.0,Tous Ages,surveillance,100.0
+2025-01-01,77,Seine-et-Marne,4.0,22.0,Plus de 75 ans,canicule,13.0
+2025-01-01,77,Seine-et-Marne,4.0,27.0,Tous Ages,canicule,16.0
+2025-01-01,77,Seine-et-Marne,5.0,114.0,Tous Ages,surveillance,61.0
+2025-01-01,77,Seine-et-Marne,27.0,73.0,Plus de 75 ans,surveillance,51.0
+2025-01-01,78,Yvelines,4.0,15.0,Plus de 75 ans,canicule,10.0
+2025-01-01,78,Yvelines,7.0,20.0,Tous Ages,canicule,14.0
+2025-01-01,78,Yvelines,17.0,118.0,Tous Ages,surveillance,69.0
+2025-01-01,78,Yvelines,32.0,72.0,Plus de 75 ans,surveillance,52.0
+2025-01-01,79,Deux-Sèvres,0.0,23.0,Plus de 75 ans,canicule,13.0
+2025-01-01,79,Deux-Sèvres,0.0,28.0,Tous Ages,canicule,16.0
+2025-01-01,79,Deux-Sèvres,2.0,59.0,Tous Ages,surveillance,32.0
+2025-01-01,79,Deux-Sèvres,9.0,43.0,Plus de 75 ans,surveillance,28.0
+2025-01-01,80,Somme,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,80,Somme,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,80,Somme,9.0,72.0,Tous Ages,surveillance,42.0
+2025-01-01,80,Somme,23.0,42.0,Plus de 75 ans,surveillance,33.0
+2025-01-01,81,Tarn,-4.0,25.0,Plus de 75 ans,canicule,13.0
+2025-01-01,81,Tarn,2.0,31.0,Tous Ages,canicule,18.0
+2025-01-01,81,Tarn,5.0,60.0,Plus de 75 ans,surveillance,36.0
+2025-01-01,81,Tarn,12.0,76.0,Tous Ages,surveillance,47.0
+2025-01-01,82,Tarn-et-Garonne,-3.0,16.0,Plus de 75 ans,canicule,9.0
+2025-01-01,82,Tarn-et-Garonne,1.0,38.0,Plus de 75 ans,surveillance,24.0
+2025-01-01,82,Tarn-et-Garonne,2.0,21.0,Tous Ages,canicule,13.0
+2025-01-01,82,Tarn-et-Garonne,10.0,50.0,Tous Ages,surveillance,31.0
+2025-01-01,83,Var,-120.0,298.0,Plus de 75 ans,surveillance,132.0
+2025-01-01,83,Var,-119.0,241.0,Plus de 75 ans,canicule,100.0
+2025-01-01,83,Var,-102.0,295.0,Tous Ages,canicule,134.0
+2025-01-01,83,Var,-83.0,360.0,Tous Ages,surveillance,172.0
+2025-01-01,84,Vaucluse,-1.0,64.0,Tous Ages,canicule,35.0
+2025-01-01,84,Vaucluse,1.0,58.0,Plus de 75 ans,canicule,33.0
+2025-01-01,84,Vaucluse,11.0,119.0,Tous Ages,surveillance,69.0
+2025-01-01,84,Vaucluse,15.0,100.0,Plus de 75 ans,surveillance,62.0
+2025-01-01,85,Vendée,15.0,52.0,Tous Ages,canicule,34.0
+2025-01-01,85,Vendée,16.0,42.0,Plus de 75 ans,canicule,30.0
+2025-01-01,85,Vendée,21.0,108.0,Tous Ages,surveillance,66.0
+2025-01-01,85,Vendée,36.0,80.0,Plus de 75 ans,surveillance,58.0
+2025-01-01,86,Vienne,2.0,16.0,Plus de 75 ans,canicule,10.0
+2025-01-01,86,Vienne,5.0,22.0,Tous Ages,canicule,14.0
+2025-01-01,86,Vienne,16.0,65.0,Plus de 75 ans,surveillance,43.0
+2025-01-01,86,Vienne,27.0,99.0,Tous Ages,surveillance,65.0
+2025-01-01,87,Haute-Vienne,6.0,65.0,Tous Ages,canicule,40.0
+2025-01-01,87,Haute-Vienne,8.0,57.0,Plus de 75 ans,canicule,36.0
+2025-01-01,87,Haute-Vienne,19.0,112.0,Tous Ages,surveillance,71.0
+2025-01-01,87,Haute-Vienne,21.0,91.0,Plus de 75 ans,surveillance,60.0
+2025-01-01,88,Vosges,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,88,Vosges,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,88,Vosges,7.0,32.0,Plus de 75 ans,surveillance,21.0
+2025-01-01,88,Vosges,10.0,49.0,Tous Ages,surveillance,30.0
+2025-01-01,89,Yonne,0.0,0.0,Plus de 75 ans,canicule,0.0
+2025-01-01,89,Yonne,0.0,0.0,Tous Ages,canicule,0.0
+2025-01-01,89,Yonne,10.0,61.0,Tous Ages,surveillance,36.0
+2025-01-01,89,Yonne,17.0,44.0,Plus de 75 ans,surveillance,31.0
+2025-01-01,90,Territoire de Belfort,0.0,21.0,Tous Ages,canicule,12.0
+2025-01-01,90,Territoire de Belfort,1.0,17.0,Plus de 75 ans,canicule,10.0
+2025-01-01,90,Territoire de Belfort,3.0,32.0,Tous Ages,surveillance,20.0
+2025-01-01,90,Territoire de Belfort,5.0,24.0,Plus de 75 ans,surveillance,15.0
+2025-01-01,91,Essonne,0.0,14.0,Plus de 75 ans,canicule,8.0
+2025-01-01,91,Essonne,1.0,17.0,Tous Ages,canicule,10.0
+2025-01-01,91,Essonne,5.0,93.0,Tous Ages,surveillance,51.0
+2025-01-01,91,Essonne,22.0,64.0,Plus de 75 ans,surveillance,44.0
+2025-01-01,92,Hauts-de-Seine,4.0,20.0,Tous Ages,canicule,12.0
+2025-01-01,92,Hauts-de-Seine,8.0,18.0,Plus de 75 ans,canicule,14.0
+2025-01-01,92,Hauts-de-Seine,8.0,126.0,Tous Ages,surveillance,68.0
+2025-01-01,92,Hauts-de-Seine,43.0,83.0,Plus de 75 ans,surveillance,63.0
+2025-01-01,93,Seine-Saint-Denis,1.0,10.0,Plus de 75 ans,canicule,6.0
+2025-01-01,93,Seine-Saint-Denis,4.0,17.0,Tous Ages,canicule,11.0
+2025-01-01,93,Seine-Saint-Denis,14.0,111.0,Tous Ages,surveillance,65.0
+2025-01-01,93,Seine-Saint-Denis,18.0,53.0,Plus de 75 ans,surveillance,36.0
+2025-01-01,94,Val-de-Marne,3.0,13.0,Plus de 75 ans,canicule,9.0
+2025-01-01,94,Val-de-Marne,4.0,20.0,Tous Ages,canicule,12.0
+2025-01-01,94,Val-de-Marne,8.0,119.0,Tous Ages,surveillance,69.0
+2025-01-01,94,Val-de-Marne,26.0,63.0,Plus de 75 ans,surveillance,46.0
+2025-01-01,95,Val-d'Oise,4.0,12.0,Plus de 75 ans,canicule,8.0
+2025-01-01,95,Val-d'Oise,8.0,19.0,Tous Ages,canicule,13.0
+2025-01-01,95,Val-d'Oise,23.0,104.0,Tous Ages,surveillance,64.0
+2025-01-01,95,Val-d'Oise,24.0,50.0,Plus de 75 ans,surveillance,38.0
