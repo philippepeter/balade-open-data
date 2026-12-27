@@ -24,6 +24,7 @@ const ORDRE = [
   'nature-sols', 'nature-terres', 'nature-foret', 'nature-oiseaux', 'nature-hirondelles', 'nature-especes',
   'risques-catastrophes', 'risques-air', 'risques-chaleur', 'risques-gaz', 'risques-dechets',
   'agriculture-bio', 'agriculture-bio-evolution', 'agriculture-cultures', 'agriculture-vaches', 'agriculture-pesticides', 'agriculture-empreinte',
+  'transports-heures', 'transports-morts', 'transports-victimes', 'transports-covoiturage', 'transports-voitures', 'transports-carburants', 'transports-train', 'transports-avion',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

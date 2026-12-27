@@ -49,6 +49,12 @@ export function derniereAnnee(observations: Observation[], quoi: string): string
   return annees.reduce((a, b) => (b > a ? b : a))
 }
 
+/** Habitants de chaque département, par code, la dernière année connue. */
+export function habitantsParDepartement(population: Observation[]): Map<string, number> {
+  const annee = derniereAnnee(population, 'population')
+  return new Map(choisir(population, { TIME_PERIOD: annee }).flatMap((o) => (o.dims.GEO!.startsWith('DEP-') && o.y !== null ? [[o.dims.GEO!.slice(4), o.y] as const] : [])))
+}
+
 /** Sections de la nomenclature d'activités, en mots courants. */
 export const SECTEURS: Record<string, string> = {
   A: 'Agriculture', B: 'Énergie, eau et mines', C: 'Industrie', D: 'Énergie, eau et mines', E: 'Énergie, eau et mines', F: 'Construction',

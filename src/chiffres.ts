@@ -183,6 +183,15 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(premiere.y! / 1000, 'millions', 1), nom: `d'hectares pour la première culture : ${premiere.x.toLowerCase()}`, detail: `en ${cultures.periode.fin}` },
     ]
   },
+  transports: (q) => {
+    const victimes = q('transports-victimes')
+    const [electrique, essence] = [dernier(q('transports-voitures'), 'Électriques'), dernier(q('transports-carburants'), 'Sans-plomb 95')]
+    return [
+      { valeur: nombre(somme(victimes.points)), nom: 'morts sur la route, outre-mer compris', detail: `en ${victimes.periode.fin}` },
+      { valeur: nombre(electrique.y, '%', 1), nom: 'des voitures neuves sont électriques', detail: `en ${electrique.x}` },
+      { valeur: nombre(essence.y, '€', 2), nom: 'le litre de sans-plomb 95', detail: `en ${lirePeriode(essence.x)}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

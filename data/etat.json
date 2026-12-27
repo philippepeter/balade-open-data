@@ -329,5 +329,19 @@
       "questions/agriculture-pesticides.json",
       "questions/agriculture-empreinte.json"
     ]
+  },
+  "transports": {
+    "collecteLe": "2026-12-27T17:30:31.375Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/transports-heures.json",
+      "questions/transports-morts.json",
+      "questions/transports-victimes.json",
+      "questions/transports-covoiturage.json",
+      "questions/transports-voitures.json",
+      "questions/transports-carburants.json",
+      "questions/transports-train.json",
+      "questions/transports-avion.json"
+    ]
   }
 }
