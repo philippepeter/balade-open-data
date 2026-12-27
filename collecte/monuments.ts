@@ -1,3 +1,6 @@
+import { corps, fichierDatagouv, lignesCsv } from './datagouv.ts'
+
+export const JEU_MONUMENTS = '5af120e5b595087cfabcde81'
 /** Les seules colonnes lues : la base cite aussi des personnes, qui n'ont rien à faire ici. */
 export const COLONNES_MONUMENTS = ['Typologie_du_dossier', 'Departement_format_numerique', 'COG_Insee_lors_de_la_protection', 'Date_de_la_derniere_mise_a_jour', 'Typologie_de_la_protection', 'Format_abrege_du_siecle_de_construction', 'Statut_juridique_de_l_edifice']
 
@@ -69,4 +72,10 @@ export async function compterMonuments(lignes: AsyncIterable<Record<string, stri
   if (inconnus.length > INCONNUS_MAX * m.total) throw new Error(`monuments : ${inconnus.length} siècles inconnus, dont « ${inconnus[0]} »`)
   if (!/^\d{4}$/.test(m.annee)) throw new Error('monuments : aucune date de mise à jour')
   return m
+}
+
+/** La base pèse 100 Mo : elle est lue au fil de l'eau. */
+export async function telechargerMonuments(): Promise<Monuments> {
+  const reponse = await fichierDatagouv(JEU_MONUMENTS, /\/merimee\.csv$/, 'monuments', 300_000)
+  return compterMonuments(lignesCsv(corps(reponse, 'monuments'), { colonnes: COLONNES_MONUMENTS, quoi: 'monuments', separateur: '|' }))
 }

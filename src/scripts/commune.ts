@@ -2,6 +2,7 @@ import { chercher, proposer, raconter, typesDe, type Communes } from '../commune
 import { raconterElections, type CommunesElections } from '../elections.ts'
 import { raconterFibre, type CommunesFibre } from '../fibre.ts'
 import type { Question } from '../modele.ts'
+import { raconterSorties, type CommunesSorties } from '../sorties.ts'
 import { animer, dessiner } from './trace.ts'
 
 const GRAPHIQUE: Question['graphique'] = { type: 'barres', unite: '', axeX: 'Catastrophe', decimales: 0 }
@@ -26,6 +27,11 @@ const SUJETS: Record<string, (liste: Liste, code: string) => Reponse> = {
   fibre(liste, code) {
     const { communes, trimestre } = liste as CommunesFibre
     return { nom: communes[code]!.nom, texte: raconterFibre(communes[code]!, trimestre), points: [] }
+  },
+  sorties(liste, code) {
+    const sorties = liste as CommunesSorties
+    const commune = sorties.communes[code]!
+    return { nom: commune.nom, texte: raconterSorties(commune, sorties), points: [] }
   },
   elections(liste, code) {
     const elections = liste as CommunesElections

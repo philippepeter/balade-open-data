@@ -114,3 +114,17 @@ test('les élections de sa commune, sur la page des listes', async ({ page }) =>
   await zone.getByRole('button', { name: 'Voir ma commune' }).click()
   await expect(zone.getByRole('status')).toContainText('Aucune commune « Atlantide »')
 })
+
+test('les sorties de sa commune, sur la page des équipements', async ({ page }) => {
+  await page.goto('question/tourisme-autour/')
+  const zone = page.locator('[data-commune]')
+  await zone.getByLabel('Votre département').selectOption('48')
+  await zone.getByLabel('Votre commune').fill('mende')
+  await zone.getByRole('button', { name: 'Voir ma commune' }).click()
+  await expect(zone.getByRole('status')).toContainText('Mende (Lozère)')
+  await expect(zone.getByRole('status')).toContainText(/En \d{4}, l'Insee recense dans cette commune .*\d+\scinéma/)
+  await expect(page).toHaveURL(/#commune=48095$/)
+  await zone.getByLabel('Votre commune').fill('Atlantide')
+  await zone.getByRole('button', { name: 'Voir ma commune' }).click()
+  await expect(zone.getByRole('status')).toContainText('Aucune commune « Atlantide »')
+})

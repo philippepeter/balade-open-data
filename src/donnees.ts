@@ -5,6 +5,7 @@ import type { CommunesElections } from './elections.ts'
 import type { CommunesFibre } from './fibre.ts'
 import type { Etat, Indicateur, Question } from './modele.ts'
 import { nomPays } from './noms-pays.ts'
+import type { CommunesSorties } from './sorties.ts'
 
 const ORDRE = [
   'energie-heure-de-pointe', 'energie-origine', 'energie-hiver-ete', 'energie-solaire-eolien',
@@ -71,4 +72,5 @@ const parDepartement = <T>(modules: Record<string, { default: unknown }>) =>
     .sort((a, b) => a.code.localeCompare(b.code))
 export const DEPARTEMENTS = parDepartement<Communes>(import.meta.glob('../data/documents/communes/*.json', { eager: true }))
 export const DEPARTEMENTS_FIBRE = parDepartement<CommunesFibre>(import.meta.glob('../data/documents/fibre/*.json', { eager: true }))
+export const DEPARTEMENTS_SORTIES = parDepartement<CommunesSorties>(import.meta.glob('../data/documents/sorties/*.json', { eager: true }))
 export const DEPARTEMENTS_ELECTIONS = parDepartement<CommunesElections>(import.meta.glob('../data/documents/elections/*.json', { eager: true }))

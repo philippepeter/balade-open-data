@@ -1,16 +1,16 @@
 import { parse } from 'csv-parse/sync'
 import { nombre } from '../../src/format.ts'
 import type { Point, Question } from '../../src/modele.ts'
-import { corps, fichierDatagouv, jeuDatagouv, lignesCsv } from '../datagouv.ts'
+import { fichierDatagouv, jeuDatagouv } from '../datagouv.ts'
 import { eurostat, lireLignes, texte, valeur, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
-import { COLONNES_MONUMENTS, compterMonuments, type Monuments } from '../monuments.ts'
+import { JEU_MONUMENTS, telechargerMonuments, type Monuments } from '../monuments.ts'
 import { compterVisites, type Visites } from '../musees.ts'
 import { choisir, exigerDepartements, jeuEurostat, nomDepartement, parPeriode } from '../organismes.ts'
 import { arrondir, direEcart, extremes, maximum, minimum } from '../phrases.ts'
 
 const COUPURE = 5
-const JEUX = { musees: '5af120e7b595087cfabcde82', monuments: '5af120e5b595087cfabcde81', livres: '64420a8318228ca8eb2ca03c', journaux: '57fe1446c751df182f79df72', festivals: '62cf95993d99f22480f49334' }
+const JEUX = { musees: '5af120e7b595087cfabcde82', livres: '64420a8318228ca8eb2ca03c', journaux: '57fe1446c751df182f79df72', festivals: '62cf95993d99f22480f49334' }
 const SORTIES: [code: string, nom: string, phrase: string][] = [
   ['AC521', 'Cinéma', 'sont allés au cinéma'],
   ['AC523H', 'Musées, monuments, expositions', 'ont visité un musée, un monument ou une exposition'],
@@ -84,7 +84,7 @@ function lireVentes(csv: string): Point[] {
 
 export function construireCulture({ sorties, visites, monuments, livres, journaux, festivals }: SourcesCulture): Question[] {
   const commun = { theme: 'culture' as const }
-  const MONUMENTS = jeuDatagouv(JEUX.monuments, 'Ministère de la Culture, immeubles protégés au titre des monuments historiques')
+  const MONUMENTS = jeuDatagouv(JEU_MONUMENTS, 'Ministère de la Culture, immeubles protégés au titre des monuments historiques')
   const MUSEES = jeuDatagouv(JEUX.musees, 'Ministère de la Culture, fréquentation des musées de France')
 
   const enquetes = SORTIES.map(([acl00, nom, phrase]) => {
@@ -243,7 +243,7 @@ export const culture: Collecteur = {
     const [sorties, musees, monuments, livres, journaux, festivals] = await Promise.all([
       eurostat('statistics', 'ilc_scp03', { geo: 'FR', isced11: 'TOTAL', sex: 'T', age: 'Y_GE16', frequenc: 'GE1' }),
       lire(JEUX.musees, /\/ENTREES_ET_CATEGORIES_DE_PUBLIC\.csv$/, 'musées'),
-      fichierDatagouv(JEUX.monuments, /\/merimee\.csv$/, 'monuments', DELAI).then((r) => compterMonuments(lignesCsv(corps(r, 'monuments'), { colonnes: COLONNES_MONUMENTS, quoi: 'monuments', separateur: '|' }))),
+      telechargerMonuments(),
       lire(JEUX.livres, /\/\d{6}-chiffres-cles-du-secteur-du-livre\.csv$/, 'livres'),
       fichierDatagouv(JEUX.journaux, /\/ina-barometre-jt-[^/]*\.csv$/, 'journaux télévisés', 120_000).then(async (r) => new TextDecoder('windows-1252').decode(await r.arrayBuffer())),
       lire(JEUX.festivals, /\/festivals-global-festivals[^/]*\.csv$/, 'festivals'),

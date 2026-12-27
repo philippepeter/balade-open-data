@@ -2,8 +2,9 @@ import { nombre } from '../../src/format.ts'
 import type { Point, Question } from '../../src/modele.ts'
 import { ouvrirZip } from '../archives.ts'
 import { lignesCsv } from '../datagouv.ts'
-import { COLONNES_EQUIPEMENTS, compterEquipements, type Equipements } from '../equipements.ts'
+import { COLONNES_EQUIPEMENTS, compterEquipements, regrouperSorties, type Equipements, type Territoire } from '../equipements.ts'
 import { eurostat, melodi, type Observation } from '../lecteurs.ts'
+import { telechargerMonuments } from '../monuments.ts'
 import { telecharger, type Collecteur } from '../moteur.ts'
 import { choisir, derniereAnnee, exigerDepartements, jeuEurostat, jeuInsee, nomDepartement, nommerGeo, palmares, parPeriode } from '../organismes.ts'
 import { arrondir, direEcart, extremes, maximum, minimum, MOIS } from '../phrases.ts'
@@ -227,6 +228,13 @@ async function telechargerEquipements(): Promise<Equipements> {
   return compterEquipements(lignesCsv(ouvrirZip(zip, /_data\.csv$/), { colonnes: COLONNES_EQUIPEMENTS, quoi: 'équipements', separateur: ';' }))
 }
 
+async function telechargerTerritoire(): Promise<Territoire> {
+  const lire = async (chemin: string) => (await (await telecharger(`https://geo.api.gouv.fr/${chemin}&format=json`, { delai: 60_000 })).json())
+  const [communes, anciennes] = await Promise.all([lire('communes?fields=code,nom,codeDepartement'), lire('communes_associees_deleguees?fields=code,chefLieu')]) as [Territoire['communes'], Territoire['anciennes']]
+  // Hors des départements, l'Insee ne recense pas les équipements.
+  return { communes: communes.filter((c) => nomDepartement(c.codeDepartement)), anciennes }
+}
+
 export const tourisme: Collecteur = {
   nom: 'tourisme',
   async collecter() {
@@ -234,18 +242,21 @@ export const tourisme: Collecteur = {
     const mois = [cetteAnnee - 2, cetteAnnee - 1].flatMap((a) => MOIS.map((_, i) => `${a}-${String(i + 1).padStart(2, '0')}`))
     const recentes = { sinceTimePeriod: String(cetteAnnee - 3) }
     const nuitsDe = { unit: 'NR', nace_r2: 'I551-I553' }
-    const [nuits, nuitsEurope, destinations, vacances, communes, equipements] = await Promise.all([
+    const [nuits, nuitsEurope, destinations, vacances, territoire, monuments, equipements] = await Promise.all([
       eurostat('statistics', 'tour_occ_ninat', { ...nuitsDe, geo: 'FR', c_resid: ['DOM', 'FOR'], sinceTimePeriod: '2005' }),
       eurostat('statistics', 'tour_occ_ninat', { ...nuitsDe, c_resid: 'FOR', ...recentes }),
       eurostat('statistics', 'tour_dem_ttw', { geo: 'FR', purpose: 'TOTAL', duration: 'N_GE1', unit: 'NR', ...recentes }),
       eurostat('statistics', 'ilc_mdes02', { hhcomp: 'TOTAL', geo: ['FR', 'EU27_2020'], sinceTimePeriod: '2003' }),
-      telecharger('https://geo.api.gouv.fr/communes?fields=code&format=json', { delai: 60_000 }).then((r) => r.json() as Promise<unknown[]>),
+      telechargerTerritoire(),
+      telechargerMonuments(),
       telechargerEquipements(),
     ])
     // L'Insee limite le rythme des requêtes : l'une après l'autre.
     const hebergements = await melodi('DS_SUIVI_DDE_TOUR', { TOUR_MEASURE: 'NIGHT_SPENT', TRAVEL_REASON: 'VST_PERSO', FREQ: 'A', MODE_TRANSPORT: '_T', TRAVEL_DEST: '_T', TIME_PERIOD: [String(cetteAnnee - 2), String(cetteAnnee - 1)] })
     const saison = await melodi('DS_TOUR_FREQ', { TOUR_MEASURE: 'NIGHT_SPENT', ACTIVITY: 'I551', FREQ: 'M', HOTEL_STA: '_T', UNIT_LOC_RANKING: '_T', TOUR_RESID: '_T', GEO: 'FRANCE-F', TIME_PERIOD: mois })
     const campings = await melodi('DS_TOUR_CAP', { TOUR_MEASURE: 'PLACE', ACTIVITY: 'I553', UNIT_LOC_RANKING: '_T', L_STAY: '_T', GEO: 'DEP' })
-    return { questions: construireTourisme({ nuits, nuitsEurope, hebergements, destinations, saison, campings, vacances, equipements, communes: communes.length }) }
+    const documents = regrouperSorties(equipements, monuments.communes, territoire)
+    exigerDepartements(Object.values(documents).map((d) => d.departement), 'sorties par commune')
+    return { questions: construireTourisme({ nuits, nuitsEurope, hebergements, destinations, saison, campings, vacances, equipements, communes: territoire.communes.length }), documents }
   },
 }
