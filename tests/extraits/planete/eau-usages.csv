@@ -1,0 +1,1429 @@
+date_mesure,geocode_departement,libelle_departement,type_eau,usage_eau,valeur
+2020-01-01,01,Ain,eaux douces souterraines,agriculture,22255578.0
+2020-01-01,01,Ain,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,01,Ain,eaux douces souterraines,eau potable,56080235.0
+2020-01-01,01,Ain,eaux douces souterraines,industrie et autres usages économiques,16997564.0
+2020-01-01,01,Ain,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,01,Ain,eaux douces superficielles,agriculture,18245016.0
+2020-01-01,01,Ain,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,01,Ain,eaux douces superficielles,eau potable,0.0
+2020-01-01,01,Ain,eaux douces superficielles,industrie et autres usages économiques,274324.0
+2020-01-01,01,Ain,eaux douces superficielles,refroidissement des centrales électriques,1868268786.0
+2020-01-01,01,Ain,eaux saumâtres,agriculture,0.0
+2020-01-01,01,Ain,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,01,Ain,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,01,Ain,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,02,Aisne,eaux douces souterraines,agriculture,20437588.0
+2020-01-01,02,Aisne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,02,Aisne,eaux douces souterraines,eau potable,38260844.0
+2020-01-01,02,Aisne,eaux douces souterraines,industrie et autres usages économiques,6435835.0
+2020-01-01,02,Aisne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,02,Aisne,eaux douces superficielles,agriculture,2270653.0
+2020-01-01,02,Aisne,eaux douces superficielles,alimentation des canaux,327908900.0
+2020-01-01,02,Aisne,eaux douces superficielles,eau potable,3629076.0
+2020-01-01,02,Aisne,eaux douces superficielles,industrie et autres usages économiques,18150953.0
+2020-01-01,02,Aisne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,02,Aisne,eaux saumâtres,agriculture,0.0
+2020-01-01,02,Aisne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,02,Aisne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,02,Aisne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,03,Allier,eaux douces souterraines,agriculture,26076238.0
+2020-01-01,03,Allier,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,03,Allier,eaux douces souterraines,eau potable,18534057.0
+2020-01-01,03,Allier,eaux douces souterraines,industrie et autres usages économiques,3867356.0
+2020-01-01,03,Allier,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,03,Allier,eaux douces superficielles,agriculture,10609551.0
+2020-01-01,03,Allier,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,03,Allier,eaux douces superficielles,eau potable,8803840.0
+2020-01-01,03,Allier,eaux douces superficielles,industrie et autres usages économiques,1579500.0
+2020-01-01,03,Allier,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,03,Allier,eaux saumâtres,agriculture,0.0
+2020-01-01,03,Allier,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,03,Allier,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,03,Allier,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces souterraines,agriculture,2336634.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces souterraines,alimentation des canaux,278984.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces souterraines,eau potable,19534316.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces souterraines,industrie et autres usages économiques,3972446.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces superficielles,agriculture,49654255.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces superficielles,alimentation des canaux,114189287.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces superficielles,eau potable,2693050.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces superficielles,industrie et autres usages économiques,9553244.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux saumâtres,agriculture,0.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,04,Alpes-de-Haute-Provence,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,05,Hautes-Alpes,eaux douces souterraines,agriculture,1350783.0
+2020-01-01,05,Hautes-Alpes,eaux douces souterraines,alimentation des canaux,1280960.0
+2020-01-01,05,Hautes-Alpes,eaux douces souterraines,eau potable,26790124.0
+2020-01-01,05,Hautes-Alpes,eaux douces souterraines,industrie et autres usages économiques,5526691.0
+2020-01-01,05,Hautes-Alpes,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,05,Hautes-Alpes,eaux douces superficielles,agriculture,62511573.0
+2020-01-01,05,Hautes-Alpes,eaux douces superficielles,alimentation des canaux,61195767.0
+2020-01-01,05,Hautes-Alpes,eaux douces superficielles,eau potable,1809159.0
+2020-01-01,05,Hautes-Alpes,eaux douces superficielles,industrie et autres usages économiques,1808719.0
+2020-01-01,05,Hautes-Alpes,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,05,Hautes-Alpes,eaux saumâtres,agriculture,0.0
+2020-01-01,05,Hautes-Alpes,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,05,Hautes-Alpes,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,05,Hautes-Alpes,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,06,Alpes-Maritimes,eaux douces souterraines,agriculture,114501.0
+2020-01-01,06,Alpes-Maritimes,eaux douces souterraines,alimentation des canaux,2080978.0
+2020-01-01,06,Alpes-Maritimes,eaux douces souterraines,eau potable,104792985.0
+2020-01-01,06,Alpes-Maritimes,eaux douces souterraines,industrie et autres usages économiques,9872432.0
+2020-01-01,06,Alpes-Maritimes,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,06,Alpes-Maritimes,eaux douces superficielles,agriculture,646500.0
+2020-01-01,06,Alpes-Maritimes,eaux douces superficielles,alimentation des canaux,16655233.0
+2020-01-01,06,Alpes-Maritimes,eaux douces superficielles,eau potable,44447863.0
+2020-01-01,06,Alpes-Maritimes,eaux douces superficielles,industrie et autres usages économiques,3150880.0
+2020-01-01,06,Alpes-Maritimes,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,06,Alpes-Maritimes,eaux saumâtres,agriculture,0.0
+2020-01-01,06,Alpes-Maritimes,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,06,Alpes-Maritimes,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,06,Alpes-Maritimes,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,07,Ardèche,eaux douces souterraines,agriculture,2311829.0
+2020-01-01,07,Ardèche,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,07,Ardèche,eaux douces souterraines,eau potable,22520607.0
+2020-01-01,07,Ardèche,eaux douces souterraines,industrie et autres usages économiques,2565781.0
+2020-01-01,07,Ardèche,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,07,Ardèche,eaux douces superficielles,agriculture,8761780.0
+2020-01-01,07,Ardèche,eaux douces superficielles,alimentation des canaux,5714908.0
+2020-01-01,07,Ardèche,eaux douces superficielles,eau potable,6573171.0
+2020-01-01,07,Ardèche,eaux douces superficielles,industrie et autres usages économiques,514040.0
+2020-01-01,07,Ardèche,eaux douces superficielles,refroidissement des centrales électriques,461449262.0
+2020-01-01,07,Ardèche,eaux saumâtres,agriculture,0.0
+2020-01-01,07,Ardèche,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,07,Ardèche,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,07,Ardèche,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,08,Ardennes,eaux douces souterraines,agriculture,1923883.0
+2020-01-01,08,Ardennes,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,08,Ardennes,eaux douces souterraines,eau potable,25698580.0
+2020-01-01,08,Ardennes,eaux douces souterraines,industrie et autres usages économiques,2163023.0
+2020-01-01,08,Ardennes,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,08,Ardennes,eaux douces superficielles,agriculture,10061.0
+2020-01-01,08,Ardennes,eaux douces superficielles,alimentation des canaux,78786375.0
+2020-01-01,08,Ardennes,eaux douces superficielles,eau potable,640208.0
+2020-01-01,08,Ardennes,eaux douces superficielles,industrie et autres usages économiques,1163216.0
+2020-01-01,08,Ardennes,eaux douces superficielles,refroidissement des centrales électriques,133171055.0
+2020-01-01,08,Ardennes,eaux saumâtres,agriculture,0.0
+2020-01-01,08,Ardennes,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,08,Ardennes,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,08,Ardennes,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,09,Ariège,eaux douces souterraines,agriculture,1568156.0
+2020-01-01,09,Ariège,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,09,Ariège,eaux douces souterraines,eau potable,14475061.0
+2020-01-01,09,Ariège,eaux douces souterraines,industrie et autres usages économiques,1645075.0
+2020-01-01,09,Ariège,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,09,Ariège,eaux douces superficielles,agriculture,33791459.0
+2020-01-01,09,Ariège,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,09,Ariège,eaux douces superficielles,eau potable,6582423.0
+2020-01-01,09,Ariège,eaux douces superficielles,industrie et autres usages économiques,3786199.0
+2020-01-01,09,Ariège,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,09,Ariège,eaux saumâtres,agriculture,0.0
+2020-01-01,09,Ariège,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,09,Ariège,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,09,Ariège,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,10,Aube,eaux douces souterraines,agriculture,24871177.0
+2020-01-01,10,Aube,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,10,Aube,eaux douces souterraines,eau potable,28094880.0
+2020-01-01,10,Aube,eaux douces souterraines,industrie et autres usages économiques,5621284.0
+2020-01-01,10,Aube,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,10,Aube,eaux douces superficielles,agriculture,673125.0
+2020-01-01,10,Aube,eaux douces superficielles,alimentation des canaux,36525720.0
+2020-01-01,10,Aube,eaux douces superficielles,eau potable,0.0
+2020-01-01,10,Aube,eaux douces superficielles,industrie et autres usages économiques,2334308.0
+2020-01-01,10,Aube,eaux douces superficielles,refroidissement des centrales électriques,140093478.0
+2020-01-01,10,Aube,eaux saumâtres,agriculture,0.0
+2020-01-01,10,Aube,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,10,Aube,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,10,Aube,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,11,Aude,eaux douces souterraines,agriculture,1694323.0
+2020-01-01,11,Aude,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,11,Aude,eaux douces souterraines,eau potable,21510306.0
+2020-01-01,11,Aude,eaux douces souterraines,industrie et autres usages économiques,1495769.0
+2020-01-01,11,Aude,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,11,Aude,eaux douces superficielles,agriculture,53891546.0
+2020-01-01,11,Aude,eaux douces superficielles,alimentation des canaux,125486153.0
+2020-01-01,11,Aude,eaux douces superficielles,eau potable,6358457.0
+2020-01-01,11,Aude,eaux douces superficielles,industrie et autres usages économiques,669823.0
+2020-01-01,11,Aude,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,11,Aude,eaux saumâtres,agriculture,0.0
+2020-01-01,11,Aude,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,11,Aude,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,11,Aude,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,12,Aveyron,eaux douces souterraines,agriculture,55390.0
+2020-01-01,12,Aveyron,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,12,Aveyron,eaux douces souterraines,eau potable,13786352.0
+2020-01-01,12,Aveyron,eaux douces souterraines,industrie et autres usages économiques,26327.0
+2020-01-01,12,Aveyron,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,12,Aveyron,eaux douces superficielles,agriculture,5474057.0
+2020-01-01,12,Aveyron,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,12,Aveyron,eaux douces superficielles,eau potable,17524202.0
+2020-01-01,12,Aveyron,eaux douces superficielles,industrie et autres usages économiques,1088982.0
+2020-01-01,12,Aveyron,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,12,Aveyron,eaux saumâtres,agriculture,0.0
+2020-01-01,12,Aveyron,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,12,Aveyron,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,12,Aveyron,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces souterraines,agriculture,29463480.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces souterraines,alimentation des canaux,144032.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces souterraines,eau potable,41579985.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces souterraines,industrie et autres usages économiques,11259384.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces superficielles,agriculture,361039471.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces superficielles,alimentation des canaux,697009342.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces superficielles,eau potable,93634130.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces superficielles,industrie et autres usages économiques,77430370.0
+2020-01-01,13,Bouches-du-Rhône,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,13,Bouches-du-Rhône,eaux saumâtres,agriculture,0.0
+2020-01-01,13,Bouches-du-Rhône,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,13,Bouches-du-Rhône,eaux saumâtres,industrie et autres usages économiques,96836000.0
+2020-01-01,13,Bouches-du-Rhône,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,14,Calvados,eaux douces souterraines,agriculture,3721460.0
+2020-01-01,14,Calvados,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,14,Calvados,eaux douces souterraines,eau potable,44763551.0
+2020-01-01,14,Calvados,eaux douces souterraines,industrie et autres usages économiques,3313950.0
+2020-01-01,14,Calvados,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,14,Calvados,eaux douces superficielles,agriculture,343029.0
+2020-01-01,14,Calvados,eaux douces superficielles,alimentation des canaux,21560000.0
+2020-01-01,14,Calvados,eaux douces superficielles,eau potable,12415319.0
+2020-01-01,14,Calvados,eaux douces superficielles,industrie et autres usages économiques,576185.0
+2020-01-01,14,Calvados,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,14,Calvados,eaux saumâtres,agriculture,0.0
+2020-01-01,14,Calvados,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,14,Calvados,eaux saumâtres,industrie et autres usages économiques,54270.0
+2020-01-01,14,Calvados,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,15,Cantal,eaux douces souterraines,agriculture,8074.0
+2020-01-01,15,Cantal,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,15,Cantal,eaux douces souterraines,eau potable,16993548.0
+2020-01-01,15,Cantal,eaux douces souterraines,industrie et autres usages économiques,72229.0
+2020-01-01,15,Cantal,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,15,Cantal,eaux douces superficielles,agriculture,732067.0
+2020-01-01,15,Cantal,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,15,Cantal,eaux douces superficielles,eau potable,789474.0
+2020-01-01,15,Cantal,eaux douces superficielles,industrie et autres usages économiques,662398.0
+2020-01-01,15,Cantal,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,15,Cantal,eaux saumâtres,agriculture,0.0
+2020-01-01,15,Cantal,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,15,Cantal,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,15,Cantal,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,16,Charente,eaux douces souterraines,agriculture,15001143.0
+2020-01-01,16,Charente,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,16,Charente,eaux douces souterraines,eau potable,25848628.0
+2020-01-01,16,Charente,eaux douces souterraines,industrie et autres usages économiques,601403.0
+2020-01-01,16,Charente,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,16,Charente,eaux douces superficielles,agriculture,19051723.0
+2020-01-01,16,Charente,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,16,Charente,eaux douces superficielles,eau potable,2115934.0
+2020-01-01,16,Charente,eaux douces superficielles,industrie et autres usages économiques,4457507.0
+2020-01-01,16,Charente,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,16,Charente,eaux saumâtres,agriculture,0.0
+2020-01-01,16,Charente,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,16,Charente,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,16,Charente,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,17,Charente-Maritime,eaux douces souterraines,agriculture,41491371.0
+2020-01-01,17,Charente-Maritime,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,17,Charente-Maritime,eaux douces souterraines,eau potable,32527627.0
+2020-01-01,17,Charente-Maritime,eaux douces souterraines,industrie et autres usages économiques,2556173.0
+2020-01-01,17,Charente-Maritime,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,17,Charente-Maritime,eaux douces superficielles,agriculture,10007973.0
+2020-01-01,17,Charente-Maritime,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,17,Charente-Maritime,eaux douces superficielles,eau potable,19966031.0
+2020-01-01,17,Charente-Maritime,eaux douces superficielles,industrie et autres usages économiques,716137.0
+2020-01-01,17,Charente-Maritime,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,17,Charente-Maritime,eaux saumâtres,agriculture,0.0
+2020-01-01,17,Charente-Maritime,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,17,Charente-Maritime,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,17,Charente-Maritime,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,18,Cher,eaux douces souterraines,agriculture,25928283.0
+2020-01-01,18,Cher,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,18,Cher,eaux douces souterraines,eau potable,22961820.0
+2020-01-01,18,Cher,eaux douces souterraines,industrie et autres usages économiques,2863257.0
+2020-01-01,18,Cher,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,18,Cher,eaux douces superficielles,agriculture,4892691.0
+2020-01-01,18,Cher,eaux douces superficielles,alimentation des canaux,126280000.0
+2020-01-01,18,Cher,eaux douces superficielles,eau potable,2045081.0
+2020-01-01,18,Cher,eaux douces superficielles,industrie et autres usages économiques,0.0
+2020-01-01,18,Cher,eaux douces superficielles,refroidissement des centrales électriques,153736046.0
+2020-01-01,18,Cher,eaux saumâtres,agriculture,0.0
+2020-01-01,18,Cher,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,18,Cher,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,18,Cher,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,19,Corrèze,eaux douces souterraines,agriculture,132735.0
+2020-01-01,19,Corrèze,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,19,Corrèze,eaux douces souterraines,eau potable,9249974.0
+2020-01-01,19,Corrèze,eaux douces souterraines,industrie et autres usages économiques,114862.0
+2020-01-01,19,Corrèze,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,19,Corrèze,eaux douces superficielles,agriculture,2007946.0
+2020-01-01,19,Corrèze,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,19,Corrèze,eaux douces superficielles,eau potable,11972779.0
+2020-01-01,19,Corrèze,eaux douces superficielles,industrie et autres usages économiques,1486661.0
+2020-01-01,19,Corrèze,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,19,Corrèze,eaux saumâtres,agriculture,0.0
+2020-01-01,19,Corrèze,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,19,Corrèze,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,19,Corrèze,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,21,Côte-d'Or,eaux douces souterraines,agriculture,3846428.0
+2020-01-01,21,Côte-d'Or,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,21,Côte-d'Or,eaux douces souterraines,eau potable,41541829.0
+2020-01-01,21,Côte-d'Or,eaux douces souterraines,industrie et autres usages économiques,2233705.0
+2020-01-01,21,Côte-d'Or,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,21,Côte-d'Or,eaux douces superficielles,agriculture,841646.0
+2020-01-01,21,Côte-d'Or,eaux douces superficielles,alimentation des canaux,395126302.0
+2020-01-01,21,Côte-d'Or,eaux douces superficielles,eau potable,1472668.0
+2020-01-01,21,Côte-d'Or,eaux douces superficielles,industrie et autres usages économiques,1045150.0
+2020-01-01,21,Côte-d'Or,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,21,Côte-d'Or,eaux saumâtres,agriculture,0.0
+2020-01-01,21,Côte-d'Or,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,21,Côte-d'Or,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,21,Côte-d'Or,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,22,Côtes-d'Armor,eaux douces souterraines,agriculture,287798.0
+2020-01-01,22,Côtes-d'Armor,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,22,Côtes-d'Armor,eaux douces souterraines,eau potable,9827526.0
+2020-01-01,22,Côtes-d'Armor,eaux douces souterraines,industrie et autres usages économiques,1478609.0
+2020-01-01,22,Côtes-d'Armor,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,22,Côtes-d'Armor,eaux douces superficielles,agriculture,312960.0
+2020-01-01,22,Côtes-d'Armor,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,22,Côtes-d'Armor,eaux douces superficielles,eau potable,51524378.0
+2020-01-01,22,Côtes-d'Armor,eaux douces superficielles,industrie et autres usages économiques,1718635.0
+2020-01-01,22,Côtes-d'Armor,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,22,Côtes-d'Armor,eaux saumâtres,agriculture,0.0
+2020-01-01,22,Côtes-d'Armor,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,22,Côtes-d'Armor,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,22,Côtes-d'Armor,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,23,Creuse,eaux douces souterraines,agriculture,21125.0
+2020-01-01,23,Creuse,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,23,Creuse,eaux douces souterraines,eau potable,7346054.0
+2020-01-01,23,Creuse,eaux douces souterraines,industrie et autres usages économiques,228926.0
+2020-01-01,23,Creuse,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,23,Creuse,eaux douces superficielles,agriculture,0.0
+2020-01-01,23,Creuse,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,23,Creuse,eaux douces superficielles,eau potable,3143513.0
+2020-01-01,23,Creuse,eaux douces superficielles,industrie et autres usages économiques,129150.0
+2020-01-01,23,Creuse,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,23,Creuse,eaux saumâtres,agriculture,0.0
+2020-01-01,23,Creuse,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,23,Creuse,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,23,Creuse,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,24,Dordogne,eaux douces souterraines,agriculture,7432894.0
+2020-01-01,24,Dordogne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,24,Dordogne,eaux douces souterraines,eau potable,38597663.0
+2020-01-01,24,Dordogne,eaux douces souterraines,industrie et autres usages économiques,1586655.0
+2020-01-01,24,Dordogne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,24,Dordogne,eaux douces superficielles,agriculture,29354771.0
+2020-01-01,24,Dordogne,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,24,Dordogne,eaux douces superficielles,eau potable,2671414.0
+2020-01-01,24,Dordogne,eaux douces superficielles,industrie et autres usages économiques,11358104.0
+2020-01-01,24,Dordogne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,24,Dordogne,eaux saumâtres,agriculture,0.0
+2020-01-01,24,Dordogne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,24,Dordogne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,24,Dordogne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,25,Doubs,eaux douces souterraines,agriculture,0.0
+2020-01-01,25,Doubs,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,25,Doubs,eaux douces souterraines,eau potable,31458922.0
+2020-01-01,25,Doubs,eaux douces souterraines,industrie et autres usages économiques,2436440.0
+2020-01-01,25,Doubs,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,25,Doubs,eaux douces superficielles,agriculture,0.0
+2020-01-01,25,Doubs,eaux douces superficielles,alimentation des canaux,90569888.0
+2020-01-01,25,Doubs,eaux douces superficielles,eau potable,15007070.0
+2020-01-01,25,Doubs,eaux douces superficielles,industrie et autres usages économiques,2985991.0
+2020-01-01,25,Doubs,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,25,Doubs,eaux saumâtres,agriculture,0.0
+2020-01-01,25,Doubs,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,25,Doubs,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,25,Doubs,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,26,Drôme,eaux douces souterraines,agriculture,38592244.0
+2020-01-01,26,Drôme,eaux douces souterraines,alimentation des canaux,1290000.0
+2020-01-01,26,Drôme,eaux douces souterraines,eau potable,44816341.0
+2020-01-01,26,Drôme,eaux douces souterraines,industrie et autres usages économiques,21340079.0
+2020-01-01,26,Drôme,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,26,Drôme,eaux douces superficielles,agriculture,55741800.0
+2020-01-01,26,Drôme,eaux douces superficielles,alimentation des canaux,38807751.0
+2020-01-01,26,Drôme,eaux douces superficielles,eau potable,0.0
+2020-01-01,26,Drôme,eaux douces superficielles,industrie et autres usages économiques,1975044.0
+2020-01-01,26,Drôme,eaux douces superficielles,refroidissement des centrales électriques,4781789300.0
+2020-01-01,26,Drôme,eaux saumâtres,agriculture,0.0
+2020-01-01,26,Drôme,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,26,Drôme,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,26,Drôme,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,27,Eure,eaux douces souterraines,agriculture,5861910.0
+2020-01-01,27,Eure,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,27,Eure,eaux douces souterraines,eau potable,49986628.0
+2020-01-01,27,Eure,eaux douces souterraines,industrie et autres usages économiques,7719256.0
+2020-01-01,27,Eure,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,27,Eure,eaux douces superficielles,agriculture,130151.0
+2020-01-01,27,Eure,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,27,Eure,eaux douces superficielles,eau potable,0.0
+2020-01-01,27,Eure,eaux douces superficielles,industrie et autres usages économiques,3488386.0
+2020-01-01,27,Eure,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,27,Eure,eaux saumâtres,agriculture,0.0
+2020-01-01,27,Eure,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,27,Eure,eaux saumâtres,industrie et autres usages économiques,241200.0
+2020-01-01,27,Eure,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,28,Eure-et-Loir,eaux douces souterraines,agriculture,115937726.0
+2020-01-01,28,Eure-et-Loir,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,28,Eure-et-Loir,eaux douces souterraines,eau potable,57540492.0
+2020-01-01,28,Eure-et-Loir,eaux douces souterraines,industrie et autres usages économiques,1683356.0
+2020-01-01,28,Eure-et-Loir,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,28,Eure-et-Loir,eaux douces superficielles,agriculture,966620.0
+2020-01-01,28,Eure-et-Loir,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,28,Eure-et-Loir,eaux douces superficielles,eau potable,702460.0
+2020-01-01,28,Eure-et-Loir,eaux douces superficielles,industrie et autres usages économiques,110389.0
+2020-01-01,28,Eure-et-Loir,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,28,Eure-et-Loir,eaux saumâtres,agriculture,0.0
+2020-01-01,28,Eure-et-Loir,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,28,Eure-et-Loir,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,28,Eure-et-Loir,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,29,Finistère,eaux douces souterraines,agriculture,1363572.0
+2020-01-01,29,Finistère,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,29,Finistère,eaux douces souterraines,eau potable,17403262.0
+2020-01-01,29,Finistère,eaux douces souterraines,industrie et autres usages économiques,2385280.0
+2020-01-01,29,Finistère,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,29,Finistère,eaux douces superficielles,agriculture,986158.0
+2020-01-01,29,Finistère,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,29,Finistère,eaux douces superficielles,eau potable,52247618.0
+2020-01-01,29,Finistère,eaux douces superficielles,industrie et autres usages économiques,8799962.0
+2020-01-01,29,Finistère,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,29,Finistère,eaux saumâtres,agriculture,0.0
+2020-01-01,29,Finistère,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,29,Finistère,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,29,Finistère,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,2A,Corse-du-Sud,eaux douces souterraines,agriculture,0.0
+2020-01-01,2A,Corse-du-Sud,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,2A,Corse-du-Sud,eaux douces souterraines,eau potable,7170625.0
+2020-01-01,2A,Corse-du-Sud,eaux douces souterraines,industrie et autres usages économiques,122844.0
+2020-01-01,2A,Corse-du-Sud,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,2A,Corse-du-Sud,eaux douces superficielles,agriculture,9336946.0
+2020-01-01,2A,Corse-du-Sud,eaux douces superficielles,alimentation des canaux,3442106.0
+2020-01-01,2A,Corse-du-Sud,eaux douces superficielles,eau potable,15185237.0
+2020-01-01,2A,Corse-du-Sud,eaux douces superficielles,industrie et autres usages économiques,84810.0
+2020-01-01,2A,Corse-du-Sud,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,2A,Corse-du-Sud,eaux saumâtres,agriculture,0.0
+2020-01-01,2A,Corse-du-Sud,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,2A,Corse-du-Sud,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,2A,Corse-du-Sud,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,2B,Haute-Corse,eaux douces souterraines,agriculture,0.0
+2020-01-01,2B,Haute-Corse,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,2B,Haute-Corse,eaux douces souterraines,eau potable,16989866.0
+2020-01-01,2B,Haute-Corse,eaux douces souterraines,industrie et autres usages économiques,603943.0
+2020-01-01,2B,Haute-Corse,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,2B,Haute-Corse,eaux douces superficielles,agriculture,44195147.0
+2020-01-01,2B,Haute-Corse,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,2B,Haute-Corse,eaux douces superficielles,eau potable,6072048.0
+2020-01-01,2B,Haute-Corse,eaux douces superficielles,industrie et autres usages économiques,0.0
+2020-01-01,2B,Haute-Corse,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,2B,Haute-Corse,eaux saumâtres,agriculture,0.0
+2020-01-01,2B,Haute-Corse,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,2B,Haute-Corse,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,2B,Haute-Corse,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,30,Gard,eaux douces souterraines,agriculture,3370389.0
+2020-01-01,30,Gard,eaux douces souterraines,alimentation des canaux,658224.0
+2020-01-01,30,Gard,eaux douces souterraines,eau potable,70272637.0
+2020-01-01,30,Gard,eaux douces souterraines,industrie et autres usages économiques,8646141.0
+2020-01-01,30,Gard,eaux douces souterraines,refroidissement des centrales électriques,33130.0
+2020-01-01,30,Gard,eaux douces superficielles,agriculture,120302840.0
+2020-01-01,30,Gard,eaux douces superficielles,alimentation des canaux,107158919.0
+2020-01-01,30,Gard,eaux douces superficielles,eau potable,26091525.0
+2020-01-01,30,Gard,eaux douces superficielles,industrie et autres usages économiques,40275527.0
+2020-01-01,30,Gard,eaux douces superficielles,refroidissement des centrales électriques,11197700.0
+2020-01-01,30,Gard,eaux saumâtres,agriculture,0.0
+2020-01-01,30,Gard,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,30,Gard,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,30,Gard,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,31,Haute-Garonne,eaux douces souterraines,agriculture,7347165.0
+2020-01-01,31,Haute-Garonne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,31,Haute-Garonne,eaux douces souterraines,eau potable,10816999.0
+2020-01-01,31,Haute-Garonne,eaux douces souterraines,industrie et autres usages économiques,2547920.0
+2020-01-01,31,Haute-Garonne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,31,Haute-Garonne,eaux douces superficielles,agriculture,55625849.0
+2020-01-01,31,Haute-Garonne,eaux douces superficielles,alimentation des canaux,61221121.0
+2020-01-01,31,Haute-Garonne,eaux douces superficielles,eau potable,93846370.0
+2020-01-01,31,Haute-Garonne,eaux douces superficielles,industrie et autres usages économiques,23804189.0
+2020-01-01,31,Haute-Garonne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,31,Haute-Garonne,eaux saumâtres,agriculture,0.0
+2020-01-01,31,Haute-Garonne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,31,Haute-Garonne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,31,Haute-Garonne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,32,Gers,eaux douces souterraines,agriculture,2441263.0
+2020-01-01,32,Gers,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,32,Gers,eaux douces souterraines,eau potable,4775005.0
+2020-01-01,32,Gers,eaux douces souterraines,industrie et autres usages économiques,411236.0
+2020-01-01,32,Gers,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,32,Gers,eaux douces superficielles,agriculture,97137657.0
+2020-01-01,32,Gers,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,32,Gers,eaux douces superficielles,eau potable,13333272.0
+2020-01-01,32,Gers,eaux douces superficielles,industrie et autres usages économiques,564379.0
+2020-01-01,32,Gers,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,32,Gers,eaux saumâtres,agriculture,0.0
+2020-01-01,32,Gers,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,32,Gers,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,32,Gers,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,33,Gironde,eaux douces souterraines,agriculture,93916160.0
+2020-01-01,33,Gironde,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,33,Gironde,eaux douces souterraines,eau potable,126615698.0
+2020-01-01,33,Gironde,eaux douces souterraines,industrie et autres usages économiques,7297946.0
+2020-01-01,33,Gironde,eaux douces souterraines,refroidissement des centrales électriques,17239.0
+2020-01-01,33,Gironde,eaux douces superficielles,agriculture,11091469.0
+2020-01-01,33,Gironde,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,33,Gironde,eaux douces superficielles,eau potable,2810151.0
+2020-01-01,33,Gironde,eaux douces superficielles,industrie et autres usages économiques,10671474.0
+2020-01-01,33,Gironde,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,33,Gironde,eaux saumâtres,agriculture,0.0
+2020-01-01,33,Gironde,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,33,Gironde,eaux saumâtres,industrie et autres usages économiques,15944605.0
+2020-01-01,33,Gironde,eaux saumâtres,refroidissement des centrales électriques,4697718137.0
+2020-01-01,34,Hérault,eaux douces souterraines,agriculture,3925309.0
+2020-01-01,34,Hérault,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,34,Hérault,eaux douces souterraines,eau potable,100351323.0
+2020-01-01,34,Hérault,eaux douces souterraines,industrie et autres usages économiques,8887506.0
+2020-01-01,34,Hérault,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,34,Hérault,eaux douces superficielles,agriculture,36778350.0
+2020-01-01,34,Hérault,eaux douces superficielles,alimentation des canaux,71163557.0
+2020-01-01,34,Hérault,eaux douces superficielles,eau potable,5780743.0
+2020-01-01,34,Hérault,eaux douces superficielles,industrie et autres usages économiques,2684179.0
+2020-01-01,34,Hérault,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,34,Hérault,eaux saumâtres,agriculture,0.0
+2020-01-01,34,Hérault,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,34,Hérault,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,34,Hérault,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces souterraines,agriculture,1028284.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces souterraines,eau potable,20343171.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces souterraines,industrie et autres usages économiques,1917047.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces superficielles,agriculture,1104490.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces superficielles,eau potable,36607234.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces superficielles,industrie et autres usages économiques,590503.0
+2020-01-01,35,Ille-et-Vilaine,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,35,Ille-et-Vilaine,eaux saumâtres,agriculture,0.0
+2020-01-01,35,Ille-et-Vilaine,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,35,Ille-et-Vilaine,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,35,Ille-et-Vilaine,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,36,Indre,eaux douces souterraines,agriculture,6373519.0
+2020-01-01,36,Indre,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,36,Indre,eaux douces souterraines,eau potable,18949140.0
+2020-01-01,36,Indre,eaux douces souterraines,industrie et autres usages économiques,1045011.0
+2020-01-01,36,Indre,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,36,Indre,eaux douces superficielles,agriculture,2338686.0
+2020-01-01,36,Indre,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,36,Indre,eaux douces superficielles,eau potable,530082.0
+2020-01-01,36,Indre,eaux douces superficielles,industrie et autres usages économiques,1070.0
+2020-01-01,36,Indre,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,36,Indre,eaux saumâtres,agriculture,0.0
+2020-01-01,36,Indre,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,36,Indre,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,36,Indre,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,37,Indre-et-Loire,eaux douces souterraines,agriculture,13753699.0
+2020-01-01,37,Indre-et-Loire,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,37,Indre-et-Loire,eaux douces souterraines,eau potable,42320769.0
+2020-01-01,37,Indre-et-Loire,eaux douces souterraines,industrie et autres usages économiques,1244407.0
+2020-01-01,37,Indre-et-Loire,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,37,Indre-et-Loire,eaux douces superficielles,agriculture,9741117.0
+2020-01-01,37,Indre-et-Loire,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,37,Indre-et-Loire,eaux douces superficielles,eau potable,196732.0
+2020-01-01,37,Indre-et-Loire,eaux douces superficielles,industrie et autres usages économiques,2266004.0
+2020-01-01,37,Indre-et-Loire,eaux douces superficielles,refroidissement des centrales électriques,184764337.0
+2020-01-01,37,Indre-et-Loire,eaux saumâtres,agriculture,0.0
+2020-01-01,37,Indre-et-Loire,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,37,Indre-et-Loire,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,37,Indre-et-Loire,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,38,Isère,eaux douces souterraines,agriculture,34338501.0
+2020-01-01,38,Isère,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,38,Isère,eaux douces souterraines,eau potable,109191391.0
+2020-01-01,38,Isère,eaux douces souterraines,industrie et autres usages économiques,140098752.0
+2020-01-01,38,Isère,eaux douces souterraines,refroidissement des centrales électriques,2590607.0
+2020-01-01,38,Isère,eaux douces superficielles,agriculture,64736856.0
+2020-01-01,38,Isère,eaux douces superficielles,alimentation des canaux,33678551.0
+2020-01-01,38,Isère,eaux douces superficielles,eau potable,1395644.0
+2020-01-01,38,Isère,eaux douces superficielles,industrie et autres usages économiques,52562389.0
+2020-01-01,38,Isère,eaux douces superficielles,refroidissement des centrales électriques,3621309246.0
+2020-01-01,38,Isère,eaux saumâtres,agriculture,0.0
+2020-01-01,38,Isère,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,38,Isère,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,38,Isère,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,39,Jura,eaux douces souterraines,agriculture,3401106.0
+2020-01-01,39,Jura,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,39,Jura,eaux douces souterraines,eau potable,21843807.0
+2020-01-01,39,Jura,eaux douces souterraines,industrie et autres usages économiques,22513197.0
+2020-01-01,39,Jura,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,39,Jura,eaux douces superficielles,agriculture,0.0
+2020-01-01,39,Jura,eaux douces superficielles,alimentation des canaux,102527841.0
+2020-01-01,39,Jura,eaux douces superficielles,eau potable,2456930.0
+2020-01-01,39,Jura,eaux douces superficielles,industrie et autres usages économiques,21472557.0
+2020-01-01,39,Jura,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,39,Jura,eaux saumâtres,agriculture,0.0
+2020-01-01,39,Jura,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,39,Jura,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,39,Jura,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,40,Landes,eaux douces souterraines,agriculture,172845336.0
+2020-01-01,40,Landes,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,40,Landes,eaux douces souterraines,eau potable,42061946.0
+2020-01-01,40,Landes,eaux douces souterraines,industrie et autres usages économiques,12785493.0
+2020-01-01,40,Landes,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,40,Landes,eaux douces superficielles,agriculture,50843020.0
+2020-01-01,40,Landes,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,40,Landes,eaux douces superficielles,eau potable,1632914.0
+2020-01-01,40,Landes,eaux douces superficielles,industrie et autres usages économiques,21145563.0
+2020-01-01,40,Landes,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,40,Landes,eaux saumâtres,agriculture,260663.0
+2020-01-01,40,Landes,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,40,Landes,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,40,Landes,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,41,Loir-et-Cher,eaux douces souterraines,agriculture,55609944.0
+2020-01-01,41,Loir-et-Cher,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,41,Loir-et-Cher,eaux douces souterraines,eau potable,21720602.0
+2020-01-01,41,Loir-et-Cher,eaux douces souterraines,industrie et autres usages économiques,1037138.0
+2020-01-01,41,Loir-et-Cher,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,41,Loir-et-Cher,eaux douces superficielles,agriculture,3901907.0
+2020-01-01,41,Loir-et-Cher,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,41,Loir-et-Cher,eaux douces superficielles,eau potable,3637037.0
+2020-01-01,41,Loir-et-Cher,eaux douces superficielles,industrie et autres usages économiques,584069.0
+2020-01-01,41,Loir-et-Cher,eaux douces superficielles,refroidissement des centrales électriques,102959538.0
+2020-01-01,41,Loir-et-Cher,eaux saumâtres,agriculture,0.0
+2020-01-01,41,Loir-et-Cher,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,41,Loir-et-Cher,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,41,Loir-et-Cher,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,42,Loire,eaux douces souterraines,agriculture,3149339.0
+2020-01-01,42,Loire,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,42,Loire,eaux douces souterraines,eau potable,12742754.0
+2020-01-01,42,Loire,eaux douces souterraines,industrie et autres usages économiques,1343811.0
+2020-01-01,42,Loire,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,42,Loire,eaux douces superficielles,agriculture,27952922.0
+2020-01-01,42,Loire,eaux douces superficielles,alimentation des canaux,70654464.0
+2020-01-01,42,Loire,eaux douces superficielles,eau potable,25345327.0
+2020-01-01,42,Loire,eaux douces superficielles,industrie et autres usages économiques,1048811.0
+2020-01-01,42,Loire,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,42,Loire,eaux saumâtres,agriculture,0.0
+2020-01-01,42,Loire,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,42,Loire,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,42,Loire,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,43,Haute-Loire,eaux douces souterraines,agriculture,199347.0
+2020-01-01,43,Haute-Loire,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,43,Haute-Loire,eaux douces souterraines,eau potable,17097977.0
+2020-01-01,43,Haute-Loire,eaux douces souterraines,industrie et autres usages économiques,25409.0
+2020-01-01,43,Haute-Loire,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,43,Haute-Loire,eaux douces superficielles,agriculture,2930494.0
+2020-01-01,43,Haute-Loire,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,43,Haute-Loire,eaux douces superficielles,eau potable,13761547.0
+2020-01-01,43,Haute-Loire,eaux douces superficielles,industrie et autres usages économiques,2883511.0
+2020-01-01,43,Haute-Loire,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,43,Haute-Loire,eaux saumâtres,agriculture,0.0
+2020-01-01,43,Haute-Loire,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,43,Haute-Loire,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,43,Haute-Loire,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,44,Loire-Atlantique,eaux douces souterraines,agriculture,6938872.0
+2020-01-01,44,Loire-Atlantique,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,44,Loire-Atlantique,eaux douces souterraines,eau potable,38365720.0
+2020-01-01,44,Loire-Atlantique,eaux douces souterraines,industrie et autres usages économiques,1768771.0
+2020-01-01,44,Loire-Atlantique,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,44,Loire-Atlantique,eaux douces superficielles,agriculture,15781980.0
+2020-01-01,44,Loire-Atlantique,eaux douces superficielles,alimentation des canaux,3761990.0
+2020-01-01,44,Loire-Atlantique,eaux douces superficielles,eau potable,52648440.0
+2020-01-01,44,Loire-Atlantique,eaux douces superficielles,industrie et autres usages économiques,8909405.0
+2020-01-01,44,Loire-Atlantique,eaux douces superficielles,refroidissement des centrales électriques,635193387.0
+2020-01-01,44,Loire-Atlantique,eaux saumâtres,agriculture,0.0
+2020-01-01,44,Loire-Atlantique,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,44,Loire-Atlantique,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,44,Loire-Atlantique,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,45,Loiret,eaux douces souterraines,agriculture,146277522.0
+2020-01-01,45,Loiret,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,45,Loiret,eaux douces souterraines,eau potable,50013032.0
+2020-01-01,45,Loiret,eaux douces souterraines,industrie et autres usages économiques,11061145.0
+2020-01-01,45,Loiret,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,45,Loiret,eaux douces superficielles,agriculture,9213367.0
+2020-01-01,45,Loiret,eaux douces superficielles,alimentation des canaux,133030331.0
+2020-01-01,45,Loiret,eaux douces superficielles,eau potable,0.0
+2020-01-01,45,Loiret,eaux douces superficielles,industrie et autres usages économiques,644436.0
+2020-01-01,45,Loiret,eaux douces superficielles,refroidissement des centrales électriques,182796501.0
+2020-01-01,45,Loiret,eaux saumâtres,agriculture,0.0
+2020-01-01,45,Loiret,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,45,Loiret,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,45,Loiret,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,46,Lot,eaux douces souterraines,agriculture,1254294.0
+2020-01-01,46,Lot,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,46,Lot,eaux douces souterraines,eau potable,19321282.0
+2020-01-01,46,Lot,eaux douces souterraines,industrie et autres usages économiques,669602.0
+2020-01-01,46,Lot,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,46,Lot,eaux douces superficielles,agriculture,10547948.0
+2020-01-01,46,Lot,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,46,Lot,eaux douces superficielles,eau potable,2301774.0
+2020-01-01,46,Lot,eaux douces superficielles,industrie et autres usages économiques,173576.0
+2020-01-01,46,Lot,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,46,Lot,eaux saumâtres,agriculture,0.0
+2020-01-01,46,Lot,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,46,Lot,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,46,Lot,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,47,Lot-et-Garonne,eaux douces souterraines,agriculture,15551762.0
+2020-01-01,47,Lot-et-Garonne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,47,Lot-et-Garonne,eaux douces souterraines,eau potable,16972431.0
+2020-01-01,47,Lot-et-Garonne,eaux douces souterraines,industrie et autres usages économiques,1564014.0
+2020-01-01,47,Lot-et-Garonne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,47,Lot-et-Garonne,eaux douces superficielles,agriculture,67584413.0
+2020-01-01,47,Lot-et-Garonne,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,47,Lot-et-Garonne,eaux douces superficielles,eau potable,14998520.0
+2020-01-01,47,Lot-et-Garonne,eaux douces superficielles,industrie et autres usages économiques,1621142.0
+2020-01-01,47,Lot-et-Garonne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,47,Lot-et-Garonne,eaux saumâtres,agriculture,0.0
+2020-01-01,47,Lot-et-Garonne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,47,Lot-et-Garonne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,47,Lot-et-Garonne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,48,Lozère,eaux douces souterraines,agriculture,0.0
+2020-01-01,48,Lozère,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,48,Lozère,eaux douces souterraines,eau potable,6474268.0
+2020-01-01,48,Lozère,eaux douces souterraines,industrie et autres usages économiques,160787.0
+2020-01-01,48,Lozère,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,48,Lozère,eaux douces superficielles,agriculture,1019071.0
+2020-01-01,48,Lozère,eaux douces superficielles,alimentation des canaux,2487460.0
+2020-01-01,48,Lozère,eaux douces superficielles,eau potable,2102063.0
+2020-01-01,48,Lozère,eaux douces superficielles,industrie et autres usages économiques,406503.0
+2020-01-01,48,Lozère,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,48,Lozère,eaux saumâtres,agriculture,0.0
+2020-01-01,48,Lozère,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,48,Lozère,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,48,Lozère,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,49,Maine-et-Loire,eaux douces souterraines,agriculture,27001028.0
+2020-01-01,49,Maine-et-Loire,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,49,Maine-et-Loire,eaux douces souterraines,eau potable,25416002.0
+2020-01-01,49,Maine-et-Loire,eaux douces souterraines,industrie et autres usages économiques,1839736.0
+2020-01-01,49,Maine-et-Loire,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,49,Maine-et-Loire,eaux douces superficielles,agriculture,32994121.0
+2020-01-01,49,Maine-et-Loire,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,49,Maine-et-Loire,eaux douces superficielles,eau potable,32366205.0
+2020-01-01,49,Maine-et-Loire,eaux douces superficielles,industrie et autres usages économiques,791066.0
+2020-01-01,49,Maine-et-Loire,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,49,Maine-et-Loire,eaux saumâtres,agriculture,0.0
+2020-01-01,49,Maine-et-Loire,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,49,Maine-et-Loire,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,49,Maine-et-Loire,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,50,Manche,eaux douces souterraines,agriculture,2852685.0
+2020-01-01,50,Manche,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,50,Manche,eaux douces souterraines,eau potable,25740929.0
+2020-01-01,50,Manche,eaux douces souterraines,industrie et autres usages économiques,2551382.0
+2020-01-01,50,Manche,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,50,Manche,eaux douces superficielles,agriculture,164000.0
+2020-01-01,50,Manche,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,50,Manche,eaux douces superficielles,eau potable,15722229.0
+2020-01-01,50,Manche,eaux douces superficielles,industrie et autres usages économiques,2041038.0
+2020-01-01,50,Manche,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,50,Manche,eaux saumâtres,agriculture,0.0
+2020-01-01,50,Manche,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,50,Manche,eaux saumâtres,industrie et autres usages économiques,158382.0
+2020-01-01,50,Manche,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,51,Marne,eaux douces souterraines,agriculture,17258629.0
+2020-01-01,51,Marne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,51,Marne,eaux douces souterraines,eau potable,44243340.0
+2020-01-01,51,Marne,eaux douces souterraines,industrie et autres usages économiques,7906140.0
+2020-01-01,51,Marne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,51,Marne,eaux douces superficielles,agriculture,475574.0
+2020-01-01,51,Marne,eaux douces superficielles,alimentation des canaux,173431877.0
+2020-01-01,51,Marne,eaux douces superficielles,eau potable,0.0
+2020-01-01,51,Marne,eaux douces superficielles,industrie et autres usages économiques,579797.0
+2020-01-01,51,Marne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,51,Marne,eaux saumâtres,agriculture,0.0
+2020-01-01,51,Marne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,51,Marne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,51,Marne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,52,Haute-Marne,eaux douces souterraines,agriculture,205272.0
+2020-01-01,52,Haute-Marne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,52,Haute-Marne,eaux douces souterraines,eau potable,12527703.0
+2020-01-01,52,Haute-Marne,eaux douces souterraines,industrie et autres usages économiques,722746.0
+2020-01-01,52,Haute-Marne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,52,Haute-Marne,eaux douces superficielles,agriculture,0.0
+2020-01-01,52,Haute-Marne,eaux douces superficielles,alimentation des canaux,144755691.0
+2020-01-01,52,Haute-Marne,eaux douces superficielles,eau potable,1884822.0
+2020-01-01,52,Haute-Marne,eaux douces superficielles,industrie et autres usages économiques,1287434.0
+2020-01-01,52,Haute-Marne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,52,Haute-Marne,eaux saumâtres,agriculture,0.0
+2020-01-01,52,Haute-Marne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,52,Haute-Marne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,52,Haute-Marne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,53,Mayenne,eaux douces souterraines,agriculture,550827.0
+2020-01-01,53,Mayenne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,53,Mayenne,eaux douces souterraines,eau potable,10616849.0
+2020-01-01,53,Mayenne,eaux douces souterraines,industrie et autres usages économiques,454897.0
+2020-01-01,53,Mayenne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,53,Mayenne,eaux douces superficielles,agriculture,1182293.0
+2020-01-01,53,Mayenne,eaux douces superficielles,alimentation des canaux,29261543.0
+2020-01-01,53,Mayenne,eaux douces superficielles,eau potable,16855491.0
+2020-01-01,53,Mayenne,eaux douces superficielles,industrie et autres usages économiques,850452.0
+2020-01-01,53,Mayenne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,53,Mayenne,eaux saumâtres,agriculture,0.0
+2020-01-01,53,Mayenne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,53,Mayenne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,53,Mayenne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces souterraines,agriculture,7304.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces souterraines,eau potable,41691109.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces souterraines,industrie et autres usages économiques,5662320.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces superficielles,agriculture,0.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces superficielles,alimentation des canaux,184357884.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces superficielles,eau potable,33480327.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces superficielles,industrie et autres usages économiques,91558631.0
+2020-01-01,54,Meurthe-et-Moselle,eaux douces superficielles,refroidissement des centrales électriques,2263866.0
+2020-01-01,54,Meurthe-et-Moselle,eaux saumâtres,agriculture,0.0
+2020-01-01,54,Meurthe-et-Moselle,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,54,Meurthe-et-Moselle,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,54,Meurthe-et-Moselle,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,55,Meuse,eaux douces souterraines,agriculture,790171.0
+2020-01-01,55,Meuse,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,55,Meuse,eaux douces souterraines,eau potable,18954437.0
+2020-01-01,55,Meuse,eaux douces souterraines,industrie et autres usages économiques,5421369.0
+2020-01-01,55,Meuse,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,55,Meuse,eaux douces superficielles,agriculture,7523.0
+2020-01-01,55,Meuse,eaux douces superficielles,alimentation des canaux,263743092.0
+2020-01-01,55,Meuse,eaux douces superficielles,eau potable,2024468.0
+2020-01-01,55,Meuse,eaux douces superficielles,industrie et autres usages économiques,2601731.0
+2020-01-01,55,Meuse,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,55,Meuse,eaux saumâtres,agriculture,0.0
+2020-01-01,55,Meuse,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,55,Meuse,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,55,Meuse,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,56,Morbihan,eaux douces souterraines,agriculture,791965.0
+2020-01-01,56,Morbihan,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,56,Morbihan,eaux douces souterraines,eau potable,13500442.0
+2020-01-01,56,Morbihan,eaux douces souterraines,industrie et autres usages économiques,4348828.0
+2020-01-01,56,Morbihan,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,56,Morbihan,eaux douces superficielles,agriculture,2431253.0
+2020-01-01,56,Morbihan,eaux douces superficielles,alimentation des canaux,2515064.0
+2020-01-01,56,Morbihan,eaux douces superficielles,eau potable,54569415.0
+2020-01-01,56,Morbihan,eaux douces superficielles,industrie et autres usages économiques,2359266.0
+2020-01-01,56,Morbihan,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,56,Morbihan,eaux saumâtres,agriculture,0.0
+2020-01-01,56,Morbihan,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,56,Morbihan,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,56,Morbihan,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,57,Moselle,eaux douces souterraines,agriculture,55844.0
+2020-01-01,57,Moselle,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,57,Moselle,eaux douces souterraines,eau potable,59117591.0
+2020-01-01,57,Moselle,eaux douces souterraines,industrie et autres usages économiques,11585768.0
+2020-01-01,57,Moselle,eaux douces souterraines,refroidissement des centrales électriques,11275.0
+2020-01-01,57,Moselle,eaux douces superficielles,agriculture,7442.0
+2020-01-01,57,Moselle,eaux douces superficielles,alimentation des canaux,29598329.0
+2020-01-01,57,Moselle,eaux douces superficielles,eau potable,171427.0
+2020-01-01,57,Moselle,eaux douces superficielles,industrie et autres usages économiques,10870031.0
+2020-01-01,57,Moselle,eaux douces superficielles,refroidissement des centrales électriques,258344711.0
+2020-01-01,57,Moselle,eaux saumâtres,agriculture,0.0
+2020-01-01,57,Moselle,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,57,Moselle,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,57,Moselle,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,58,Nièvre,eaux douces souterraines,agriculture,7179956.0
+2020-01-01,58,Nièvre,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,58,Nièvre,eaux douces souterraines,eau potable,16725117.0
+2020-01-01,58,Nièvre,eaux douces souterraines,industrie et autres usages économiques,1072589.0
+2020-01-01,58,Nièvre,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,58,Nièvre,eaux douces superficielles,agriculture,4014462.0
+2020-01-01,58,Nièvre,eaux douces superficielles,alimentation des canaux,89379620.0
+2020-01-01,58,Nièvre,eaux douces superficielles,eau potable,2170877.0
+2020-01-01,58,Nièvre,eaux douces superficielles,industrie et autres usages économiques,3568900.0
+2020-01-01,58,Nièvre,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,58,Nièvre,eaux saumâtres,agriculture,0.0
+2020-01-01,58,Nièvre,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,58,Nièvre,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,58,Nièvre,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,59,Nord,eaux douces souterraines,agriculture,5396488.0
+2020-01-01,59,Nord,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,59,Nord,eaux douces souterraines,eau potable,116894055.0
+2020-01-01,59,Nord,eaux douces souterraines,industrie et autres usages économiques,27889983.0
+2020-01-01,59,Nord,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,59,Nord,eaux douces superficielles,agriculture,579123.0
+2020-01-01,59,Nord,eaux douces superficielles,alimentation des canaux,259096708.0
+2020-01-01,59,Nord,eaux douces superficielles,eau potable,0.0
+2020-01-01,59,Nord,eaux douces superficielles,industrie et autres usages économiques,46059373.0
+2020-01-01,59,Nord,eaux douces superficielles,refroidissement des centrales électriques,2429997.0
+2020-01-01,59,Nord,eaux saumâtres,agriculture,0.0
+2020-01-01,59,Nord,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,59,Nord,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,59,Nord,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,60,Oise,eaux douces souterraines,agriculture,15045144.0
+2020-01-01,60,Oise,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,60,Oise,eaux douces souterraines,eau potable,51280565.0
+2020-01-01,60,Oise,eaux douces souterraines,industrie et autres usages économiques,8266543.0
+2020-01-01,60,Oise,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,60,Oise,eaux douces superficielles,agriculture,2374581.0
+2020-01-01,60,Oise,eaux douces superficielles,alimentation des canaux,115442000.0
+2020-01-01,60,Oise,eaux douces superficielles,eau potable,0.0
+2020-01-01,60,Oise,eaux douces superficielles,industrie et autres usages économiques,50059325.0
+2020-01-01,60,Oise,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,60,Oise,eaux saumâtres,agriculture,0.0
+2020-01-01,60,Oise,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,60,Oise,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,60,Oise,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,61,Orne,eaux douces souterraines,agriculture,215598.0
+2020-01-01,61,Orne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,61,Orne,eaux douces souterraines,eau potable,16911936.0
+2020-01-01,61,Orne,eaux douces souterraines,industrie et autres usages économiques,2378629.0
+2020-01-01,61,Orne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,61,Orne,eaux douces superficielles,agriculture,78390.0
+2020-01-01,61,Orne,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,61,Orne,eaux douces superficielles,eau potable,7736813.0
+2020-01-01,61,Orne,eaux douces superficielles,industrie et autres usages économiques,561848.0
+2020-01-01,61,Orne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,61,Orne,eaux saumâtres,agriculture,0.0
+2020-01-01,61,Orne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,61,Orne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,61,Orne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,62,Pas-de-Calais,eaux douces souterraines,agriculture,13726686.0
+2020-01-01,62,Pas-de-Calais,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,62,Pas-de-Calais,eaux douces souterraines,eau potable,106397171.0
+2020-01-01,62,Pas-de-Calais,eaux douces souterraines,industrie et autres usages économiques,18907058.0
+2020-01-01,62,Pas-de-Calais,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,62,Pas-de-Calais,eaux douces superficielles,agriculture,911221.0
+2020-01-01,62,Pas-de-Calais,eaux douces superficielles,alimentation des canaux,20161953.0
+2020-01-01,62,Pas-de-Calais,eaux douces superficielles,eau potable,32806709.0
+2020-01-01,62,Pas-de-Calais,eaux douces superficielles,industrie et autres usages économiques,20763077.0
+2020-01-01,62,Pas-de-Calais,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,62,Pas-de-Calais,eaux saumâtres,agriculture,0.0
+2020-01-01,62,Pas-de-Calais,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,62,Pas-de-Calais,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,62,Pas-de-Calais,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,63,Puy-de-Dôme,eaux douces souterraines,agriculture,1356342.0
+2020-01-01,63,Puy-de-Dôme,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,63,Puy-de-Dôme,eaux douces souterraines,eau potable,61521368.0
+2020-01-01,63,Puy-de-Dôme,eaux douces souterraines,industrie et autres usages économiques,3742125.0
+2020-01-01,63,Puy-de-Dôme,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,63,Puy-de-Dôme,eaux douces superficielles,agriculture,24940832.0
+2020-01-01,63,Puy-de-Dôme,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,63,Puy-de-Dôme,eaux douces superficielles,eau potable,18460.0
+2020-01-01,63,Puy-de-Dôme,eaux douces superficielles,industrie et autres usages économiques,1906877.0
+2020-01-01,63,Puy-de-Dôme,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,63,Puy-de-Dôme,eaux saumâtres,agriculture,0.0
+2020-01-01,63,Puy-de-Dôme,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,63,Puy-de-Dôme,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,63,Puy-de-Dôme,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces souterraines,agriculture,1913540.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces souterraines,eau potable,52427646.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces souterraines,industrie et autres usages économiques,2057657.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces superficielles,agriculture,30209459.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces superficielles,eau potable,16263391.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces superficielles,industrie et autres usages économiques,11603564.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux saumâtres,agriculture,0.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,64,Pyrénées-Atlantiques,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces souterraines,agriculture,19579652.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces souterraines,eau potable,30402276.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces souterraines,industrie et autres usages économiques,2378815.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces superficielles,agriculture,24565780.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces superficielles,eau potable,1900995.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces superficielles,industrie et autres usages économiques,11129803.0
+2020-01-01,65,Hautes-Pyrénées,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,65,Hautes-Pyrénées,eaux saumâtres,agriculture,0.0
+2020-01-01,65,Hautes-Pyrénées,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,65,Hautes-Pyrénées,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,65,Hautes-Pyrénées,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces souterraines,agriculture,14252597.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces souterraines,alimentation des canaux,1516264.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces souterraines,eau potable,45401500.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces souterraines,industrie et autres usages économiques,1797057.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces superficielles,agriculture,114874970.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces superficielles,alimentation des canaux,152235093.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces superficielles,eau potable,2399036.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces superficielles,industrie et autres usages économiques,2240334.0
+2020-01-01,66,Pyrénées-Orientales,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,66,Pyrénées-Orientales,eaux saumâtres,agriculture,0.0
+2020-01-01,66,Pyrénées-Orientales,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,66,Pyrénées-Orientales,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,66,Pyrénées-Orientales,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,67,Bas-Rhin,eaux douces souterraines,agriculture,38600769.0
+2020-01-01,67,Bas-Rhin,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,67,Bas-Rhin,eaux douces souterraines,eau potable,80656569.0
+2020-01-01,67,Bas-Rhin,eaux douces souterraines,industrie et autres usages économiques,90043217.0
+2020-01-01,67,Bas-Rhin,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,67,Bas-Rhin,eaux douces superficielles,agriculture,877818.0
+2020-01-01,67,Bas-Rhin,eaux douces superficielles,alimentation des canaux,26645849.0
+2020-01-01,67,Bas-Rhin,eaux douces superficielles,eau potable,0.0
+2020-01-01,67,Bas-Rhin,eaux douces superficielles,industrie et autres usages économiques,26162397.0
+2020-01-01,67,Bas-Rhin,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,67,Bas-Rhin,eaux saumâtres,agriculture,0.0
+2020-01-01,67,Bas-Rhin,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,67,Bas-Rhin,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,67,Bas-Rhin,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,68,Haut-Rhin,eaux douces souterraines,agriculture,81973167.0
+2020-01-01,68,Haut-Rhin,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,68,Haut-Rhin,eaux douces souterraines,eau potable,54251013.0
+2020-01-01,68,Haut-Rhin,eaux douces souterraines,industrie et autres usages économiques,115236507.0
+2020-01-01,68,Haut-Rhin,eaux douces souterraines,refroidissement des centrales électriques,193984.0
+2020-01-01,68,Haut-Rhin,eaux douces superficielles,agriculture,9667328.0
+2020-01-01,68,Haut-Rhin,eaux douces superficielles,alimentation des canaux,189717533.0
+2020-01-01,68,Haut-Rhin,eaux douces superficielles,eau potable,3187705.0
+2020-01-01,68,Haut-Rhin,eaux douces superficielles,industrie et autres usages économiques,197044811.0
+2020-01-01,68,Haut-Rhin,eaux douces superficielles,refroidissement des centrales électriques,1045713144.0
+2020-01-01,68,Haut-Rhin,eaux saumâtres,agriculture,0.0
+2020-01-01,68,Haut-Rhin,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,68,Haut-Rhin,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,68,Haut-Rhin,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,69,Rhône,eaux douces souterraines,agriculture,11407271.0
+2020-01-01,69,Rhône,eaux douces souterraines,alimentation des canaux,2095670.0
+2020-01-01,69,Rhône,eaux douces souterraines,eau potable,123925677.0
+2020-01-01,69,Rhône,eaux douces souterraines,industrie et autres usages économiques,74908584.0
+2020-01-01,69,Rhône,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,69,Rhône,eaux douces superficielles,agriculture,12734394.0
+2020-01-01,69,Rhône,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,69,Rhône,eaux douces superficielles,eau potable,3426625.0
+2020-01-01,69,Rhône,eaux douces superficielles,industrie et autres usages économiques,77231859.0
+2020-01-01,69,Rhône,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,69,Rhône,eaux saumâtres,agriculture,0.0
+2020-01-01,69,Rhône,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,69,Rhône,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,69,Rhône,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,70,Haute-Saône,eaux douces souterraines,agriculture,45770.0
+2020-01-01,70,Haute-Saône,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,70,Haute-Saône,eaux douces souterraines,eau potable,20516564.0
+2020-01-01,70,Haute-Saône,eaux douces souterraines,industrie et autres usages économiques,1009279.0
+2020-01-01,70,Haute-Saône,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,70,Haute-Saône,eaux douces superficielles,agriculture,302568.0
+2020-01-01,70,Haute-Saône,eaux douces superficielles,alimentation des canaux,50173934.0
+2020-01-01,70,Haute-Saône,eaux douces superficielles,eau potable,0.0
+2020-01-01,70,Haute-Saône,eaux douces superficielles,industrie et autres usages économiques,3374690.0
+2020-01-01,70,Haute-Saône,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,70,Haute-Saône,eaux saumâtres,agriculture,0.0
+2020-01-01,70,Haute-Saône,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,70,Haute-Saône,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,70,Haute-Saône,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,71,Saône-et-Loire,eaux douces souterraines,agriculture,1245445.0
+2020-01-01,71,Saône-et-Loire,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,71,Saône-et-Loire,eaux douces souterraines,eau potable,39820318.0
+2020-01-01,71,Saône-et-Loire,eaux douces souterraines,industrie et autres usages économiques,4007747.0
+2020-01-01,71,Saône-et-Loire,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,71,Saône-et-Loire,eaux douces superficielles,agriculture,1075094.0
+2020-01-01,71,Saône-et-Loire,eaux douces superficielles,alimentation des canaux,175224916.0
+2020-01-01,71,Saône-et-Loire,eaux douces superficielles,eau potable,5915387.0
+2020-01-01,71,Saône-et-Loire,eaux douces superficielles,industrie et autres usages économiques,1477574.0
+2020-01-01,71,Saône-et-Loire,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,71,Saône-et-Loire,eaux saumâtres,agriculture,0.0
+2020-01-01,71,Saône-et-Loire,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,71,Saône-et-Loire,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,71,Saône-et-Loire,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,72,Sarthe,eaux douces souterraines,agriculture,29781155.0
+2020-01-01,72,Sarthe,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,72,Sarthe,eaux douces souterraines,eau potable,28695461.0
+2020-01-01,72,Sarthe,eaux douces souterraines,industrie et autres usages économiques,2773460.0
+2020-01-01,72,Sarthe,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,72,Sarthe,eaux douces superficielles,agriculture,17143919.0
+2020-01-01,72,Sarthe,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,72,Sarthe,eaux douces superficielles,eau potable,18744861.0
+2020-01-01,72,Sarthe,eaux douces superficielles,industrie et autres usages économiques,5948062.0
+2020-01-01,72,Sarthe,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,72,Sarthe,eaux saumâtres,agriculture,0.0
+2020-01-01,72,Sarthe,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,72,Sarthe,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,72,Sarthe,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,73,Savoie,eaux douces souterraines,agriculture,181496.0
+2020-01-01,73,Savoie,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,73,Savoie,eaux douces souterraines,eau potable,44453524.0
+2020-01-01,73,Savoie,eaux douces souterraines,industrie et autres usages économiques,13445787.0
+2020-01-01,73,Savoie,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,73,Savoie,eaux douces superficielles,agriculture,864299.0
+2020-01-01,73,Savoie,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,73,Savoie,eaux douces superficielles,eau potable,3851774.0
+2020-01-01,73,Savoie,eaux douces superficielles,industrie et autres usages économiques,27139557.0
+2020-01-01,73,Savoie,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,73,Savoie,eaux saumâtres,agriculture,0.0
+2020-01-01,73,Savoie,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,73,Savoie,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,73,Savoie,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,74,Haute-Savoie,eaux douces souterraines,agriculture,81091.0
+2020-01-01,74,Haute-Savoie,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,74,Haute-Savoie,eaux douces souterraines,eau potable,64233625.0
+2020-01-01,74,Haute-Savoie,eaux douces souterraines,industrie et autres usages économiques,9187000.0
+2020-01-01,74,Haute-Savoie,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,74,Haute-Savoie,eaux douces superficielles,agriculture,390321.0
+2020-01-01,74,Haute-Savoie,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,74,Haute-Savoie,eaux douces superficielles,eau potable,12654225.0
+2020-01-01,74,Haute-Savoie,eaux douces superficielles,industrie et autres usages économiques,5195163.0
+2020-01-01,74,Haute-Savoie,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,74,Haute-Savoie,eaux saumâtres,agriculture,0.0
+2020-01-01,74,Haute-Savoie,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,74,Haute-Savoie,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,74,Haute-Savoie,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,75,Paris,eaux douces souterraines,agriculture,0.0
+2020-01-01,75,Paris,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,75,Paris,eaux douces souterraines,eau potable,0.0
+2020-01-01,75,Paris,eaux douces souterraines,industrie et autres usages économiques,319852.0
+2020-01-01,75,Paris,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,75,Paris,eaux douces superficielles,agriculture,0.0
+2020-01-01,75,Paris,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,75,Paris,eaux douces superficielles,eau potable,0.0
+2020-01-01,75,Paris,eaux douces superficielles,industrie et autres usages économiques,125699058.0
+2020-01-01,75,Paris,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,75,Paris,eaux saumâtres,agriculture,0.0
+2020-01-01,75,Paris,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,75,Paris,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,75,Paris,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,76,Seine-Maritime,eaux douces souterraines,agriculture,452771.0
+2020-01-01,76,Seine-Maritime,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,76,Seine-Maritime,eaux douces souterraines,eau potable,98980221.0
+2020-01-01,76,Seine-Maritime,eaux douces souterraines,industrie et autres usages économiques,23594070.0
+2020-01-01,76,Seine-Maritime,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,76,Seine-Maritime,eaux douces superficielles,agriculture,52187.0
+2020-01-01,76,Seine-Maritime,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,76,Seine-Maritime,eaux douces superficielles,eau potable,0.0
+2020-01-01,76,Seine-Maritime,eaux douces superficielles,industrie et autres usages économiques,34428897.0
+2020-01-01,76,Seine-Maritime,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,76,Seine-Maritime,eaux saumâtres,agriculture,0.0
+2020-01-01,76,Seine-Maritime,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,76,Seine-Maritime,eaux saumâtres,industrie et autres usages économiques,142254473.0
+2020-01-01,76,Seine-Maritime,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,77,Seine-et-Marne,eaux douces souterraines,agriculture,19984965.0
+2020-01-01,77,Seine-et-Marne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,77,Seine-et-Marne,eaux douces souterraines,eau potable,95774734.0
+2020-01-01,77,Seine-et-Marne,eaux douces souterraines,industrie et autres usages économiques,6805673.0
+2020-01-01,77,Seine-et-Marne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,77,Seine-et-Marne,eaux douces superficielles,agriculture,2246854.0
+2020-01-01,77,Seine-et-Marne,eaux douces superficielles,alimentation des canaux,95267235.0
+2020-01-01,77,Seine-et-Marne,eaux douces superficielles,eau potable,45874096.0
+2020-01-01,77,Seine-et-Marne,eaux douces superficielles,industrie et autres usages économiques,22144455.0
+2020-01-01,77,Seine-et-Marne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,77,Seine-et-Marne,eaux saumâtres,agriculture,0.0
+2020-01-01,77,Seine-et-Marne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,77,Seine-et-Marne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,77,Seine-et-Marne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,78,Yvelines,eaux douces souterraines,agriculture,3939602.0
+2020-01-01,78,Yvelines,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,78,Yvelines,eaux douces souterraines,eau potable,112652182.0
+2020-01-01,78,Yvelines,eaux douces souterraines,industrie et autres usages économiques,4169007.0
+2020-01-01,78,Yvelines,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,78,Yvelines,eaux douces superficielles,agriculture,475153.0
+2020-01-01,78,Yvelines,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,78,Yvelines,eaux douces superficielles,eau potable,2124294.0
+2020-01-01,78,Yvelines,eaux douces superficielles,industrie et autres usages économiques,4357613.0
+2020-01-01,78,Yvelines,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,78,Yvelines,eaux saumâtres,agriculture,0.0
+2020-01-01,78,Yvelines,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,78,Yvelines,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,78,Yvelines,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,79,Deux-Sèvres,eaux douces souterraines,agriculture,16366995.0
+2020-01-01,79,Deux-Sèvres,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,79,Deux-Sèvres,eaux douces souterraines,eau potable,16635303.0
+2020-01-01,79,Deux-Sèvres,eaux douces souterraines,industrie et autres usages économiques,1313795.0
+2020-01-01,79,Deux-Sèvres,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,79,Deux-Sèvres,eaux douces superficielles,agriculture,9999100.0
+2020-01-01,79,Deux-Sèvres,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,79,Deux-Sèvres,eaux douces superficielles,eau potable,13652267.0
+2020-01-01,79,Deux-Sèvres,eaux douces superficielles,industrie et autres usages économiques,791970.0
+2020-01-01,79,Deux-Sèvres,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,79,Deux-Sèvres,eaux saumâtres,agriculture,0.0
+2020-01-01,79,Deux-Sèvres,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,79,Deux-Sèvres,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,79,Deux-Sèvres,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,80,Somme,eaux douces souterraines,agriculture,50677227.0
+2020-01-01,80,Somme,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,80,Somme,eaux douces souterraines,eau potable,48101790.010000005
+2020-01-01,80,Somme,eaux douces souterraines,industrie et autres usages économiques,17122469.0
+2020-01-01,80,Somme,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,80,Somme,eaux douces superficielles,agriculture,85523.0
+2020-01-01,80,Somme,eaux douces superficielles,alimentation des canaux,85227091.0
+2020-01-01,80,Somme,eaux douces superficielles,eau potable,0.0
+2020-01-01,80,Somme,eaux douces superficielles,industrie et autres usages économiques,5526922.0
+2020-01-01,80,Somme,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,80,Somme,eaux saumâtres,agriculture,0.0
+2020-01-01,80,Somme,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,80,Somme,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,80,Somme,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,81,Tarn,eaux douces souterraines,agriculture,1898907.0
+2020-01-01,81,Tarn,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,81,Tarn,eaux douces souterraines,eau potable,5229561.0
+2020-01-01,81,Tarn,eaux douces souterraines,industrie et autres usages économiques,1343039.0
+2020-01-01,81,Tarn,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,81,Tarn,eaux douces superficielles,agriculture,35146137.0
+2020-01-01,81,Tarn,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,81,Tarn,eaux douces superficielles,eau potable,39072699.0
+2020-01-01,81,Tarn,eaux douces superficielles,industrie et autres usages économiques,3250982.0
+2020-01-01,81,Tarn,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,81,Tarn,eaux saumâtres,agriculture,0.0
+2020-01-01,81,Tarn,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,81,Tarn,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,81,Tarn,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces souterraines,agriculture,10041017.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces souterraines,eau potable,9130201.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces souterraines,industrie et autres usages économiques,762514.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces superficielles,agriculture,63952845.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces superficielles,alimentation des canaux,3041017.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces superficielles,eau potable,13365963.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces superficielles,industrie et autres usages économiques,420074.0
+2020-01-01,82,Tarn-et-Garonne,eaux douces superficielles,refroidissement des centrales électriques,190427569.0
+2020-01-01,82,Tarn-et-Garonne,eaux saumâtres,agriculture,0.0
+2020-01-01,82,Tarn-et-Garonne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,82,Tarn-et-Garonne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,82,Tarn-et-Garonne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,83,Var,eaux douces souterraines,agriculture,2839240.0
+2020-01-01,83,Var,eaux douces souterraines,alimentation des canaux,4172322.0
+2020-01-01,83,Var,eaux douces souterraines,eau potable,60894181.0
+2020-01-01,83,Var,eaux douces souterraines,industrie et autres usages économiques,889848.0
+2020-01-01,83,Var,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,83,Var,eaux douces superficielles,agriculture,43756653.0
+2020-01-01,83,Var,eaux douces superficielles,alimentation des canaux,32604263.0
+2020-01-01,83,Var,eaux douces superficielles,eau potable,132116628.0
+2020-01-01,83,Var,eaux douces superficielles,industrie et autres usages économiques,35199556.0
+2020-01-01,83,Var,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,83,Var,eaux saumâtres,agriculture,0.0
+2020-01-01,83,Var,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,83,Var,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,83,Var,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,84,Vaucluse,eaux douces souterraines,agriculture,8018169.0
+2020-01-01,84,Vaucluse,eaux douces souterraines,alimentation des canaux,284000.0
+2020-01-01,84,Vaucluse,eaux douces souterraines,eau potable,51201029.0
+2020-01-01,84,Vaucluse,eaux douces souterraines,industrie et autres usages économiques,13123551.0
+2020-01-01,84,Vaucluse,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,84,Vaucluse,eaux douces superficielles,agriculture,81734861.0
+2020-01-01,84,Vaucluse,eaux douces superficielles,alimentation des canaux,206046437.0
+2020-01-01,84,Vaucluse,eaux douces superficielles,eau potable,1792833.0
+2020-01-01,84,Vaucluse,eaux douces superficielles,industrie et autres usages économiques,8102917.0
+2020-01-01,84,Vaucluse,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,84,Vaucluse,eaux saumâtres,agriculture,0.0
+2020-01-01,84,Vaucluse,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,84,Vaucluse,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,84,Vaucluse,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,85,Vendée,eaux douces souterraines,agriculture,33975773.0
+2020-01-01,85,Vendée,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,85,Vendée,eaux douces souterraines,eau potable,2754345.0
+2020-01-01,85,Vendée,eaux douces souterraines,industrie et autres usages économiques,838688.0
+2020-01-01,85,Vendée,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,85,Vendée,eaux douces superficielles,agriculture,35958208.0
+2020-01-01,85,Vendée,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,85,Vendée,eaux douces superficielles,eau potable,54968747.0
+2020-01-01,85,Vendée,eaux douces superficielles,industrie et autres usages économiques,936433.0
+2020-01-01,85,Vendée,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,85,Vendée,eaux saumâtres,agriculture,0.0
+2020-01-01,85,Vendée,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,85,Vendée,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,85,Vendée,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,86,Vienne,eaux douces souterraines,agriculture,36055723.0
+2020-01-01,86,Vienne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,86,Vienne,eaux douces souterraines,eau potable,26967688.0
+2020-01-01,86,Vienne,eaux douces souterraines,industrie et autres usages économiques,1631858.0
+2020-01-01,86,Vienne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,86,Vienne,eaux douces superficielles,agriculture,11990171.0
+2020-01-01,86,Vienne,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,86,Vienne,eaux douces superficielles,eau potable,6861493.0
+2020-01-01,86,Vienne,eaux douces superficielles,industrie et autres usages économiques,304912.0
+2020-01-01,86,Vienne,eaux douces superficielles,refroidissement des centrales électriques,91365379.0
+2020-01-01,86,Vienne,eaux saumâtres,agriculture,0.0
+2020-01-01,86,Vienne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,86,Vienne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,86,Vienne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,87,Haute-Vienne,eaux douces souterraines,agriculture,140556.0
+2020-01-01,87,Haute-Vienne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,87,Haute-Vienne,eaux douces souterraines,eau potable,6867808.0
+2020-01-01,87,Haute-Vienne,eaux douces souterraines,industrie et autres usages économiques,94922.0
+2020-01-01,87,Haute-Vienne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,87,Haute-Vienne,eaux douces superficielles,agriculture,871171.0
+2020-01-01,87,Haute-Vienne,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,87,Haute-Vienne,eaux douces superficielles,eau potable,17841141.0
+2020-01-01,87,Haute-Vienne,eaux douces superficielles,industrie et autres usages économiques,29208511.0
+2020-01-01,87,Haute-Vienne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,87,Haute-Vienne,eaux saumâtres,agriculture,0.0
+2020-01-01,87,Haute-Vienne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,87,Haute-Vienne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,87,Haute-Vienne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,88,Vosges,eaux douces souterraines,agriculture,85257.0
+2020-01-01,88,Vosges,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,88,Vosges,eaux douces souterraines,eau potable,31680453.0
+2020-01-01,88,Vosges,eaux douces souterraines,industrie et autres usages économiques,12556267.0
+2020-01-01,88,Vosges,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,88,Vosges,eaux douces superficielles,agriculture,0.0
+2020-01-01,88,Vosges,eaux douces superficielles,alimentation des canaux,113194616.0
+2020-01-01,88,Vosges,eaux douces superficielles,eau potable,40101.0
+2020-01-01,88,Vosges,eaux douces superficielles,industrie et autres usages économiques,8310843.0
+2020-01-01,88,Vosges,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,88,Vosges,eaux saumâtres,agriculture,0.0
+2020-01-01,88,Vosges,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,88,Vosges,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,88,Vosges,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,89,Yonne,eaux douces souterraines,agriculture,2401058.0
+2020-01-01,89,Yonne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,89,Yonne,eaux douces souterraines,eau potable,72032372.0
+2020-01-01,89,Yonne,eaux douces souterraines,industrie et autres usages économiques,2051469.0
+2020-01-01,89,Yonne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,89,Yonne,eaux douces superficielles,agriculture,1277297.0
+2020-01-01,89,Yonne,eaux douces superficielles,alimentation des canaux,136860982.0
+2020-01-01,89,Yonne,eaux douces superficielles,eau potable,682009.0
+2020-01-01,89,Yonne,eaux douces superficielles,industrie et autres usages économiques,161194.0
+2020-01-01,89,Yonne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,89,Yonne,eaux saumâtres,agriculture,0.0
+2020-01-01,89,Yonne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,89,Yonne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,89,Yonne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,90,Territoire de Belfort,eaux douces souterraines,agriculture,0.0
+2020-01-01,90,Territoire de Belfort,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,90,Territoire de Belfort,eaux douces souterraines,eau potable,7099439.0
+2020-01-01,90,Territoire de Belfort,eaux douces souterraines,industrie et autres usages économiques,26602.0
+2020-01-01,90,Territoire de Belfort,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,90,Territoire de Belfort,eaux douces superficielles,agriculture,0.0
+2020-01-01,90,Territoire de Belfort,eaux douces superficielles,alimentation des canaux,4013000.0
+2020-01-01,90,Territoire de Belfort,eaux douces superficielles,eau potable,0.0
+2020-01-01,90,Territoire de Belfort,eaux douces superficielles,industrie et autres usages économiques,1061782.0
+2020-01-01,90,Territoire de Belfort,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,90,Territoire de Belfort,eaux saumâtres,agriculture,0.0
+2020-01-01,90,Territoire de Belfort,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,90,Territoire de Belfort,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,90,Territoire de Belfort,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,91,Essonne,eaux douces souterraines,agriculture,9550236.0
+2020-01-01,91,Essonne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,91,Essonne,eaux douces souterraines,eau potable,20649962.0
+2020-01-01,91,Essonne,eaux douces souterraines,industrie et autres usages économiques,3347867.0
+2020-01-01,91,Essonne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,91,Essonne,eaux douces superficielles,agriculture,614989.0
+2020-01-01,91,Essonne,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,91,Essonne,eaux douces superficielles,eau potable,74761609.0
+2020-01-01,91,Essonne,eaux douces superficielles,industrie et autres usages économiques,309618.0
+2020-01-01,91,Essonne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,91,Essonne,eaux saumâtres,agriculture,0.0
+2020-01-01,91,Essonne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,91,Essonne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,91,Essonne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,92,Hauts-de-Seine,eaux douces souterraines,agriculture,0.0
+2020-01-01,92,Hauts-de-Seine,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,92,Hauts-de-Seine,eaux douces souterraines,eau potable,5404976.0
+2020-01-01,92,Hauts-de-Seine,eaux douces souterraines,industrie et autres usages économiques,583137.0
+2020-01-01,92,Hauts-de-Seine,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,92,Hauts-de-Seine,eaux douces superficielles,agriculture,0.0
+2020-01-01,92,Hauts-de-Seine,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,92,Hauts-de-Seine,eaux douces superficielles,eau potable,24445015.0
+2020-01-01,92,Hauts-de-Seine,eaux douces superficielles,industrie et autres usages économiques,96495996.0
+2020-01-01,92,Hauts-de-Seine,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,92,Hauts-de-Seine,eaux saumâtres,agriculture,0.0
+2020-01-01,92,Hauts-de-Seine,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,92,Hauts-de-Seine,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,92,Hauts-de-Seine,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces souterraines,agriculture,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces souterraines,eau potable,5929469.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces souterraines,industrie et autres usages économiques,497377.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces superficielles,agriculture,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces superficielles,eau potable,129066600.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces superficielles,industrie et autres usages économiques,3435496.0
+2020-01-01,93,Seine-Saint-Denis,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux saumâtres,agriculture,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,93,Seine-Saint-Denis,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,94,Val-de-Marne,eaux douces souterraines,agriculture,253415.0
+2020-01-01,94,Val-de-Marne,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,94,Val-de-Marne,eaux douces souterraines,eau potable,4132555.0
+2020-01-01,94,Val-de-Marne,eaux douces souterraines,industrie et autres usages économiques,2359671.0
+2020-01-01,94,Val-de-Marne,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,94,Val-de-Marne,eaux douces superficielles,agriculture,0.0
+2020-01-01,94,Val-de-Marne,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,94,Val-de-Marne,eaux douces superficielles,eau potable,202937432.0
+2020-01-01,94,Val-de-Marne,eaux douces superficielles,industrie et autres usages économiques,89036211.0
+2020-01-01,94,Val-de-Marne,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,94,Val-de-Marne,eaux saumâtres,agriculture,0.0
+2020-01-01,94,Val-de-Marne,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,94,Val-de-Marne,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,94,Val-de-Marne,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,95,Val-d'Oise,eaux douces souterraines,agriculture,914603.0
+2020-01-01,95,Val-d'Oise,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,95,Val-d'Oise,eaux douces souterraines,eau potable,20183196.0
+2020-01-01,95,Val-d'Oise,eaux douces souterraines,industrie et autres usages économiques,929070.0
+2020-01-01,95,Val-d'Oise,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,95,Val-d'Oise,eaux douces superficielles,agriculture,272492.0
+2020-01-01,95,Val-d'Oise,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,95,Val-d'Oise,eaux douces superficielles,eau potable,75697982.0
+2020-01-01,95,Val-d'Oise,eaux douces superficielles,industrie et autres usages économiques,636373.0
+2020-01-01,95,Val-d'Oise,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,95,Val-d'Oise,eaux saumâtres,agriculture,0.0
+2020-01-01,95,Val-d'Oise,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,95,Val-d'Oise,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,95,Val-d'Oise,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,971,Guadeloupe,eaux douces souterraines,agriculture,0.0
+2020-01-01,971,Guadeloupe,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,971,Guadeloupe,eaux douces souterraines,eau potable,17478509.0
+2020-01-01,971,Guadeloupe,eaux douces souterraines,industrie et autres usages économiques,237227.0
+2020-01-01,971,Guadeloupe,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,971,Guadeloupe,eaux douces superficielles,agriculture,14928760.0
+2020-01-01,971,Guadeloupe,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,971,Guadeloupe,eaux douces superficielles,eau potable,69074434.0
+2020-01-01,971,Guadeloupe,eaux douces superficielles,industrie et autres usages économiques,2642879.0
+2020-01-01,971,Guadeloupe,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,971,Guadeloupe,eaux saumâtres,agriculture,0.0
+2020-01-01,971,Guadeloupe,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,971,Guadeloupe,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,971,Guadeloupe,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,972,Martinique,eaux douces souterraines,agriculture,0.0
+2020-01-01,972,Martinique,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,972,Martinique,eaux douces souterraines,eau potable,3042547.0
+2020-01-01,972,Martinique,eaux douces souterraines,industrie et autres usages économiques,484740.0
+2020-01-01,972,Martinique,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,972,Martinique,eaux douces superficielles,agriculture,13825254.0
+2020-01-01,972,Martinique,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,972,Martinique,eaux douces superficielles,eau potable,37337100.0
+2020-01-01,972,Martinique,eaux douces superficielles,industrie et autres usages économiques,1134905.0
+2020-01-01,972,Martinique,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,972,Martinique,eaux saumâtres,agriculture,0.0
+2020-01-01,972,Martinique,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,972,Martinique,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,972,Martinique,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,973,Guyane,eaux douces souterraines,agriculture,0.0
+2020-01-01,973,Guyane,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,973,Guyane,eaux douces souterraines,eau potable,838825.0
+2020-01-01,973,Guyane,eaux douces souterraines,industrie et autres usages économiques,0.0
+2020-01-01,973,Guyane,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,973,Guyane,eaux douces superficielles,agriculture,0.0
+2020-01-01,973,Guyane,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,973,Guyane,eaux douces superficielles,eau potable,22000568.0
+2020-01-01,973,Guyane,eaux douces superficielles,industrie et autres usages économiques,40691.0
+2020-01-01,973,Guyane,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,973,Guyane,eaux saumâtres,agriculture,0.0
+2020-01-01,973,Guyane,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,973,Guyane,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,973,Guyane,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,974,La Réunion,eaux douces souterraines,agriculture,6127193.0
+2020-01-01,974,La Réunion,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,974,La Réunion,eaux douces souterraines,eau potable,99320339.0
+2020-01-01,974,La Réunion,eaux douces souterraines,industrie et autres usages économiques,2809054.0
+2020-01-01,974,La Réunion,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,974,La Réunion,eaux douces superficielles,agriculture,46724400.0
+2020-01-01,974,La Réunion,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,974,La Réunion,eaux douces superficielles,eau potable,53412399.0
+2020-01-01,974,La Réunion,eaux douces superficielles,industrie et autres usages économiques,8887397.0
+2020-01-01,974,La Réunion,eaux douces superficielles,refroidissement des centrales électriques,3556482.0
+2020-01-01,974,La Réunion,eaux saumâtres,agriculture,0.0
+2020-01-01,974,La Réunion,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,974,La Réunion,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,974,La Réunion,eaux saumâtres,refroidissement des centrales électriques,0.0
+2020-01-01,976,Mayotte,eaux douces souterraines,agriculture,0.0
+2020-01-01,976,Mayotte,eaux douces souterraines,alimentation des canaux,0.0
+2020-01-01,976,Mayotte,eaux douces souterraines,eau potable,4358761.0
+2020-01-01,976,Mayotte,eaux douces souterraines,industrie et autres usages économiques,0.0
+2020-01-01,976,Mayotte,eaux douces souterraines,refroidissement des centrales électriques,0.0
+2020-01-01,976,Mayotte,eaux douces superficielles,agriculture,0.0
+2020-01-01,976,Mayotte,eaux douces superficielles,alimentation des canaux,0.0
+2020-01-01,976,Mayotte,eaux douces superficielles,eau potable,10415749.0
+2020-01-01,976,Mayotte,eaux douces superficielles,industrie et autres usages économiques,0.0
+2020-01-01,976,Mayotte,eaux douces superficielles,refroidissement des centrales électriques,0.0
+2020-01-01,976,Mayotte,eaux saumâtres,agriculture,0.0
+2020-01-01,976,Mayotte,eaux saumâtres,alimentation des canaux,0.0
+2020-01-01,976,Mayotte,eaux saumâtres,industrie et autres usages économiques,0.0
+2020-01-01,976,Mayotte,eaux saumâtres,refroidissement des centrales électriques,0.0
+2022-01-01,01,Ain,eaux douces souterraines,agriculture,21836967.0
+2022-01-01,01,Ain,eaux douces souterraines,alimentation des canaux,0.0
+2022-01-01,01,Ain,eaux douces souterraines,eau potable,56172100.0
+2022-01-01,01,Ain,eaux douces souterraines,industrie et autres usages économiques,16513754.0
+2022-01-01,01,Ain,eaux douces souterraines,refroidissement des centrales électriques,1897.0
+2022-01-01,01,Ain,eaux douces superficielles,agriculture,15656883.0
+2022-01-01,01,Ain,eaux douces superficielles,alimentation des canaux,0.0
+2022-01-01,01,Ain,eaux douces superficielles,eau potable,0.0
+2022-01-01,01,Ain,eaux douces superficielles,industrie et autres usages économiques,442383.0
+2022-01-01,01,Ain,eaux douces superficielles,refroidissement des centrales électriques,2596857838.0
+2022-01-01,01,Ain,eaux saumâtres,agriculture,0.0
+2022-01-01,01,Ain,eaux saumâtres,alimentation des canaux,0.0
+2022-01-01,01,Ain,eaux saumâtres,industrie et autres usages économiques,0.0
+2022-01-01,01,Ain,eaux saumâtres,refroidissement des centrales électriques,0.0

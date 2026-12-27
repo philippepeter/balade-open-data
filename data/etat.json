@@ -181,5 +181,17 @@
       "questions/superieur-pays.json",
       "questions/superieur-theses.json"
     ]
+  },
+  "eau": {
+    "collecteLe": "2026-12-27T15:52:50.839Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/eau-robinet.json",
+      "questions/eau-robinet-departements.json",
+      "questions/eau-usages.json",
+      "questions/eau-baignade.json",
+      "questions/eau-sauvetages.json",
+      "questions/eau-secourus.json"
+    ]
   }
 }

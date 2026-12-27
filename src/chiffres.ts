@@ -148,6 +148,15 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(soutenues()), nom: `thèses soutenues, dont ${nombre((100 * soutenues('Femmes')) / soutenues(), '%')} par des femmes`, detail: `en ${theses.periode.fin}` },
     ]
   },
+  eau: (q) => {
+    const [robinet, usages, secours] = [q('eau-robinet'), q('eau-usages'), dernier(q('eau-sauvetages'))]
+    const chimie = dernier(robinet, 'Substances chimiques')
+    return [
+      { valeur: nombre(secours.y), nom: 'opérations de secours en mer', detail: `en ${secours.x}` },
+      { valeur: nombre(chimie.y, '%', 1), nom: "des prélèvements d'eau du robinet dépassent une limite chimique", detail: `en ${chimie.x}` },
+      { valeur: nombre(usages.points.reduce((s, p) => s + p.y!, 0), 'milliards', 1), nom: "de m³ d'eau douce prélevés dans les rivières et les nappes", detail: `en ${usages.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

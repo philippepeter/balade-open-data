@@ -1,0 +1,506 @@
+date_mesure,geocode_departement,libelle_departement,niveau_qualite_eau_baignade,valeur
+2024-01-01,01,Ain,Bonne,2.0
+2024-01-01,01,Ain,Excellente,21.0
+2024-01-01,01,Ain,Insuffisante,0.0
+2024-01-01,01,Ain,Non classé,0.0
+2024-01-01,01,Ain,Suffisante,1.0
+2024-01-01,02,Aisne,Bonne,0.0
+2024-01-01,02,Aisne,Excellente,3.0
+2024-01-01,02,Aisne,Insuffisante,0.0
+2024-01-01,02,Aisne,Non classé,0.0
+2024-01-01,02,Aisne,Suffisante,1.0
+2024-01-01,03,Allier,Bonne,2.0
+2024-01-01,03,Allier,Excellente,1.0
+2024-01-01,03,Allier,Insuffisante,0.0
+2024-01-01,03,Allier,Non classé,2.0
+2024-01-01,03,Allier,Suffisante,1.0
+2024-01-01,04,Alpes-de-Haute-Provence,Bonne,0.0
+2024-01-01,04,Alpes-de-Haute-Provence,Excellente,19.0
+2024-01-01,04,Alpes-de-Haute-Provence,Insuffisante,0.0
+2024-01-01,04,Alpes-de-Haute-Provence,Non classé,0.0
+2024-01-01,04,Alpes-de-Haute-Provence,Suffisante,0.0
+2024-01-01,05,Hautes-Alpes,Bonne,2.0
+2024-01-01,05,Hautes-Alpes,Excellente,26.0
+2024-01-01,05,Hautes-Alpes,Insuffisante,0.0
+2024-01-01,05,Hautes-Alpes,Non classé,0.0
+2024-01-01,05,Hautes-Alpes,Suffisante,0.0
+2024-01-01,06,Alpes-Maritimes,Bonne,54.0
+2024-01-01,06,Alpes-Maritimes,Excellente,83.0
+2024-01-01,06,Alpes-Maritimes,Insuffisante,5.0
+2024-01-01,06,Alpes-Maritimes,Non classé,6.0
+2024-01-01,06,Alpes-Maritimes,Suffisante,6.0
+2024-01-01,07,Ardèche,Bonne,11.0
+2024-01-01,07,Ardèche,Excellente,29.0
+2024-01-01,07,Ardèche,Insuffisante,3.0
+2024-01-01,07,Ardèche,Non classé,3.0
+2024-01-01,07,Ardèche,Suffisante,4.0
+2024-01-01,08,Ardennes,Bonne,1.0
+2024-01-01,08,Ardennes,Excellente,7.0
+2024-01-01,08,Ardennes,Insuffisante,0.0
+2024-01-01,08,Ardennes,Non classé,0.0
+2024-01-01,08,Ardennes,Suffisante,0.0
+2024-01-01,09,Ariège,Bonne,1.0
+2024-01-01,09,Ariège,Excellente,5.0
+2024-01-01,09,Ariège,Insuffisante,0.0
+2024-01-01,09,Ariège,Non classé,1.0
+2024-01-01,09,Ariège,Suffisante,0.0
+2024-01-01,10,Aube,Bonne,1.0
+2024-01-01,10,Aube,Excellente,5.0
+2024-01-01,10,Aube,Insuffisante,0.0
+2024-01-01,10,Aube,Non classé,1.0
+2024-01-01,10,Aube,Suffisante,0.0
+2024-01-01,11,Aude,Bonne,2.0
+2024-01-01,11,Aude,Excellente,37.0
+2024-01-01,11,Aude,Insuffisante,1.0
+2024-01-01,11,Aude,Non classé,2.0
+2024-01-01,11,Aude,Suffisante,0.0
+2024-01-01,12,Aveyron,Bonne,13.0
+2024-01-01,12,Aveyron,Excellente,35.0
+2024-01-01,12,Aveyron,Insuffisante,1.0
+2024-01-01,12,Aveyron,Non classé,0.0
+2024-01-01,12,Aveyron,Suffisante,2.0
+2024-01-01,13,Bouches-du-Rhône,Bonne,12.0
+2024-01-01,13,Bouches-du-Rhône,Excellente,66.0
+2024-01-01,13,Bouches-du-Rhône,Insuffisante,2.0
+2024-01-01,13,Bouches-du-Rhône,Non classé,0.0
+2024-01-01,13,Bouches-du-Rhône,Suffisante,3.0
+2024-01-01,14,Calvados,Bonne,15.0
+2024-01-01,14,Calvados,Excellente,20.0
+2024-01-01,14,Calvados,Insuffisante,1.0
+2024-01-01,14,Calvados,Non classé,0.0
+2024-01-01,14,Calvados,Suffisante,2.0
+2024-01-01,15,Cantal,Bonne,1.0
+2024-01-01,15,Cantal,Excellente,10.0
+2024-01-01,15,Cantal,Insuffisante,2.0
+2024-01-01,15,Cantal,Non classé,0.0
+2024-01-01,15,Cantal,Suffisante,1.0
+2024-01-01,16,Charente,Bonne,6.0
+2024-01-01,16,Charente,Excellente,7.0
+2024-01-01,16,Charente,Insuffisante,0.0
+2024-01-01,16,Charente,Non classé,0.0
+2024-01-01,16,Charente,Suffisante,1.0
+2024-01-01,17,Charente-Maritime,Bonne,14.0
+2024-01-01,17,Charente-Maritime,Excellente,79.0
+2024-01-01,17,Charente-Maritime,Insuffisante,3.0
+2024-01-01,17,Charente-Maritime,Non classé,0.0
+2024-01-01,17,Charente-Maritime,Suffisante,2.0
+2024-01-01,18,Cher,Bonne,0.0
+2024-01-01,18,Cher,Excellente,5.0
+2024-01-01,18,Cher,Insuffisante,0.0
+2024-01-01,18,Cher,Non classé,0.0
+2024-01-01,18,Cher,Suffisante,0.0
+2024-01-01,19,Corrèze,Bonne,5.0
+2024-01-01,19,Corrèze,Excellente,27.0
+2024-01-01,19,Corrèze,Insuffisante,0.0
+2024-01-01,19,Corrèze,Non classé,0.0
+2024-01-01,19,Corrèze,Suffisante,1.0
+2024-01-01,21,Côte-d'Or,Bonne,0.0
+2024-01-01,21,Côte-d'Or,Excellente,10.0
+2024-01-01,21,Côte-d'Or,Insuffisante,0.0
+2024-01-01,21,Côte-d'Or,Non classé,1.0
+2024-01-01,21,Côte-d'Or,Suffisante,1.0
+2024-01-01,22,Côtes-d'Armor,Bonne,23.0
+2024-01-01,22,Côtes-d'Armor,Excellente,90.0
+2024-01-01,22,Côtes-d'Armor,Insuffisante,3.0
+2024-01-01,22,Côtes-d'Armor,Non classé,0.0
+2024-01-01,22,Côtes-d'Armor,Suffisante,13.0
+2024-01-01,23,Creuse,Bonne,4.0
+2024-01-01,23,Creuse,Excellente,8.0
+2024-01-01,23,Creuse,Insuffisante,0.0
+2024-01-01,23,Creuse,Non classé,0.0
+2024-01-01,23,Creuse,Suffisante,0.0
+2024-01-01,24,Dordogne,Bonne,9.0
+2024-01-01,24,Dordogne,Excellente,28.0
+2024-01-01,24,Dordogne,Insuffisante,2.0
+2024-01-01,24,Dordogne,Non classé,0.0
+2024-01-01,24,Dordogne,Suffisante,2.0
+2024-01-01,25,Doubs,Bonne,0.0
+2024-01-01,25,Doubs,Excellente,9.0
+2024-01-01,25,Doubs,Insuffisante,0.0
+2024-01-01,25,Doubs,Non classé,1.0
+2024-01-01,25,Doubs,Suffisante,0.0
+2024-01-01,26,Drôme,Bonne,3.0
+2024-01-01,26,Drôme,Excellente,13.0
+2024-01-01,26,Drôme,Insuffisante,4.0
+2024-01-01,26,Drôme,Non classé,0.0
+2024-01-01,26,Drôme,Suffisante,2.0
+2024-01-01,27,Eure,Bonne,0.0
+2024-01-01,27,Eure,Excellente,5.0
+2024-01-01,27,Eure,Insuffisante,0.0
+2024-01-01,27,Eure,Non classé,0.0
+2024-01-01,27,Eure,Suffisante,0.0
+2024-01-01,28,Eure-et-Loir,Bonne,0.0
+2024-01-01,28,Eure-et-Loir,Excellente,0.0
+2024-01-01,28,Eure-et-Loir,Insuffisante,0.0
+2024-01-01,28,Eure-et-Loir,Non classé,0.0
+2024-01-01,28,Eure-et-Loir,Suffisante,0.0
+2024-01-01,29,Finistère,Bonne,36.0
+2024-01-01,29,Finistère,Excellente,216.0
+2024-01-01,29,Finistère,Insuffisante,5.0
+2024-01-01,29,Finistère,Non classé,7.0
+2024-01-01,29,Finistère,Suffisante,3.0
+2024-01-01,2A,Corse-du-Sud,Bonne,15.0
+2024-01-01,2A,Corse-du-Sud,Excellente,106.0
+2024-01-01,2A,Corse-du-Sud,Insuffisante,10.0
+2024-01-01,2A,Corse-du-Sud,Non classé,0.0
+2024-01-01,2A,Corse-du-Sud,Suffisante,3.0
+2024-01-01,2B,Haute-Corse,Bonne,10.0
+2024-01-01,2B,Haute-Corse,Excellente,68.0
+2024-01-01,2B,Haute-Corse,Insuffisante,7.0
+2024-01-01,2B,Haute-Corse,Non classé,0.0
+2024-01-01,2B,Haute-Corse,Suffisante,3.0
+2024-01-01,30,Gard,Bonne,20.0
+2024-01-01,30,Gard,Excellente,53.0
+2024-01-01,30,Gard,Insuffisante,4.0
+2024-01-01,30,Gard,Non classé,1.0
+2024-01-01,30,Gard,Suffisante,3.0
+2024-01-01,31,Haute-Garonne,Bonne,2.0
+2024-01-01,31,Haute-Garonne,Excellente,5.0
+2024-01-01,31,Haute-Garonne,Insuffisante,0.0
+2024-01-01,31,Haute-Garonne,Non classé,2.0
+2024-01-01,31,Haute-Garonne,Suffisante,0.0
+2024-01-01,32,Gers,Bonne,0.0
+2024-01-01,32,Gers,Excellente,10.0
+2024-01-01,32,Gers,Insuffisante,0.0
+2024-01-01,32,Gers,Non classé,1.0
+2024-01-01,32,Gers,Suffisante,0.0
+2024-01-01,33,Gironde,Bonne,6.0
+2024-01-01,33,Gironde,Excellente,59.0
+2024-01-01,33,Gironde,Insuffisante,0.0
+2024-01-01,33,Gironde,Non classé,0.0
+2024-01-01,33,Gironde,Suffisante,1.0
+2024-01-01,34,Hérault,Bonne,8.0
+2024-01-01,34,Hérault,Excellente,96.0
+2024-01-01,34,Hérault,Insuffisante,2.0
+2024-01-01,34,Hérault,Non classé,2.0
+2024-01-01,34,Hérault,Suffisante,2.0
+2024-01-01,35,Ille-et-Vilaine,Bonne,11.0
+2024-01-01,35,Ille-et-Vilaine,Excellente,37.0
+2024-01-01,35,Ille-et-Vilaine,Insuffisante,2.0
+2024-01-01,35,Ille-et-Vilaine,Non classé,0.0
+2024-01-01,35,Ille-et-Vilaine,Suffisante,3.0
+2024-01-01,36,Indre,Bonne,4.0
+2024-01-01,36,Indre,Excellente,9.0
+2024-01-01,36,Indre,Insuffisante,1.0
+2024-01-01,36,Indre,Non classé,1.0
+2024-01-01,36,Indre,Suffisante,1.0
+2024-01-01,37,Indre-et-Loire,Bonne,5.0
+2024-01-01,37,Indre-et-Loire,Excellente,4.0
+2024-01-01,37,Indre-et-Loire,Insuffisante,0.0
+2024-01-01,37,Indre-et-Loire,Non classé,1.0
+2024-01-01,37,Indre-et-Loire,Suffisante,0.0
+2024-01-01,38,Isère,Bonne,2.0
+2024-01-01,38,Isère,Excellente,16.0
+2024-01-01,38,Isère,Insuffisante,0.0
+2024-01-01,38,Isère,Non classé,1.0
+2024-01-01,38,Isère,Suffisante,0.0
+2024-01-01,39,Jura,Bonne,1.0
+2024-01-01,39,Jura,Excellente,9.0
+2024-01-01,39,Jura,Insuffisante,1.0
+2024-01-01,39,Jura,Non classé,0.0
+2024-01-01,39,Jura,Suffisante,0.0
+2024-01-01,40,Landes,Bonne,3.0
+2024-01-01,40,Landes,Excellente,58.0
+2024-01-01,40,Landes,Insuffisante,0.0
+2024-01-01,40,Landes,Non classé,0.0
+2024-01-01,40,Landes,Suffisante,0.0
+2024-01-01,41,Loir-et-Cher,Bonne,2.0
+2024-01-01,41,Loir-et-Cher,Excellente,4.0
+2024-01-01,41,Loir-et-Cher,Insuffisante,0.0
+2024-01-01,41,Loir-et-Cher,Non classé,0.0
+2024-01-01,41,Loir-et-Cher,Suffisante,0.0
+2024-01-01,42,Loire,Bonne,1.0
+2024-01-01,42,Loire,Excellente,6.0
+2024-01-01,42,Loire,Insuffisante,0.0
+2024-01-01,42,Loire,Non classé,1.0
+2024-01-01,42,Loire,Suffisante,0.0
+2024-01-01,43,Haute-Loire,Bonne,7.0
+2024-01-01,43,Haute-Loire,Excellente,5.0
+2024-01-01,43,Haute-Loire,Insuffisante,1.0
+2024-01-01,43,Haute-Loire,Non classé,0.0
+2024-01-01,43,Haute-Loire,Suffisante,1.0
+2024-01-01,44,Loire-Atlantique,Bonne,18.0
+2024-01-01,44,Loire-Atlantique,Excellente,60.0
+2024-01-01,44,Loire-Atlantique,Insuffisante,3.0
+2024-01-01,44,Loire-Atlantique,Non classé,0.0
+2024-01-01,44,Loire-Atlantique,Suffisante,4.0
+2024-01-01,45,Loiret,Bonne,0.0
+2024-01-01,45,Loiret,Excellente,7.0
+2024-01-01,45,Loiret,Insuffisante,0.0
+2024-01-01,45,Loiret,Non classé,0.0
+2024-01-01,45,Loiret,Suffisante,0.0
+2024-01-01,46,Lot,Bonne,8.0
+2024-01-01,46,Lot,Excellente,14.0
+2024-01-01,46,Lot,Insuffisante,0.0
+2024-01-01,46,Lot,Non classé,0.0
+2024-01-01,46,Lot,Suffisante,2.0
+2024-01-01,47,Lot-et-Garonne,Bonne,2.0
+2024-01-01,47,Lot-et-Garonne,Excellente,8.0
+2024-01-01,47,Lot-et-Garonne,Insuffisante,0.0
+2024-01-01,47,Lot-et-Garonne,Non classé,0.0
+2024-01-01,47,Lot-et-Garonne,Suffisante,1.0
+2024-01-01,48,Lozère,Bonne,8.0
+2024-01-01,48,Lozère,Excellente,19.0
+2024-01-01,48,Lozère,Insuffisante,5.0
+2024-01-01,48,Lozère,Non classé,2.0
+2024-01-01,48,Lozère,Suffisante,0.0
+2024-01-01,49,Maine-et-Loire,Bonne,3.0
+2024-01-01,49,Maine-et-Loire,Excellente,13.0
+2024-01-01,49,Maine-et-Loire,Insuffisante,1.0
+2024-01-01,49,Maine-et-Loire,Non classé,0.0
+2024-01-01,49,Maine-et-Loire,Suffisante,0.0
+2024-01-01,50,Manche,Bonne,23.0
+2024-01-01,50,Manche,Excellente,62.0
+2024-01-01,50,Manche,Insuffisante,2.0
+2024-01-01,50,Manche,Non classé,0.0
+2024-01-01,50,Manche,Suffisante,2.0
+2024-01-01,51,Marne,Bonne,0.0
+2024-01-01,51,Marne,Excellente,3.0
+2024-01-01,51,Marne,Insuffisante,0.0
+2024-01-01,51,Marne,Non classé,0.0
+2024-01-01,51,Marne,Suffisante,0.0
+2024-01-01,52,Haute-Marne,Bonne,0.0
+2024-01-01,52,Haute-Marne,Excellente,6.0
+2024-01-01,52,Haute-Marne,Insuffisante,0.0
+2024-01-01,52,Haute-Marne,Non classé,0.0
+2024-01-01,52,Haute-Marne,Suffisante,0.0
+2024-01-01,53,Mayenne,Bonne,2.0
+2024-01-01,53,Mayenne,Excellente,3.0
+2024-01-01,53,Mayenne,Insuffisante,0.0
+2024-01-01,53,Mayenne,Non classé,0.0
+2024-01-01,53,Mayenne,Suffisante,0.0
+2024-01-01,54,Meurthe-et-Moselle,Bonne,0.0
+2024-01-01,54,Meurthe-et-Moselle,Excellente,1.0
+2024-01-01,54,Meurthe-et-Moselle,Insuffisante,0.0
+2024-01-01,54,Meurthe-et-Moselle,Non classé,1.0
+2024-01-01,54,Meurthe-et-Moselle,Suffisante,0.0
+2024-01-01,55,Meuse,Bonne,0.0
+2024-01-01,55,Meuse,Excellente,6.0
+2024-01-01,55,Meuse,Insuffisante,0.0
+2024-01-01,55,Meuse,Non classé,0.0
+2024-01-01,55,Meuse,Suffisante,0.0
+2024-01-01,56,Morbihan,Bonne,20.0
+2024-01-01,56,Morbihan,Excellente,123.0
+2024-01-01,56,Morbihan,Insuffisante,0.0
+2024-01-01,56,Morbihan,Non classé,0.0
+2024-01-01,56,Morbihan,Suffisante,2.0
+2024-01-01,57,Moselle,Bonne,2.0
+2024-01-01,57,Moselle,Excellente,10.0
+2024-01-01,57,Moselle,Insuffisante,2.0
+2024-01-01,57,Moselle,Non classé,3.0
+2024-01-01,57,Moselle,Suffisante,0.0
+2024-01-01,58,Nièvre,Bonne,4.0
+2024-01-01,58,Nièvre,Excellente,12.0
+2024-01-01,58,Nièvre,Insuffisante,0.0
+2024-01-01,58,Nièvre,Non classé,2.0
+2024-01-01,58,Nièvre,Suffisante,1.0
+2024-01-01,59,Nord,Bonne,5.0
+2024-01-01,59,Nord,Excellente,5.0
+2024-01-01,59,Nord,Insuffisante,0.0
+2024-01-01,59,Nord,Non classé,1.0
+2024-01-01,59,Nord,Suffisante,2.0
+2024-01-01,60,Oise,Bonne,1.0
+2024-01-01,60,Oise,Excellente,1.0
+2024-01-01,60,Oise,Insuffisante,0.0
+2024-01-01,60,Oise,Non classé,1.0
+2024-01-01,60,Oise,Suffisante,0.0
+2024-01-01,61,Orne,Bonne,0.0
+2024-01-01,61,Orne,Excellente,3.0
+2024-01-01,61,Orne,Insuffisante,0.0
+2024-01-01,61,Orne,Non classé,0.0
+2024-01-01,61,Orne,Suffisante,0.0
+2024-01-01,62,Pas-de-Calais,Bonne,12.0
+2024-01-01,62,Pas-de-Calais,Excellente,0.0
+2024-01-01,62,Pas-de-Calais,Insuffisante,4.0
+2024-01-01,62,Pas-de-Calais,Non classé,0.0
+2024-01-01,62,Pas-de-Calais,Suffisante,9.0
+2024-01-01,63,Puy-de-Dôme,Bonne,2.0
+2024-01-01,63,Puy-de-Dôme,Excellente,22.0
+2024-01-01,63,Puy-de-Dôme,Insuffisante,2.0
+2024-01-01,63,Puy-de-Dôme,Non classé,1.0
+2024-01-01,63,Puy-de-Dôme,Suffisante,0.0
+2024-01-01,64,Pyrénées-Atlantiques,Bonne,6.0
+2024-01-01,64,Pyrénées-Atlantiques,Excellente,34.0
+2024-01-01,64,Pyrénées-Atlantiques,Insuffisante,0.0
+2024-01-01,64,Pyrénées-Atlantiques,Non classé,0.0
+2024-01-01,64,Pyrénées-Atlantiques,Suffisante,0.0
+2024-01-01,65,Hautes-Pyrénées,Bonne,0.0
+2024-01-01,65,Hautes-Pyrénées,Excellente,1.0
+2024-01-01,65,Hautes-Pyrénées,Insuffisante,0.0
+2024-01-01,65,Hautes-Pyrénées,Non classé,0.0
+2024-01-01,65,Hautes-Pyrénées,Suffisante,0.0
+2024-01-01,66,Pyrénées-Orientales,Bonne,3.0
+2024-01-01,66,Pyrénées-Orientales,Excellente,54.0
+2024-01-01,66,Pyrénées-Orientales,Insuffisante,1.0
+2024-01-01,66,Pyrénées-Orientales,Non classé,0.0
+2024-01-01,66,Pyrénées-Orientales,Suffisante,0.0
+2024-01-01,67,Bas-Rhin,Bonne,1.0
+2024-01-01,67,Bas-Rhin,Excellente,16.0
+2024-01-01,67,Bas-Rhin,Insuffisante,2.0
+2024-01-01,67,Bas-Rhin,Non classé,3.0
+2024-01-01,67,Bas-Rhin,Suffisante,0.0
+2024-01-01,68,Haut-Rhin,Bonne,0.0
+2024-01-01,68,Haut-Rhin,Excellente,3.0
+2024-01-01,68,Haut-Rhin,Insuffisante,0.0
+2024-01-01,68,Haut-Rhin,Non classé,0.0
+2024-01-01,68,Haut-Rhin,Suffisante,0.0
+2024-01-01,69,Rhône,Bonne,0.0
+2024-01-01,69,Rhône,Excellente,8.0
+2024-01-01,69,Rhône,Insuffisante,0.0
+2024-01-01,69,Rhône,Non classé,0.0
+2024-01-01,69,Rhône,Suffisante,0.0
+2024-01-01,70,Haute-Saône,Bonne,2.0
+2024-01-01,70,Haute-Saône,Excellente,2.0
+2024-01-01,70,Haute-Saône,Insuffisante,0.0
+2024-01-01,70,Haute-Saône,Non classé,0.0
+2024-01-01,70,Haute-Saône,Suffisante,0.0
+2024-01-01,71,Saône-et-Loire,Bonne,0.0
+2024-01-01,71,Saône-et-Loire,Excellente,10.0
+2024-01-01,71,Saône-et-Loire,Insuffisante,0.0
+2024-01-01,71,Saône-et-Loire,Non classé,0.0
+2024-01-01,71,Saône-et-Loire,Suffisante,1.0
+2024-01-01,72,Sarthe,Bonne,2.0
+2024-01-01,72,Sarthe,Excellente,9.0
+2024-01-01,72,Sarthe,Insuffisante,1.0
+2024-01-01,72,Sarthe,Non classé,0.0
+2024-01-01,72,Sarthe,Suffisante,0.0
+2024-01-01,73,Savoie,Bonne,1.0
+2024-01-01,73,Savoie,Excellente,40.0
+2024-01-01,73,Savoie,Insuffisante,0.0
+2024-01-01,73,Savoie,Non classé,2.0
+2024-01-01,73,Savoie,Suffisante,0.0
+2024-01-01,74,Haute-Savoie,Bonne,4.0
+2024-01-01,74,Haute-Savoie,Excellente,44.0
+2024-01-01,74,Haute-Savoie,Insuffisante,0.0
+2024-01-01,74,Haute-Savoie,Non classé,2.0
+2024-01-01,74,Haute-Savoie,Suffisante,0.0
+2024-01-01,75,Paris,Bonne,0.0
+2024-01-01,75,Paris,Excellente,2.0
+2024-01-01,75,Paris,Insuffisante,0.0
+2024-01-01,75,Paris,Non classé,0.0
+2024-01-01,75,Paris,Suffisante,0.0
+2024-01-01,76,Seine-Maritime,Bonne,6.0
+2024-01-01,76,Seine-Maritime,Excellente,17.0
+2024-01-01,76,Seine-Maritime,Insuffisante,0.0
+2024-01-01,76,Seine-Maritime,Non classé,0.0
+2024-01-01,76,Seine-Maritime,Suffisante,3.0
+2024-01-01,77,Seine-et-Marne,Bonne,1.0
+2024-01-01,77,Seine-et-Marne,Excellente,6.0
+2024-01-01,77,Seine-et-Marne,Insuffisante,1.0
+2024-01-01,77,Seine-et-Marne,Non classé,0.0
+2024-01-01,77,Seine-et-Marne,Suffisante,0.0
+2024-01-01,78,Yvelines,Bonne,0.0
+2024-01-01,78,Yvelines,Excellente,3.0
+2024-01-01,78,Yvelines,Insuffisante,0.0
+2024-01-01,78,Yvelines,Non classé,0.0
+2024-01-01,78,Yvelines,Suffisante,0.0
+2024-01-01,79,Deux-Sèvres,Bonne,0.0
+2024-01-01,79,Deux-Sèvres,Excellente,2.0
+2024-01-01,79,Deux-Sèvres,Insuffisante,0.0
+2024-01-01,79,Deux-Sèvres,Non classé,0.0
+2024-01-01,79,Deux-Sèvres,Suffisante,0.0
+2024-01-01,80,Somme,Bonne,2.0
+2024-01-01,80,Somme,Excellente,4.0
+2024-01-01,80,Somme,Insuffisante,0.0
+2024-01-01,80,Somme,Non classé,0.0
+2024-01-01,80,Somme,Suffisante,0.0
+2024-01-01,81,Tarn,Bonne,0.0
+2024-01-01,81,Tarn,Excellente,12.0
+2024-01-01,81,Tarn,Insuffisante,0.0
+2024-01-01,81,Tarn,Non classé,1.0
+2024-01-01,81,Tarn,Suffisante,0.0
+2024-01-01,82,Tarn-et-Garonne,Bonne,4.0
+2024-01-01,82,Tarn-et-Garonne,Excellente,3.0
+2024-01-01,82,Tarn-et-Garonne,Insuffisante,0.0
+2024-01-01,82,Tarn-et-Garonne,Non classé,1.0
+2024-01-01,82,Tarn-et-Garonne,Suffisante,0.0
+2024-01-01,83,Var,Bonne,26.0
+2024-01-01,83,Var,Excellente,164.0
+2024-01-01,83,Var,Insuffisante,3.0
+2024-01-01,83,Var,Non classé,4.0
+2024-01-01,83,Var,Suffisante,4.0
+2024-01-01,84,Vaucluse,Bonne,2.0
+2024-01-01,84,Vaucluse,Excellente,8.0
+2024-01-01,84,Vaucluse,Insuffisante,0.0
+2024-01-01,84,Vaucluse,Non classé,1.0
+2024-01-01,84,Vaucluse,Suffisante,2.0
+2024-01-01,85,Vendée,Bonne,5.0
+2024-01-01,85,Vendée,Excellente,75.0
+2024-01-01,85,Vendée,Insuffisante,1.0
+2024-01-01,85,Vendée,Non classé,0.0
+2024-01-01,85,Vendée,Suffisante,0.0
+2024-01-01,86,Vienne,Bonne,2.0
+2024-01-01,86,Vienne,Excellente,5.0
+2024-01-01,86,Vienne,Insuffisante,3.0
+2024-01-01,86,Vienne,Non classé,2.0
+2024-01-01,86,Vienne,Suffisante,0.0
+2024-01-01,87,Haute-Vienne,Bonne,0.0
+2024-01-01,87,Haute-Vienne,Excellente,23.0
+2024-01-01,87,Haute-Vienne,Insuffisante,0.0
+2024-01-01,87,Haute-Vienne,Non classé,2.0
+2024-01-01,87,Haute-Vienne,Suffisante,1.0
+2024-01-01,88,Vosges,Bonne,1.0
+2024-01-01,88,Vosges,Excellente,11.0
+2024-01-01,88,Vosges,Insuffisante,0.0
+2024-01-01,88,Vosges,Non classé,2.0
+2024-01-01,88,Vosges,Suffisante,0.0
+2024-01-01,89,Yonne,Bonne,2.0
+2024-01-01,89,Yonne,Excellente,3.0
+2024-01-01,89,Yonne,Insuffisante,1.0
+2024-01-01,89,Yonne,Non classé,0.0
+2024-01-01,89,Yonne,Suffisante,2.0
+2024-01-01,90,Territoire de Belfort,Bonne,0.0
+2024-01-01,90,Territoire de Belfort,Excellente,1.0
+2024-01-01,90,Territoire de Belfort,Insuffisante,0.0
+2024-01-01,90,Territoire de Belfort,Non classé,0.0
+2024-01-01,90,Territoire de Belfort,Suffisante,0.0
+2024-01-01,91,Essonne,Bonne,0.0
+2024-01-01,91,Essonne,Excellente,0.0
+2024-01-01,91,Essonne,Insuffisante,0.0
+2024-01-01,91,Essonne,Non classé,0.0
+2024-01-01,91,Essonne,Suffisante,0.0
+2024-01-01,92,Hauts-de-Seine,Bonne,0.0
+2024-01-01,92,Hauts-de-Seine,Excellente,0.0
+2024-01-01,92,Hauts-de-Seine,Insuffisante,0.0
+2024-01-01,92,Hauts-de-Seine,Non classé,0.0
+2024-01-01,92,Hauts-de-Seine,Suffisante,0.0
+2024-01-01,93,Seine-Saint-Denis,Bonne,0.0
+2024-01-01,93,Seine-Saint-Denis,Excellente,0.0
+2024-01-01,93,Seine-Saint-Denis,Insuffisante,0.0
+2024-01-01,93,Seine-Saint-Denis,Non classé,0.0
+2024-01-01,93,Seine-Saint-Denis,Suffisante,0.0
+2024-01-01,94,Val-de-Marne,Bonne,0.0
+2024-01-01,94,Val-de-Marne,Excellente,1.0
+2024-01-01,94,Val-de-Marne,Insuffisante,0.0
+2024-01-01,94,Val-de-Marne,Non classé,0.0
+2024-01-01,94,Val-de-Marne,Suffisante,0.0
+2024-01-01,95,Val-d'Oise,Bonne,0.0
+2024-01-01,95,Val-d'Oise,Excellente,0.0
+2024-01-01,95,Val-d'Oise,Insuffisante,0.0
+2024-01-01,95,Val-d'Oise,Non classé,0.0
+2024-01-01,95,Val-d'Oise,Suffisante,0.0
+2024-01-01,971,Guadeloupe,Bonne,12.0
+2024-01-01,971,Guadeloupe,Excellente,72.0
+2024-01-01,971,Guadeloupe,Insuffisante,3.0
+2024-01-01,971,Guadeloupe,Non classé,9.0
+2024-01-01,971,Guadeloupe,Suffisante,7.0
+2024-01-01,972,Martinique,Bonne,22.0
+2024-01-01,972,Martinique,Excellente,30.0
+2024-01-01,972,Martinique,Insuffisante,1.0
+2024-01-01,972,Martinique,Non classé,0.0
+2024-01-01,972,Martinique,Suffisante,9.0
+2024-01-01,973,Guyane,Bonne,1.0
+2024-01-01,973,Guyane,Excellente,1.0
+2024-01-01,973,Guyane,Insuffisante,9.0
+2024-01-01,973,Guyane,Non classé,0.0
+2024-01-01,973,Guyane,Suffisante,0.0
+2024-01-01,974,La Réunion,Bonne,4.0
+2024-01-01,974,La Réunion,Excellente,18.0
+2024-01-01,974,La Réunion,Insuffisante,0.0
+2024-01-01,974,La Réunion,Non classé,0.0
+2024-01-01,974,La Réunion,Suffisante,2.0
+2024-01-01,976,Mayotte,Bonne,9.0
+2024-01-01,976,Mayotte,Excellente,6.0
+2024-01-01,976,Mayotte,Insuffisante,1.0
+2024-01-01,976,Mayotte,Non classé,0.0
+2024-01-01,976,Mayotte,Suffisante,5.0

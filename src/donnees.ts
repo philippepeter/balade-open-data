@@ -19,6 +19,7 @@ const ORDRE = [
   'solidarite-pauvrete', 'solidarite-ecart', 'solidarite-privations', 'solidarite-retraites', 'solidarite-accessibilite',
   'education-bac', 'education-generation', 'education-milieu', 'education-public-prive',
   'superieur-etudiants', 'superieur-villes', 'superieur-pays', 'superieur-theses',
+  'eau-robinet', 'eau-robinet-departements', 'eau-usages', 'eau-baignade', 'eau-sauvetages', 'eau-secourus',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

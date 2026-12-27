@@ -1,3 +1,4 @@
+import { nombre } from '../src/format.ts'
 import type { Point } from '../src/modele.ts'
 
 /** Un écart de moins de 1 % se lit comme une stabilité. */
@@ -22,3 +23,11 @@ export const liste = (mots: string[]) => new Intl.ListFormat('fr', { type: 'conj
 export const maximum = <T extends { y: number }>(points: T[]) => points.reduce((a, b) => (b.y > a.y ? b : a))
 export const minimum = <T extends { y: number }>(points: T[]) => points.reduce((a, b) => (b.y < a.y ? b : a))
 export const arrondir = (v: number, decimales = 0) => Number(v.toFixed(decimales))
+
+/** « 3,9 fois plus qu'en 1985 », « 33 % de moins qu'en 1990 » ou « presque autant qu'en 2009 ». */
+export function direEcart(avant: number, apres: number, annee: string): string {
+  if (evolution(avant, apres) === 'stable') return `presque autant qu'en ${annee}`
+  const rapport = apres / avant
+  if (rapport >= 2) return `${nombre(rapport, 'fois', 1)} plus qu'en ${annee}`
+  return `${nombre(100 * Math.abs(rapport - 1), '%')} de ${rapport > 1 ? 'plus' : 'moins'} qu'en ${annee}`
+}

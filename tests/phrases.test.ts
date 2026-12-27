@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { evolution, extremes, liste } from '../collecte/phrases.ts'
+import { direEcart, evolution, extremes, liste } from '../collecte/phrases.ts'
 
 const points = (...ys: (number | null)[]) => ys.map((y, i) => ({ x: String(i), y }))
 
@@ -15,4 +15,7 @@ test('ne répète aucun point et écarte les valeurs absentes', () => {
 })
 test.each([[['a'], 'a'], [['a', 'b'], 'a et b'], [['a', 'b', 'c'], 'a, b et c']])('énumère %j', (l, attendu) => {
   expect(liste(l)).toBe(attendu)
+})
+test.each([[4184, 16322, "3,9 fois plus qu'en 1985"], [100, 126, "26 % de plus qu'en 1985"], [100, 67, "33 % de moins qu'en 1985"], [100, 100.6, "presque autant qu'en 1985"]])('de %d à %d, comparé à la première année', (avant, apres, attendu) => {
+  expect(direEcart(avant, apres, '1985').replace(/\u00a0/g, ' ')).toBe(attendu)
 })

@@ -16,8 +16,9 @@ import { sante } from './sources/sante.ts'
 import { solidarite } from './sources/solidarite.ts'
 import { education } from './sources/education.ts'
 import { superieur } from './sources/superieur.ts'
+import { eau } from './sources/eau.ts'
 
-const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, population, sante, solidarite, education, superieur, ...COLLECTEURS_PAYS]
+const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, population, sante, solidarite, education, superieur, eau, ...COLLECTEURS_PAYS]
 
 const { values, positionals: demandes } = parseArgs({ allowPositionals: true, options: { forcer: { type: 'string' } } })
 const forcer = values.forcer || undefined
