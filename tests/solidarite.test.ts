@@ -20,6 +20,7 @@ test('la pauvreté par département, sans ceux que l’Insee ne couvre pas', () 
   expect(q.points[0]).toEqual({ x: 'La Réunion', y: 36.4 })
   expect(q.points.at(-1)).toEqual({ x: 'Vendée', y: 9.2 })
   expect(q.limite).toContain('Guadeloupe, Guyane, Martinique et Mayotte')
+  expect(lisible(q.retenir)).toContain('97 départements mesurés')
   expect(() => construire(pauvrete.filter((o) => o.dims.GEO !== 'DEP-85'))).toThrow('Vendée')
 })
 test('l’écart entre modestes et aisés suit les chiffres', () => {
@@ -31,6 +32,9 @@ test('l’écart entre modestes et aisés suit les chiffres', () => {
   const changer = (f: number): Observation[] => niveaux.map((o) => (o.dims.ERFS_MEASURE === 'D9_SL' && o.dims.TIME_PERIOD === '2024' ? { ...o, y: o.y! * f } : o))
   expect(question('solidarite-ecart', pauvrete, changer(1.5)).retenir).toContain("plus grand qu'en 1996")
   expect(question('solidarite-ecart', pauvrete, changer(0.6)).retenir).toContain("plus petit qu'en 1996")
+  // 14 200 et 49 300 € : 3,47 contre 3,51 en 1996, soit « 3,5 fois » des deux côtés.
+  const proches = niveaux.map((o) => (o.dims.TIME_PERIOD === '2024' ? { ...o, y: o.dims.ERFS_MEASURE === 'D1_SL' ? 14200 : o.dims.ERFS_MEASURE === 'D9_SL' ? 49300 : o.y } : o))
+  expect(question('solidarite-ecart', pauvrete, proches).retenir).toContain('presque le même écart')
 })
 test('treize privations, l’indicateur global à part', () => {
   const q = question('solidarite-privations')
@@ -41,11 +45,13 @@ test('treize privations, l’indicateur global à part', () => {
 })
 test('la retraite des femmes et des hommes', () => {
   expect(retraites).toHaveLength(21)
-  expect(retraites.at(-1)).toEqual({ annee: '2024', femmes: 1320.4, hommes: 2017.2 })
+  expect(retraites.at(-1)).toEqual({ annee: '2024', femmes: 1349.1, hommes: 2123.3 })
   const q = question('solidarite-retraites')
-  expect(q.points.slice(-2)).toEqual([{ x: '2024', y: 1320, serie: 'Femmes' }, { x: '2024', y: 2017, serie: 'Hommes' }])
+  expect(q.points.slice(-2)).toEqual([{ x: '2024', y: 1349, serie: 'Femmes' }, { x: '2024', y: 2123, serie: 'Hommes' }])
   expect(q.points[0]!.y).toBeGreaterThan(900)
-  expect(lisible(q.retenir)).toContain('34,5 %')
+  expect(lisible(q.retenir)).toContain('36,5 %')
+  expect(q.retenir).toContain('brute')
+  expect(q.limite).toContain('prélèvements sociaux')
   expect(() => lireRetraites(Buffer.from('a;b'))).toThrow('retraites')
 })
 
@@ -72,6 +78,7 @@ test('un téléchargement coupé échoue au lieu d’attendre', async () => {
 test('l’accessibilité par type de lieu', () => {
   const q = question('solidarite-accessibilite')
   expect(q.points).toHaveLength(12)
+  expect(lisible(q.limite!)).toContain('120 000 fiches')
   expect(q.points.map((p) => p.y)).toEqual([...q.points.map((p) => p.y!)].sort((a, b) => b - a))
   const peu = new Map(entrees).set('Mairie', { oui: 900, non: 100 })
   expect(() => construire(pauvrete, niveaux, peu)).toThrow('Mairie')

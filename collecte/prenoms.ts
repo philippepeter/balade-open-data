@@ -22,8 +22,6 @@ export function lireEcritures(reponse: unknown): Ecritures {
   return new Map(valeurs.flatMap(({ code, label: { fr } }) => (fr ? [[code, CAPITALES.has(fr) ? `É${fr.slice(1)}` : fr] as const] : [])))
 }
 
-const total = (annees: Map<number, number>) => [...annees.values()].reduce((s, y) => s + y, 0)
-
 function enSuite(annees: Map<number, number>): Suite {
   const suite: Suite = []
   for (const [annee, y] of [...annees].sort((a, b) => a[0] - b[0])) {
@@ -34,28 +32,26 @@ function enSuite(annees: Map<number, number>): Suite {
   return suite
 }
 
-/** Une entrée par prénom, quels que soient ses accents : l'écriture la plus donnée l'emporte. */
+/** Une entrée par prénom : les écritures avec et sans accent s'ajoutent, la plus donnée d'abord. */
 export function rangerPrenoms(observations: Observation[], ecritures: Ecritures): Prenoms {
-  const parEcriture = new Map<string, { nom: string; sexe: 'F' | 'M'; annees: Map<number, number> }>()
+  const parPrenom = new Map<string, { ecritures: Map<string, number>; F: Map<number, number>; M: Map<number, number> }>()
   const annees = new Set<number>()
   for (const { dims, y } of observations) {
     if (y === null) continue
     const nom = ecritures.get(dims.FIRST_NAME!)
     if (!nom) throw new Error(`écriture inconnue : ${dims.FIRST_NAME}`)
     const [sexe, annee] = [dims.SEX as 'F' | 'M', Number(dims.TIME_PERIOD)]
-    const cle = `${sexe} ${nom}`
-    if (!parEcriture.has(cle)) parEcriture.set(cle, { nom, sexe, annees: new Map() })
-    parEcriture.get(cle)!.annees.set(annee, y)
+    const cle = normaliser(nom)
+    if (!parPrenom.has(cle)) parPrenom.set(cle, { ecritures: new Map(), F: new Map(), M: new Map() })
+    const prenom = parPrenom.get(cle)!
+    prenom.ecritures.set(nom, (prenom.ecritures.get(nom) ?? 0) + y)
+    prenom[sexe].set(annee, (prenom[sexe].get(annee) ?? 0) + y)
     annees.add(annee)
   }
   const noms: Prenoms['noms'] = {}
-  const tries = [...parEcriture.values()].sort((a, b) => total(b.annees) - total(a.annees))
-  const retenus = new Map<string, string>()
-  for (const { nom, sexe, annees: a } of tries) {
-    const cle = normaliser(nom)
-    if (!retenus.has(cle)) retenus.set(cle, nom)
-    const entree = (noms[retenus.get(cle)!] ??= {})
-    entree[sexe] ??= enSuite(a)
+  for (const { ecritures: formes, F, M } of parPrenom.values()) {
+    const [nom, ...autres] = [...formes].sort((a, b) => b[1] - a[1]).map(([forme]) => forme) as [string, ...string[]]
+    noms[nom] = { ...(F.size && { F: enSuite(F) }), ...(M.size && { M: enSuite(M) }), ...(autres.length && { autres }) }
   }
   return { debut: Math.min(...annees), fin: Math.max(...annees), rangs: RANGS, noms }
 }

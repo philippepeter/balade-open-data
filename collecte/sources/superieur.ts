@@ -62,6 +62,8 @@ export function construireSuperieur(effectifs: Ligne[], villes: Ligne[], pays: L
     })
     .sort((a, b) => b.y - a.y)
     .slice(0, RANGS)
+  const tous = pays.filter((l) => l.rentree === rentreePays).reduce((s, l) => s + (valeur(l, 'total_mobiles') ?? 0), 0)
+  const troisPremiers = origines.slice(0, 3).reduce((s, o) => s + o.y, 0)
   if (origines.length < RANGS) throw new Error(`étudiants étrangers : ${origines.length} pays en ${rentreePays}`)
 
   const parAn = new Map<string, number>()
@@ -106,7 +108,7 @@ export function construireSuperieur(effectifs: Ligne[], villes: Ligne[], pays: L
       ...commun,
       id: 'superieur-pays',
       titre: "D'où viennent les étudiants étrangers ?",
-      retenir: `À la rentrée ${rentreePays}, les étudiants venus étudier en France arrivent surtout de trois pays : ${origines[0]!.x} (${nombre(origines[0]!.y)}), ${origines[1]!.x} (${nombre(origines[1]!.y)}) et ${origines[2]!.x} (${nombre(origines[2]!.y)}).`,
+      retenir: `À la rentrée ${rentreePays}, les trois premiers pays d'origine des étudiants venus étudier en France sont : ${origines[0]!.x} (${nombre(origines[0]!.y)}), ${origines[1]!.x} (${nombre(origines[1]!.y)}) et ${origines[2]!.x} (${nombre(origines[2]!.y)}). Ensemble, ils font ${nombre((100 * troisPremiers) / tous, '%', 1)} du total.`,
       graphique: { type: 'barres', unite: '', mesure: 'Étudiants venus étudier en France', axeX: 'Pays' },
       points: origines,
       source: source(ETRANGERS, 'étudiants étrangers'),
@@ -117,7 +119,7 @@ export function construireSuperieur(effectifs: Ligne[], villes: Ligne[], pays: L
       ...commun,
       id: 'superieur-theses',
       titre: 'Sur quoi portent les thèses, et qui les écrit ?',
-      retenir: `En ${anneeTheses}, ${nombre(totalTheses)} thèses ont été soutenues, dont ${nombre((100 * femmes) / totalTheses, '%', 1)} par des femmes. Premier domaine : « ${tete.x} », avec ${nombre(tete.total)} d'entre elles. Celui où la part des femmes est la plus faible : « ${rares.x} » (${nombre(rares.y, '%', 1)}).`,
+      retenir: `En ${anneeTheses}, ${nombre(totalTheses)} thèses ont été soutenues, dont ${nombre((100 * femmes) / totalTheses, '%', 1)} par des femmes. Premier domaine : « ${tete.x} », avec ${nombre(tete.total)} thèses. Celui où la part des femmes est la plus faible : « ${rares.x} » (${nombre(rares.y, '%', 1)}).`,
       graphique: { type: 'barres', unite: '', mesure: 'Thèses soutenues', axeX: 'Discipline', decimales: 0 },
       points: domaines.flatMap((d) => [{ x: d.x, y: d.femmes, serie: 'Femmes' }, { x: d.x, y: d.hommes, serie: 'Hommes' }]),
       source: source(THESES, 'doctorants et docteurs'),

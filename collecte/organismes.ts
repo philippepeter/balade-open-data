@@ -1,6 +1,7 @@
 import type { Source } from '../src/modele.ts'
 import departements from './departements.json' with { type: 'json' }
 import type { Observation } from './lecteurs.ts'
+import { liste } from './phrases.ts'
 
 const LICENCE_INSEE = 'Licence Ouverte 2.0'
 
@@ -64,4 +65,14 @@ export const nomDepartement = (code: string): string | undefined => DEPARTEMENTS
 export function exigerDepartements(noms: string[], quoi: string, dispenses: string[] = []) {
   const absents = Object.entries(DEPARTEMENTS).filter(([code, nom]) => !dispenses.includes(code) && !noms.includes(nom))
   if (absents.length) throw new Error(`${quoi} : départements absents : ${absents.map(([, nom]) => nom).join(', ')}`)
+}
+
+/** « Chiffres de 2024 et 2025 provisoires. », précédé d'une espace ; rien quand tout est définitif. */
+export const direProvisoire = (annees: string[]) => (annees.length ? ` Chiffres de ${liste([...new Set(annees)].sort())} provisoires.` : '')
+/** Les dernières années, tant que l'Insee les annonce comme provisoires. Une vieille année oubliée sous ce statut ne compte pas. */
+export function provisoires(observations: Observation[]): string[] {
+  const statuts = Map.groupBy(observations, (o) => o.dims.TIME_PERIOD!)
+  const annees = [...statuts.keys()].sort().reverse()
+  const definitive = annees.findIndex((a) => !statuts.get(a)!.some((o) => o.dims.OBS_STATUS_FR === 'PROV'))
+  return definitive < 0 ? annees : annees.slice(0, definitive)
 }

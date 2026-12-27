@@ -63,3 +63,15 @@ test('une cause oubliée ou comptée deux fois est refusée', () => {
   expect(() => construire(medecins, medicaments, causes.filter((c) => c.cause !== 'Tumeurs'))).toThrow('Tumeurs')
   expect(() => construire(medecins, medicaments, causes.map((c) => (c.cause === 'Toutes causes' ? { ...c, deces: c.deces + 9000 } : c)))).toThrow('causes de décès')
 })
+
+test('un changement d’écriture des montants est refusé, pas lu cent fois trop grand', () => {
+  expect(() => lireMedicaments(gzipSync('ATC2;l_atc2;REM\nL01;X;3310000000.55\n'))).toThrow('REM illisible')
+  expect(lireMedicaments(gzipSync('ATC2;l_atc2;REM\nL01;X;3.310.000,55\n'))[0]!.rembourse).toBe(3310000.55)
+})
+test('les limites disent le provisoire et ce qui n’est pas compté', () => {
+  expect(question('sante-esperance').limite).toContain('Chiffres de 2023, 2024 et 2025 provisoires.')
+  expect(question('sante-medecins').limite).toContain('provisoire')
+  expect(question('sante-medicaments').limite).toContain('remises')
+  expect(lisible(question('sante-deces').retenir)).toContain('résidant en France')
+  expect(construireSante(esperance.map((o) => ({ ...o, dims: { ...o.dims, OBS_STATUS_FR: 'D' } })), medecins, population, medicaments, 2025, causes)[0]!.limite).not.toContain('provisoire')
+})

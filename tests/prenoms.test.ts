@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { lireEcritures, rangerPrenoms } from '../collecte/prenoms.ts'
-import { normaliser, raconter, trouver, type Prenoms } from '../src/prenoms.ts'
+import { ecrituresDe, normaliser, raconter, trouver, type Prenoms } from '../src/prenoms.ts'
 import { lisible } from './outils/economie.ts'
 import { insee, json } from './outils/vivre.ts'
 
@@ -41,4 +41,19 @@ test('raconter un prénom', () => {
 })
 test('un prénom sans écriture connue est refusé', () => {
   expect(() => rangerPrenoms(observations, new Map())).toThrow('écriture')
+})
+
+const donne = (code: string, annee: number, y: number, SEX = 'F') => ({ dims: { FIRST_NAME: code, SEX, TIME_PERIOD: String(annee) }, y })
+const reunis = rangerPrenoms(
+  [donne('J1', 1920, 700), donne('J1', 1921, 600), donne('J2', 1921, 50), donne('J2', 2024, 300), donne('J2', 1950, 9, 'M')],
+  new Map([['J1', 'Josephine'], ['J2', 'Joséphine']]),
+)
+test('avec ou sans accent : les années et les naissances s’ajoutent', () => {
+  const trouve = trouver(reunis, 'joséphine')!
+  const filles = trouve.points.filter((p) => p.serie === 'Filles')
+  expect(filles.find((p) => p.x === '1921')!.y).toBe(650)
+  expect(filles.find((p) => p.x === '2024')!.y).toBe(300)
+  expect(trouve.nom).toBe('Josephine ou Joséphine')
+  expect(raconter(trouve, reunis)).toContain('encore dans les 100 premiers en 2024')
+  expect(ecrituresDe(reunis)).toEqual(['Josephine', 'Joséphine'])
 })

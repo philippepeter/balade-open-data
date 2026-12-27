@@ -5,7 +5,7 @@ import { lien } from '../liens.ts'
   <h2 id="titre-prenom">Et le vôtre ?</h2>
   <form>
     <label for="prenom">Votre prénom</label>
-    <input id="prenom" type="text" name="prenom" list="prenoms-connus" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" />
+    <input id="prenom" type="text" list="prenoms-connus" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" />
     <datalist id="prenoms-connus"></datalist>
     <button class="bouton plein">Voir sa courbe</button>
   </form>
@@ -24,7 +24,7 @@ import { lien } from '../liens.ts'
       </div>
     </details>
   </figure>
-  <p class="discret">Ce que vous écrivez reste dans votre navigateur. La courbe s'interrompt les années où le prénom n'est pas dans les 100 premiers.</p>
+  <p class="discret">Ce que vous écrivez reste dans votre navigateur. La courbe s'interrompt les années où le prénom n'est pas dans les 100 premiers. Avant 1946, le fichier de l'Insee ne compte pas tous les bébés : ces années-là sont sous-estimées.</p>
 </section>
 <script src="../scripts/prenom.ts"></script>
 <style>
@@ -32,7 +32,7 @@ import { lien } from '../liens.ts'
   form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 0.9rem; }
   input { width: 14rem; }
   .resultat { margin-top: 1rem; font-size: 1.12rem; max-width: 44em; }
-  .resultat:empty { display: none; }
+  .resultat:empty { margin: 0; }
   figure { margin-top: 1.2rem; }
   .discret { margin-top: 0.9rem; max-width: 46em; }
 </style>

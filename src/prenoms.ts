@@ -8,8 +8,11 @@ export interface Prenoms {
   fin: number
   /** Nombre de prénoms retenus par an, pour les filles et pour les garçons. */
   rangs: number
-  noms: Record<string, { F?: Suite; M?: Suite }>
+  /** Sous l'écriture la plus donnée ; `autres` : les écritures réunies avec elle, comme Lea avec Léa. */
+  noms: Record<string, { F?: Suite; M?: Suite; autres?: string[] }>
 }
+
+export const ecrituresDe = ({ noms }: Prenoms) => Object.entries(noms).flatMap(([nom, { autres = [] }]) => [nom, ...autres])
 
 const SERIES = [['F', 'Filles'], ['M', 'Garçons']] as const
 
@@ -33,7 +36,7 @@ export function trouver({ debut, fin, noms }: Prenoms, saisie: string): PrenomTr
     const parAn = new Map(suite.flatMap(([depart, valeurs]) => valeurs.map((v, i) => [depart + i, v] as const)))
     return Array.from({ length: fin - debut + 1 }, (_, i) => ({ x: String(debut + i), y: parAn.get(debut + i) ?? null, serie }))
   })
-  return { nom, points }
+  return { nom: [nom, ...(noms[nom]!.autres ?? [])].join(' ou '), points }
 }
 
 /** L'année record de chaque série, et la dernière année où le prénom était classé. */

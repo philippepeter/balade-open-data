@@ -139,7 +139,8 @@ export async function telecharger(url: string, options: Options & { delai?: numb
       continue
     }
     if (reponse.ok) return reponse
-    derniere = new Error(`${reponse.status} pour ${url}`)
+    const motif = (await reponse.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200)
+    derniere = new Error(`${reponse.status} pour ${url}${motif && ` : ${motif}`}`)
     if (reponse.status === 429) attente = attenteDebit(reponse)
     else if (reponse.status < 500) break
   }

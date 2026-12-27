@@ -108,8 +108,16 @@ export function lireLignes(reponse: unknown, champs: string[], quoi: string): Li
   if (absent) throw new Error(`${quoi} : colonne ${absent} absente`)
   return lignes
 }
-/** « <5 », « NA » et « nd » cachent une valeur : la case est vide, pas nulle. */
-export const valeur = (l: Ligne, champ: string): Valeur => (typeof l[champ] === 'string' ? lireNombre(l[champ]) : chiffre(l[champ]))
+const MASQUES = new Set(['', '<5', 'NA', 'nd'])
+/** « <5 », « NA » et « nd » cachent une valeur : la case est vide, pas nulle. Tout autre texte doit être un nombre. */
+export function valeur(l: Ligne, champ: string): Valeur {
+  const v = l[champ]
+  if (typeof v !== 'string') return chiffre(v)
+  if (MASQUES.has(v.trim())) return null
+  const n = lireNombre(v)
+  if (n === null) throw new Error(`case ${champ} illisible : « ${v} »`)
+  return n
+}
 export function texte(l: Ligne, champ: string): string {
   const v = l[champ]
   if (v === null || v === undefined || v === '') throw new Error(`case ${champ} vide`)

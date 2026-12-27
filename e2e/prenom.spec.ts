@@ -10,7 +10,7 @@ test('chercher son prénom au clavier', async ({ page }) => {
   await champ.fill('lea')
   await champ.press('Enter')
   const resultat = page.locator('[data-prenom-resultat]')
-  await expect(resultat).toContainText(/Filles : Léa a connu son record en 2001/)
+  await expect(resultat).toContainText(/Filles : Léa ou Lea a connu son record en 2001/)
   await expect(page.locator('[data-prenom-toile] svg')).toBeVisible()
   await expect(page).toHaveURL(/#prenom=lea$/)
   await page.locator('[data-prenom] summary').click()

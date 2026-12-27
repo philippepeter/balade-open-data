@@ -3,7 +3,7 @@ import type { Point, Question } from '../../src/modele.ts'
 import type { Prenoms } from '../../src/prenoms.ts'
 import { melodi, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
-import { exigerDepartements, jeuInsee, nomDepartement, parPeriode, POPULATION } from '../organismes.ts'
+import { direProvisoire, exigerDepartements, jeuInsee, nomDepartement, parPeriode, POPULATION, provisoires } from '../organismes.ts'
 import { extremes, liste, maximum, minimum, pleins } from '../phrases.ts'
 import { telechargerPrenoms } from '../prenoms.ts'
 
@@ -70,12 +70,12 @@ export function construirePopulation(prenoms: Prenoms, naissances: Observation[]
       ...commun,
       id: 'population-prenoms',
       titre: 'Quels prénoms ont marqué chaque époque ?',
-      retenir: `Dans les ${avantF.x.toLowerCase()}, les prénoms les plus donnés étaient ${avantF.nom} (${nombre(avantF.y)} naissances) et ${avantM.nom} (${nombre(avantM.y)}). ${apresF.x}, ce sont ${apresF.nom} et ${apresM.nom} : ${liste([nombre(apresF.y), nombre(apresM.y)])} naissances.`,
+      retenir: `Dans les ${avantF.x.toLowerCase()}, les prénoms les plus donnés étaient ${avantF.nom} et ${avantM.nom}. ${apresF.x.replace(/^A/, 'Dans les a')}, ce sont ${apresF.nom} et ${apresM.nom} : ${liste([nombre(apresF.y), nombre(apresM.y)])} naissances.`,
       graphique: { type: 'barres', unite: '', mesure: 'Naissances avec le prénom le plus donné', axeX: 'Décennie', decimales: 0 },
       points: vedettes,
       source: jeuInsee('DS_PRENOM', 'fichier des prénoms'),
       periode: { debut: String(prenoms.debut), fin: String(prenoms.fin) },
-      limite: `Bébés nés en France, premier prénom seulement. La dernière décennie s'arrête en ${prenoms.fin}. Deux écritures, comme Léa et Lea, comptent pour deux prénoms.`,
+      limite: `Bébés nés en France, premier prénom seulement. La dernière décennie s'arrête en ${prenoms.fin}. Les écritures avec et sans accent, comme Léa et Lea, sont réunies. Avant 1946, le fichier ne compte pas tous les bébés : les premières barres sont trop courtes.`,
     },
     {
       ...commun,
@@ -87,7 +87,7 @@ export function construirePopulation(prenoms: Prenoms, naissances: Observation[]
       source: jeuInsee('DS_NAISSANCES_FECONDITE_SERIES', 'naissances et fécondité'),
       autreSource: jeuInsee('DS_DECES_MORTALITE_SERIES', 'décès et mortalité'),
       periode: { debut: nes[0]!.x, fin: ne.x },
-      limite: "Mayotte est comptée depuis 2014. La population peut augmenter même quand il y a plus de décès, si plus de gens arrivent en France qu'il n'en part.",
+      limite: `Mayotte est comptée depuis 2014. La population peut augmenter même quand il y a plus de décès, si plus de gens arrivent en France qu'il n'en part.${direProvisoire(provisoires([...naissances, ...deces]))}`,
     },
     {
       ...commun,
@@ -98,7 +98,7 @@ export function construirePopulation(prenoms: Prenoms, naissances: Observation[]
       points: extremes(departements, COUPURE),
       source: POPULATION,
       periode: { debut, fin },
-      limite: `Les ${COUPURE} plus fortes évolutions et les ${COUPURE} plus faibles. Elles tiennent compte des naissances, des décès et des déménagements. Les chiffres les plus récents sont provisoires.`,
+      limite: `Les ${COUPURE} plus fortes évolutions et les ${COUPURE} plus faibles. Elles tiennent compte des naissances, des décès et des déménagements. « Stagné » : moins de 0,05 % d'écart par an.${evolutions.some((o) => o.dims.REF_PERIOD === periode && o.dims.OBS_STATUS_FR === 'PROV') ? ` La population de ${fin} est provisoire.` : ''}`,
     },
     {
       ...commun,
@@ -109,7 +109,7 @@ export function construirePopulation(prenoms: Prenoms, naissances: Observation[]
       points: ages,
       source: jeuInsee('DS_NAISSANCES_FECONDITE_SERIES', 'naissances et fécondité'),
       periode: { debut: premier.x, fin: dernier.x },
-      limite: "Toutes les naissances comptent, pas seulement la première : l'âge était élevé autrefois parce que les familles étaient plus nombreuses. France métropolitaine.",
+      limite: `Toutes les naissances comptent, pas seulement la première : l'âge était élevé autrefois parce que les familles étaient plus nombreuses. France métropolitaine.${direProvisoire(provisoires(meres))}`,
     },
   ]
 }

@@ -6,6 +6,9 @@ const TOUS_REGIMES = '0000'
 /** Droits acquis en travaillant, sans la pension de réversion. */
 const DROIT_DIRECT = 'ddir'
 
+/** Ceux qui vivent à l'étranger ont souvent eu une courte carrière en France : la Drees les met à part. */
+const RESIDENTS = 'France'
+
 export interface Retraite {
   annee: string
   /** Pension brute moyenne par mois, en euros de l'année. */
@@ -19,7 +22,7 @@ export function lireRetraites(classeur: Buffer): Retraite[] {
   const feuille = tableur.read(classeur, { type: 'buffer', sheets: [FEUILLE] }).Sheets[FEUILLE]
   if (!feuille) throw new Error(`retraites : feuille ${FEUILLE} absente`)
   const lignes = tableur.utils.sheet_to_json<LigneRetraite>(feuille).filter((l) =>
-    String(l.CC).padStart(4, '0') === TOUS_REGIMES && l.Champ === DROIT_DIRECT && l.Resid === 'Ensemble' && l.Liq === 'Ensemble' && l['PlusRécent'] === true)
+    String(l.CC).padStart(4, '0') === TOUS_REGIMES && l.Champ === DROIT_DIRECT && l.Resid === RESIDENTS && l.Liq === 'Ensemble' && l['PlusRécent'] === true)
   const lire = (annee: string, sexe: string) => {
     const trouvees = lignes.filter((l) => String(l['Année']) === annee && l.Sexe === sexe)
     const montant = trouvees[0]?.m1

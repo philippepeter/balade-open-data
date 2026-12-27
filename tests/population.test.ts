@@ -26,7 +26,9 @@ test('un prénom de fille et un de garçon par décennie', () => {
   expect(q.points.slice(-2).map((p) => [p.x, p.nom])).toEqual([['Depuis 2020', 'Louise'], ['Depuis 2020', 'Gabriel']])
   expect(q.points.map((p) => p.nom)).toContain('Léa')
   expect(lisible(q.retenir)).toContain('Marie')
-  expect(lisible(q.retenir)).toContain('490 380')
+  // Le fichier est incomplet avant 1946 : le nombre des années 1900 n'est pas cité comme un total.
+  expect(lisible(q.retenir)).not.toContain('490 380')
+  expect(q.limite).toContain('1946')
   expect(lisible(q.retenir)).toContain('Louise et Gabriel')
 })
 
@@ -35,6 +37,9 @@ test('les décès dépassent les naissances', () => {
   expect(q.points).toHaveLength(138)
   expect(q.points.slice(-2).map((p) => p.y).sort()).toEqual([643905, 647818])
   expect(lisible(q.retenir)).toContain('3 913 décès de plus que de naissances')
+  expect(q.limite).not.toContain('provisoire')
+  const provisoire = deces.map((o) => (annee(o) === 2025 ? { ...o, dims: { ...o.dims, OBS_STATUS_FR: 'PROV' } } : o))
+  expect(question('population-naissances', naissances, provisoire).limite).toContain('Chiffres de 2025 provisoires.')
   expect(q.retenir).toContain("C'est la première fois depuis le début de la série, en 1957.")
 })
 test('la phrase des naissances suit les chiffres', () => {
@@ -66,4 +71,5 @@ test('l’âge des mères', () => {
   expect(q.points[0]).toEqual({ x: '1901', y: 29.4 })
   expect(q.points.at(-1)).toEqual({ x: '2025', y: 31.3 })
   expect(lisible(q.retenir)).toContain('26,5 ans en 1977')
+  expect(q.limite).toContain('Chiffres de 2023, 2024 et 2025 provisoires.')
 })

@@ -1,5 +1,5 @@
 import type { Point, Question } from '../modele.ts'
-import { raconter, trouver, type Prenoms } from '../prenoms.ts'
+import { ecrituresDe, raconter, trouver, type Prenoms } from '../prenoms.ts'
 import { seriesDe } from '../reperes.ts'
 import { lignesTableau } from './tableau.ts'
 import { animer, dessiner } from './trace.ts'
@@ -23,7 +23,7 @@ function preparer(zone: HTMLElement) {
     liste ??= fetch(zone.dataset.prenom!).then(async (r) => {
       if (!r.ok) throw new Error(String(r.status))
       const prenoms = (await r.json()) as Prenoms
-      zone.querySelector('datalist')!.replaceChildren(...Object.keys(prenoms.noms).map((nom) => new Option(nom, nom)))
+      zone.querySelector('datalist')!.replaceChildren(...ecrituresDe(prenoms).map((nom) => new Option(nom, nom)))
       return prenoms
     })
     liste.catch(() => (liste = undefined))

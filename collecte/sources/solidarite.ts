@@ -64,7 +64,7 @@ export function construireSolidarite(pauvrete: Observation[], niveaux: Observati
   const rapports = aises.map((a, i) => a.y / modestes[i]!.y)
   const [r0, r1] = [rapports[0]!, rapports.at(-1)!]
   const [m1, a0, a1] = [modestes.at(-1)!, aises[0]!, aises.at(-1)!]
-  const comparaison = { stable: `presque le même écart qu'en ${a0.x}`, hausse: `plus grand qu'en ${a0.x}`, baisse: `plus petit qu'en ${a0.x}` }[evolution(r0, r1)]
+  const comparaison = { stable: `presque le même écart qu'en ${a0.x}`, hausse: `plus grand qu'en ${a0.x}`, baisse: `plus petit qu'en ${a0.x}` }[evolution(arrondir(r0, 1), arrondir(r1, 1))]
 
   const recentes = choisir(privations, { GEO: FRANCE, AGE: 'Y_GE16' })
   const anneePrivations = derniereAnnee(recentes, 'privations')
@@ -91,7 +91,7 @@ export function construireSolidarite(pauvrete: Observation[], niveaux: Observati
     if (oui + non < FICHES_MIN) throw new Error(`lieux accessibles : ${oui + non} fiches pour ${cle}`)
     return { x, y: arrondir((100 * oui) / (oui + non), 1), fiches: oui + non }
   }).sort((a, b) => b.y - a.y)
-  const fiches = [...entrees.values()].reduce((s, e) => s + e.oui + e.non, 0)
+  const fiches = lieux.reduce((s, l) => s + l.fiches, 0)
   const [facile, difficiles] = [lieux[0]!, lieux.slice(-2).reverse()]
 
   return [
@@ -99,18 +99,18 @@ export function construireSolidarite(pauvrete: Observation[], niveaux: Observati
       ...commun,
       id: 'solidarite-pauvrete',
       titre: 'Où vit-on avec le moins ?',
-      retenir: `En ${anneePauvrete}, la part de personnes pauvres va de ${nombre(bas.y, '%', 1)} (${bas.x}) à ${nombre(haut.y, '%', 1)} (${haut.x}).`,
+      retenir: `En ${anneePauvrete}, parmi les ${taux.length} départements mesurés, la part de personnes pauvres va de ${nombre(bas.y, '%', 1)} (${bas.x}) à ${nombre(haut.y, '%', 1)} (${haut.x}).`,
       graphique: { type: 'barres', unite: '%', mesure: 'Personnes sous le seuil de pauvreté', axeX: 'Département', coupure: COUPURE, decimales: 1 },
       points: extremes(taux, COUPURE),
       source: jeuInsee('DS_FILOSOFI_CC', 'revenus localisés'),
       periode: { debut: anneePauvrete, fin: anneePauvrete },
-      limite: `Une personne est dite pauvre quand elle vit avec moins de 60 % du niveau de vie médian, celui qui partage la population en deux moitiés. Le coût de la vie, différent d'un lieu à l'autre, n'est pas pris en compte.${absents.length ? ` ${liste(absents)} ne sont pas dans cette source.` : ''}`,
+      limite: `Une personne est dite pauvre quand elle vit avec moins de 60 % du niveau de vie médian, celui qui partage la population en deux moitiés. Le coût de la vie, différent d'un lieu à l'autre, n'est pas pris en compte.${absents.length ? ` Absents de cette source : ${liste(absents)}, où la pauvreté est souvent plus forte.` : ''}`,
     },
     {
       ...commun,
       id: 'solidarite-ecart',
       titre: "L'écart se creuse-t-il entre les plus modestes et les plus aisés ?",
-      retenir: `En ${a1.x}, une personne sur dix vit avec moins de ${nombre(m1.y, '€')} par an, et une sur dix avec plus de ${nombre(a1.y, '€')}, soit ${nombre(r1, 'fois', 1)} plus. C'est ${comparaison} (${nombre(r0, 'fois', 1)}), hausse des prix déduite.`,
+      retenir: `En ${a1.x}, une personne sur dix vit avec moins de ${nombre(m1.y, '€')} par an, et une sur dix avec plus de ${nombre(a1.y, '€')}, soit ${nombre(r1, 'fois', 1)} plus. C'est ${comparaison} (${nombre(r0, 'fois', 1)}).`,
       graphique: { type: 'courbe', unite: '€', mesure: 'Niveau de vie par an', axeX: 'Année' },
       points: aises.flatMap((a, i) => [{ ...a, serie: 'Une personne sur dix a plus' }, { ...modestes[i]!, serie: 'Une personne sur dix a moins' }]),
       source: jeuInsee('DS_ERFS_RETROPOLE', 'enquête sur les revenus fiscaux et sociaux'),
@@ -132,13 +132,13 @@ export function construireSolidarite(pauvrete: Observation[], niveaux: Observati
       ...commun,
       id: 'solidarite-retraites',
       titre: 'Femmes et hommes ont-ils la même retraite ?',
-      retenir: `Fin ${fin.annee}, la retraite moyenne des femmes est de ${nombre(fin.femmes, '€')} par mois, ${enMots(ecart(fin))} que celle des hommes (${nombre(fin.hommes, '€')}). En ${retraites[0]!.annee}, c'était ${enMots(ecart(retraites[0]!))}.`,
+      retenir: `Fin ${fin.annee}, la retraite brute moyenne des femmes est de ${nombre(fin.femmes, '€')} par mois, ${enMots(ecart(fin))} que celle des hommes (${nombre(fin.hommes, '€')}). En ${retraites[0]!.annee}, c'était ${enMots(ecart(retraites[0]!))}.`,
       graphique: { type: 'courbe', unite: '€', mesure: 'Retraite brute moyenne par mois', axeX: 'Année' },
       points: pensions,
       source: jeuDrees('donnes_eacr', 'enquête annuelle auprès des caisses de retraite'),
       autreSource: jeuInsee('DS_COEFF_EURO_FRANC', "pouvoir d'achat de l'euro et du franc"),
       periode: { debut: retraites[0]!.annee, fin: fin.annee },
-      limite: `Retraite de base et complémentaire tirée de son propre travail, avant impôts, en euros de ${fin.annee}. La pension de réversion, que touchent surtout des veuves, n'est pas comptée. Salaires plus bas, temps partiel et carrières plus courtes pèsent sur la retraite des femmes.`,
+      limite: `Retraités vivant en France. Retraite de base et complémentaire tirée de son propre travail, avant prélèvements sociaux et impôts, en euros de ${fin.annee}. La pension de réversion, que touchent surtout des veuves, et la majoration pour trois enfants ne sont pas comptées. Salaires plus bas, temps partiel et carrières plus courtes pèsent sur la retraite des femmes.`,
     },
     {
       ...commun,

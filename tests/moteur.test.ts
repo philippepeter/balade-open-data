@@ -155,6 +155,10 @@ describe('telecharger', () => {
     await telecharger('https://example.org', { fetch: f, pause: 0 })
     expect(new Headers(f.mock.calls[0]![1]?.headers).get('user-agent')).toBe('balade-open-data/1.0')
   })
+  test('le motif d’un refus est cité : colonne renommée…', async () => {
+    const f = vi.fn<typeof fetch>().mockResolvedValue(new Response('{"message": "Unknown field: p_tfav"}', { status: 400 }))
+    await expect(telecharger('https://example.org', { fetch: f, pause: 0 })).rejects.toThrow('Unknown field: p_tfav')
+  })
   test("n'insiste pas après une erreur 404", async () => {
     const f = vi.fn<typeof fetch>().mockResolvedValue(new Response('', { status: 404 }))
     await expect(telecharger('https://example.org', { fetch: f, pause: 0 })).rejects.toThrow('404')

@@ -3,7 +3,8 @@ import type { Question } from '../../src/modele.ts'
 import { LICENCE_ETAT } from '../drees.ts'
 import { ministere, texte, valeur, type Ligne } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
-import { arrondir, evolution, liste, maximum } from '../phrases.ts'
+import { direProvisoire } from '../organismes.ts'
+import { arrondir, evolution, maximum } from '../phrases.ts'
 
 const HOTE = 'data.education.gouv.fr'
 const REUSSITE = 'fr-en-reussite-au-baccalaureat-origine-sociale'
@@ -45,7 +46,7 @@ export function construireEducation(reussite: Ligne[], generation: Ligne[], coll
   const jeunes = pourcentages([...large, ...generation.filter((l) => l.perimetre_geo === ETROIT && texte(l, 'annee') < depuisLarge)], 'pourcentage_de_bacheliers_dans_une_generation')
   if (jeunes.length < 2 || new Set(jeunes.map((p) => p.x)).size !== jeunes.length) throw new Error('bacheliers dans une génération : années en double ou absentes')
   const [g0, g1] = [jeunes[0]!, jeunes.at(-1)!]
-  const provisoires = parAnnee(large.filter((l) => /provisoire/i.test(texte(l, 'caracteristique'))).map((l) => ({ x: texte(l, 'annee'), y: 0 }))).map((p) => p.x)
+  const provisoires = large.filter((l) => /provisoire/i.test(texte(l, 'caracteristique'))).map((l) => texte(l, 'annee'))
 
   const session = reussite.filter((l) => l.annee === dernier.x)
   const partGenerale = (origine: string) => {
@@ -83,7 +84,7 @@ export function construireEducation(reussite: Ligne[], generation: Ligne[], coll
       points: jeunes,
       source: source(GENERATION, 'proportion de bacheliers dans une génération'),
       periode: { debut: g0.x, fin: g1.x },
-      limite: `Part de tous les jeunes d'une même génération, pas seulement des candidats. Les départements d'outre-mer sont comptés à partir de ${depuisLarge}, sauf Mayotte.${provisoires.length ? ` Chiffres de ${liste(provisoires)} provisoires.` : ''}`,
+      limite: `Part de tous les jeunes d'une même génération, pas seulement des candidats. Les départements d'outre-mer sont comptés à partir de ${depuisLarge}, sauf Mayotte.${direProvisoire(provisoires)}`,
     },
     {
       ...commun,

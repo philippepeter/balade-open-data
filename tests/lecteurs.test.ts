@@ -85,3 +85,9 @@ test('une case de texte vide est refusée', () => {
   expect(texte({ a: 2025 }, 'a')).toBe('2025')
   expect(() => texte({ a: null }, 'a')).toThrow('case a vide')
 })
+
+test('une case illisible arrête la collecte, une case masquée est vide', () => {
+  for (const masque of ['<5', 'NA', 'nd', '', null]) expect(valeur({ n: masque }, 'n')).toBeNull()
+  expect(valeur({ n: '19.8' }, 'n')).toBe(19.8)
+  for (const v of ['37 029', '37,5', 'abc']) expect(() => valeur({ n: v }, 'n')).toThrow('case n illisible')
+})

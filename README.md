@@ -3,7 +3,7 @@
 Un site pour se promener dans les données publiques : la France par thème, et environ 200 pays à comparer.
 
 - **Quinze thèmes ouverts** : vivre et apprendre (population, santé, revenus et solidarité, logement, éducation, enseignement supérieur), l'économie (croissance, prix, emploi, entreprises, épargne, argent public, commerce extérieur), énergie et climat. 14 autres sont prévus.
-- **Votre prénom** : combien de bébés l'ont reçu chaque année depuis 1900. La recherche se fait dans le navigateur, rien n'est envoyé.
+- **Votre prénom** : combien de bébés l'ont reçu chaque année depuis 1900, quand il est dans les 100 premiers. La recherche se fait dans le navigateur, rien n'est envoyé.
 - **Comparateur** : 19 indicateurs, jusqu'à 6 pays, en courbes, classement, carte ou globe 3D.
 - **Sans serveur ni clé d'API** : une collecte nocturne écrit des fichiers JSON, le site est statique.
 

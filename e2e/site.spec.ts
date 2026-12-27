@@ -90,7 +90,7 @@ test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
   await expect(vivre.getByRole('link')).toHaveCount(6)
   // Le chiffre d'une carte répond à la question posée au-dessus.
   await expect(vivre.locator('li').filter({ hasText: 'Combien de jeunes ont le bac' })).toContainText("d'une génération a le bac")
-  await expect(vivre.locator('li').filter({ hasText: 'la même retraite' })).toContainText('de retraite moyenne pour les femmes')
+  await expect(vivre.locator('li').filter({ hasText: 'la même retraite' })).toContainText('de retraite brute moyenne pour les femmes')
   await sansDebordement(page)
   await ouverts.getByRole('link', { name: /Croissance/ }).click()
   const suites = page.locator('main').getByRole('link', { name: /^(Entreprises|Commerce extérieur)$/ })

@@ -126,7 +126,7 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
     const [femmes, hommes] = [dernier(retraites, 'Femmes'), dernier(retraites, 'Hommes')]
     const modestes = dernier(ecart, 'Une personne sur dix a moins')
     return [
-      { valeur: nombre(femmes.y, '€'), nom: `de retraite moyenne pour les femmes, ${nombre(hommes.y, '€')} pour les hommes`, detail: `en ${femmes.x}` },
+      { valeur: nombre(femmes.y, '€'), nom: `de retraite brute moyenne pour les femmes, ${nombre(hommes.y, '€')} pour les hommes`, detail: `en ${femmes.x}` },
       { valeur: nombre(modestes.y, '€'), nom: 'par an : une personne sur dix vit avec moins', detail: `en ${modestes.x}` },
       { valeur: nombre(premier(pauvrete).y, '%', 1), nom: `de personnes pauvres, département de ${premier(pauvrete).x}`, detail: `en ${pauvrete.periode.fin}` },
     ]

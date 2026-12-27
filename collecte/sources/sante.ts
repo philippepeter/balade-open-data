@@ -5,18 +5,18 @@ import { jeuDrees, LICENCE_ETAT, pieceJointe } from '../drees.ts'
 import { melodi, type Observation } from '../lecteurs.ts'
 import { telechargerMedicaments, type Medicament } from '../medicaments.ts'
 import type { Collecteur } from '../moteur.ts'
-import { choisir, derniereAnnee, exigerDepartements, jeuInsee, nomDepartement, parPeriode, POPULATION } from '../organismes.ts'
+import { choisir, derniereAnnee, direProvisoire, exigerDepartements, jeuInsee, nomDepartement, parPeriode, POPULATION, provisoires } from '../organismes.ts'
 import { arrondir, extremes, liste, maximum, minimum } from '../phrases.ts'
 
 const COUPURE = 5
 const FAMILLES = 10
 
 const NOMS_MEDICAMENTS: Record<string, string> = {
-  A02: "Acidité de l'estomac", A10: 'Diabète', A16: 'Maladies digestives', B01: 'Caillots de sang', B02: 'Hémophilie et saignements', B03: 'Anémie',
+  A02: "Acidité de l'estomac", A10: 'Diabète', A16: 'Maladies métaboliques rares', B01: 'Caillots de sang', B02: 'Hémophilie et saignements', B03: 'Anémie',
   C07: 'Bêtabloquants', C08: 'Tension artérielle', C09: 'Tension et cœur', C10: 'Cholestérol', D11: 'Eczéma et peau',
   G03: 'Hormones sexuelles', H01: 'Hormones de croissance', J01: 'Antibiotiques', J05: 'Antiviraux (VIH, hépatites…)', J07: 'Vaccins',
   L01: 'Cancers', L02: 'Hormones contre le cancer', L03: "Stimulants de l'immunité", L04: 'Maladies auto-immunes', M05: 'Os', N02: 'Douleur', N03: 'Épilepsie',
-  N04: 'Parkinson', N05: 'Anxiété et psychoses', N06: 'Dépression', N07: 'Autres maladies nerveuses', R03: 'Asthme et bronchite',
+  N04: 'Parkinson', N05: 'Anxiété et psychoses', N06: 'Dépression', N07: 'Système nerveux (autres)', R03: 'Asthme et bronchite',
   R07: 'Mucoviscidose et respiration', S01: 'Yeux',
 }
 
@@ -122,7 +122,7 @@ export function construireSante(esperance: Observation[], medecins: Observation[
       points: femmes.flatMap((p, i) => [{ ...p, serie: 'Femmes' }, { ...hommes[i]!, serie: 'Hommes' }]),
       source: jeuInsee('DS_DECES_MORTALITE_SERIES', 'décès et mortalité'),
       periode: { debut: f0.x, fin: f1.x },
-      limite: "Âge moyen qu'atteindrait un bébé si les risques de mourir à chaque âge restaient ceux de l'année. France métropolitaine.",
+      limite: `Âge moyen qu'atteindrait un bébé si les risques de mourir à chaque âge restaient ceux de l'année. France métropolitaine.${direProvisoire(provisoires(esperance))}`,
     },
     {
       ...commun,
@@ -134,7 +134,7 @@ export function construireSante(esperance: Observation[], medecins: Observation[
       source: jeuInsee('DS_BPE', 'base permanente des équipements'),
       autreSource: POPULATION,
       periode: { debut: annee, fin: annee },
-      limite: `Les ${COUPURE} départements les mieux pourvus et les ${COUPURE} moins bien pourvus. Généralistes installés en ville : ce chiffre ne dit ni s'ils prennent de nouveaux patients, ni combien d'heures ils travaillent.`,
+      limite: `Les ${COUPURE} départements les mieux pourvus et les ${COUPURE} moins bien pourvus. Ce chiffre ne dit ni si ces médecins prennent de nouveaux patients, ni combien d'heures ils travaillent.${provisoires(choisir(population, { TIME_PERIOD: annee })).length ? ` La population de ${annee} est provisoire.` : ''}`,
     },
     {
       ...commun,
@@ -145,13 +145,13 @@ export function construireSante(esperance: Observation[], medecins: Observation[
       points: familles,
       source: { nom: 'Assurance maladie, Open Medic', url: 'https://www.data.gouv.fr/datasets/566e964188ee3875beaf0bf5', licence: LICENCE_ETAT },
       periode: { debut: String(anneeMedicaments), fin: String(anneeMedicaments) },
-      limite: "Médicaments remboursés et délivrés en pharmacie de ville, pas ceux donnés à l'hôpital. Les honoraires versés aux pharmaciens pour chaque boîte ne sont pas comptés. Le montant dépend du prix autant que du nombre de malades.",
+      limite: "Médicaments remboursés et délivrés en pharmacie de ville, pas ceux donnés à l'hôpital. Les laboratoires reversent ensuite des remises à l'Assurance maladie, qui ne sont pas déduites ici. Les honoraires des pharmaciens ne sont pas comptés. Le montant dépend du prix autant que du nombre de malades.",
     },
     {
       ...commun,
       id: 'sante-deces',
       titre: 'De quoi meurt-on en France ?',
-      retenir: `En ${deces.annee}, ${nombre(deces.total)} personnes sont mortes en France. Les deux premières causes : « ${une.x} » (${nombre(une.y, '%', 1)} des décès) et « ${deux.x} » (${nombre(deux.y, '%', 1)}).`,
+      retenir: `En ${deces.annee}, ${nombre(deces.total)} personnes résidant en France sont mortes. Les deux premières causes : « ${une.x} » (${nombre(une.y, '%', 1)} des décès) et « ${deux.x} » (${nombre(deux.y, '%', 1)}).`,
       graphique: { type: 'barres', unite: '%', axeX: 'Cause', decimales: 1 },
       points: deces.groupes,
       source: jeuDrees('causes-de-deces', 'causes de décès'),
