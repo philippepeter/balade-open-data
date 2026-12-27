@@ -68,7 +68,10 @@ export function construireElections({ scrutins, listes, maires, mois, femmes, pa
   const departements = parDepartement(derniere)
   const [haut, bas] = [maximum(departements), minimum(departements)]
 
-  const blancs = scrutinsDe(scrutins, 'pres', 2).map(({ annee, france: f }) => ({ x: annee, y: (100 * ((f.blancs ?? 0) + f.nuls)) / f.votants, france: f }))
+  const secondsTours = scrutinsDe(scrutins, 'pres', 2)
+  const partiel = secondsTours.find((s) => s.blancsPartiels)
+  if (partiel) throw new Error(`élections : votes blancs incomplets au second tour de ${partiel.annee}`)
+  const blancs = secondsTours.map(({ annee, france: f }) => ({ x: annee, y: (100 * ((f.blancs ?? 0) + f.nuls)) / f.votants, france: f }))
   if (blancs.length < 2) throw new Error('élections : seconds tours de la présidentielle absents')
   const [blancsFin, blancsRecord] = [blancs.at(-1)!, maximum(blancs)]
   const { blancs: seuls, nuls, votants } = blancsFin.france
@@ -140,7 +143,7 @@ export function construireElections({ scrutins, listes, maires, mois, femmes, pa
       points: parListes.map((p) => ({ x: p.x, y: arrondir(p.y, 1) })),
       source: VOTES,
       periode: { debut: listes.annee, fin: listes.annee },
-      limite: "Communes des 101 départements qui avaient au moins une liste. Depuis 2026, on vote partout pour des listes complètes. Dans les communes de moins de 1 000 habitants, on votait avant pour des personnes : comparer avec 2020 n'aurait pas de sens.",
+      limite: "Communes des 101 départements qui avaient au moins une liste. Depuis 2026, on vote partout pour des listes. Dans les communes de moins de 1 000 habitants, on votait avant pour des personnes : comparer avec 2020 n'aurait pas de sens.",
     },
     {
       ...commun,

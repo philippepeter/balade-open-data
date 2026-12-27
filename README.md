@@ -55,6 +55,6 @@ L'économie vient de l'Insee (API Melodi et BDM), d'Eurostat, de la BCE et de la
 
 Les accidents de la route viennent du ministère de l'Intérieur, le covoiturage du Registre de preuve de covoiturage, les vols de l'Aviation civile ; la fibre et le réseau mobile de l'Arcep ; les friches du Cerema. Le classeur de l'enquête mobile se cherche dans un dossier de l'Arcep : s'il change de forme, la collecte échoue en nommant la mesure absente.
 
-Les élections viennent du ministère de l'Intérieur, par les fichiers réunis sur data.gouv.fr, et les élus du Répertoire national. Le site ne montre ni nom, ni parti, ni score : ces colonnes ne sont jamais lues. Les prisons viennent du ministère de la Justice. Les chiffres de la délinquance sont ceux que la police et la gendarmerie enregistrent, pas tous les faits commis.
+Les élections viennent du ministère de l'Intérieur, par les fichiers réunis sur data.gouv.fr, et les élus du Répertoire national. Le site ne montre ni nom, ni parti, ni score, et n'en garde aucun dans ses données. Les prisons viennent du ministère de la Justice. Les chiffres de la délinquance sont ceux que la police et la gendarmerie enregistrent, pas tous les faits commis.
 
 Chaque source garde sa licence, affichée sous chaque graphique et sur la page « Sources ». Les données de dette du FMI ne sont pas réutilisables à des fins commerciales sans son accord.

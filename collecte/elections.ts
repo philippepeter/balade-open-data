@@ -17,6 +17,8 @@ export interface Scrutin {
   annee: string
   tour: 1 | 2
   france: Bureaux
+  /** Des bureaux comptent les blancs à part, d'autres non : le total des blancs serait faux. */
+  blancsPartiels: boolean
   communes: Map<string, Bureaux & { nom: string }>
 }
 export interface Duel {
@@ -61,11 +63,12 @@ export async function compterVotes(lignes: AsyncIterable<Record<string, string>>
     if (id !== courante) {
       courante = id
       const [, annee, type, tour] = SUIVIES.exec(id) ?? []
-      scrutin = type ? (scrutins.get(id) ?? { type, annee: annee!, tour: Number(tour) as 1 | 2, france: vide(), communes: new Map() }) : undefined
+      scrutin = type ? (scrutins.get(id) ?? { type, annee: annee!, tour: Number(tour) as 1 | 2, france: vide(), blancsPartiels: false, communes: new Map() }) : undefined
       if (scrutin) scrutins.set(id, scrutin)
     }
     if (!scrutin) continue
     const bureau = { inscrits: entier(l, 'inscrits'), votants: entier(l, 'votants'), blancs: l.blancs === '' ? null : entier(l, 'blancs'), nuls: entier(l, 'nuls') }
+    if (scrutin.communes.size && (scrutin.france.blancs === null) !== (bureau.blancs === null)) scrutin.blancsPartiels = true
     ajouter(scrutin.france, bureau)
     let commune = scrutin.communes.get(l.code_commune!)
     if (!commune) scrutin.communes.set(l.code_commune!, (commune = { nom: l.libelle_commune!, ...vide() }))

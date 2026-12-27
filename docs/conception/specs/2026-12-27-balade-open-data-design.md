@@ -76,7 +76,7 @@ Inventaire du 27/12/2026 sur data.gouv.fr (78 320 jeux, 1 655 API) : les 200 jeu
 |  | Territoires et urbanisme (outre-mer) | Où construit-on ? Quelles friches attendent une nouvelle vie ? | API Géo, Insee, SDES, Eurostat, Cartofriches (Cerema) |
 | **La vie publique** | Élections et politique (Parlement, élus) | Vote-t-on moins qu'avant ? Où vote-t-on le plus ? | Ministère de l'Intérieur (résultats réunis sur data.gouv.fr, Répertoire national des élus), Commission des comptes de campagne |
 |  | Justice et droit | Les prisons sont-elles pleines ? Pourquoi est-on en prison ? | Ministère de la Justice, Eurostat. Le nombre de lois (LEGI) est reporté : son hébergement n'est pas ouvert à la collecte |
-|  | Sécurité, secours et défense | Quels délits augmentent ? Pourquoi appelle-t-on les pompiers ? | Ministère de l'Intérieur, Ministère des Armées, Eurostat |
+|  | Sécurité, secours et défense | Quelles infractions augmentent ? Pourquoi appelle-t-on les pompiers ? | Ministère de l'Intérieur, Ministère des Armées, Eurostat |
 | **Sortir et découvrir** | Culture, médias et patrimoine | Où sont les monuments historiques ? Que regarde-t-on à la télévision ? | Ministère de la Culture, CNC |
 |  | Sport et associations | Quels sports pratique-t-on, et où ? Combien d'associations naissent chaque année ? | Ministère des Sports, INJEP, JOAFE |
 |  | Tourisme et loisirs | Que visite-t-on près de chez soi ? Où sont les lieux touristiques ? | DATAtourisme |
@@ -112,7 +112,7 @@ Le visiteur choisit un indicateur, puis jusqu'à 6 pays. La France est préséle
 | Société | Inégalités (indice de Gini), dépenses d'éducation, femmes au Parlement, recherche, homicides, dépenses militaires |
 | Planète et numérique | CO₂ par habitant, part des renouvelables, forêts, CO₂ de l'électricité (Our World in Data), accès à internet |
 
-18 viennent de la Banque mondiale. Couverture mesurée depuis 2020 : de 110 pays (recherche) à 217 (population), et 116 pour les inégalités. Écartés : la dette vue par la Banque mondiale (rien pour la France) et les arrivées de touristes (rien après 2020 pour la France).
+19 viennent de la Banque mondiale. Couverture mesurée depuis 2020 : de 110 pays (recherche) à 217 (population), et 116 pour les inégalités. Écartés : la dette vue par la Banque mondiale (rien pour la France) et les arrivées de touristes (rien après 2020 pour la France).
 
 ## Sources internationales
 

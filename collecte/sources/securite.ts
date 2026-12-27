@@ -7,7 +7,7 @@ import { eurostat, lireLignes, texte, type Observation } from '../lecteurs.ts'
 import { telecharger, type Collecteur } from '../moteur.ts'
 import { choisir, direProvisoire, exigerDepartements, jeuEurostat, nomDepartement, palmares, parPeriode } from '../organismes.ts'
 import { arrondir, direEcart, evolution, extremes, liste, maximum, minimum } from '../phrases.ts'
-import { compterIncendies, compterInterventions, type Incendies, type Interventions } from '../pompiers.ts'
+import { compterIncendies, dernieresInterventions, reperer, type Incendies, type Interventions } from '../pompiers.ts'
 
 const COUPURE = 5
 const [DELINQUANCE, POMPIERS, FEMMES] = ['621df2954fa5a3b5a023e23c', '53699736a3a729239d204c29', '5369953da3a729239d20467c']
@@ -68,6 +68,8 @@ function feminisation(feuille: Tableau, categorie: string): { x: string; y: numb
   const annees = feuille.find((l) => l.filter((v) => typeof v === 'number' && v > 1990 && v < 2100).length > 5)
   const ligne = feuille.find((l) => l[0] === categorie)
   if (!annees || !ligne) throw new Error(`militaires : « ${categorie} » absent`)
+  const illisible = ligne.find((v, i) => typeof annees[i] === 'number' && typeof v === 'string' && v.trim() !== '')
+  if (illisible !== undefined) throw new Error(`militaires : valeur illisible « ${String(illisible)} » (${categorie})`)
   const points = annees.flatMap((a, i) => (typeof a === 'number' && typeof ligne[i] === 'number' ? [{ x: String(a), y: 100 * ligne[i] }] : []))
   if (points.length < 2) throw new Error(`militaires : « ${categorie} » sans valeur`)
   return points
@@ -80,6 +82,17 @@ const pointesIsolees = <T extends { y: number }>(points: T[]): T[] =>
     const [avant, apres] = [points[i - 1], points[i + 1]]
     return avant && apres && Math.abs(avant.y - apres.y) < 1 && Math.min(Math.abs(p.y - avant.y), Math.abs(p.y - apres.y)) > SAUT
   })
+
+/** « 2008 à 2010, 2013 » */
+function direAnnees(annees: string[]): string {
+  const suites: string[][] = []
+  for (const a of annees) {
+    const suite = suites.at(-1)
+    if (suite && Number(a) === Number(suite.at(-1)) + 1) suite.push(a)
+    else suites.push([a])
+  }
+  return suites.map((s) => (s.length > 1 ? `${s[0]} à ${s.at(-1)}` : s[0])).join(', ')
+}
 
 export function construireSecurite({ delinquance, homicides, quartier, interventions, incendies, defense, militaires }: SourcesSecurite): Question[] {
   const commun = { theme: 'securite' as const }
@@ -120,7 +133,7 @@ export function construireSecurite({ delinquance, homicides, quartier, intervent
   const [feuxDebut, feuxFin] = [feux[0], feux.at(-1)]
   if (!feuxDebut || !feuxFin || feuxDebut === feuxFin) throw new Error('pompiers : une seule année')
   const record = feux.reduce((a, b) => (b.incendies > a.incendies ? b : a))
-  const manques = feux.filter((f) => f.absents.length).map((f) => `${liste(f.absents)} (${f.annee})`)
+  const manques = [...new Set(feux.flatMap((f) => f.absents))].map((nom) => `${nom} (${direAnnees(feux.filter((f) => f.absents.includes(nom)).map((f) => f.annee))})`)
 
   const [armee, armeeUnion] = deuxZones(defense, 'défense')
   const [armeeDebut, armeeFin, creux] = [armee![0]!, armee!.at(-1)!, minimum(armee!)]
@@ -135,13 +148,13 @@ export function construireSecurite({ delinquance, homicides, quartier, intervent
     {
       ...commun,
       id: 'securite-delits',
-      titre: 'Quels délits augmentent ?',
-      retenir: `${evolution(monte.avant, monte.apres) === 'hausse' ? `Parmi ces quatre types de délits, ce sont ${monte.phrase} qui augmentent le plus : ${nombre(monte.apres)} victimes ou faits enregistrés en ${fin}, ${dire(monte)}.` : `Aucun de ces quatre types de délits n'augmente entre ${debut} et ${fin}.`}${baisse}`,
-      graphique: { type: 'courbe', unite: 'milliers', mesure: 'Victimes ou faits enregistrés dans l\'année', axeX: 'Année', decimales: 1 },
-      points: delits.flatMap((d) => d.points.map((p) => ({ ...p, y: arrondir(p.y / 1000, 1) }))),
+      titre: 'Quelles infractions augmentent ?',
+      retenir: `${evolution(monte.avant, monte.apres) === 'hausse' ? `Parmi ces quatre types d'infractions, ce sont ${monte.phrase} qui augmentent le plus : ${nombre(monte.apres)} victimes ou faits enregistrés en ${fin}, ${dire(monte)}.` : `Aucun de ces quatre types d'infractions n'augmente entre ${debut} et ${fin}.`}${baisse}`,
+      graphique: { type: 'courbe', unite: '', mesure: "Victimes ou faits enregistrés dans l'année", axeX: 'Année', decimales: 0 },
+      points: delits.flatMap((d) => d.points),
       source: ENREGISTREE,
       periode: { debut, fin },
-      limite: "Faits enregistrés par la police et la gendarmerie, pas tous les faits commis : beaucoup de victimes ne portent pas plainte. Une hausse peut donc aussi venir de plaintes plus fréquentes, ou de faits anciens signalés plus tard. Quatre types de délits choisis parmi une quinzaine.",
+      limite: "Faits enregistrés par la police et la gendarmerie, pas tous les faits commis : beaucoup de victimes ne portent pas plainte. Une hausse peut donc aussi venir de plaintes plus fréquentes, ou de faits anciens signalés plus tard. Quatre types d'infractions choisis parmi une quinzaine.",
     },
     {
       ...commun,
@@ -158,8 +171,8 @@ export function construireSecurite({ delinquance, homicides, quartier, intervent
       ...commun,
       id: 'securite-homicides',
       titre: "Tue-t-on plus en France qu'ailleurs en Europe ?",
-      retenir: `En ${h.annee}, la France compte ${nombre(h.france.y, 'homicide', 1)}${h.france.y >= 2 ? 's' : ''} pour 100 000 habitants. ${h.rang === 1 ? `C'est le taux le plus élevé des ${h.pays} pays comparés` : `Elle est ${h.rang}e sur ${h.pays} pays, du taux le plus élevé au plus faible`}. Le taux va de ${nombre(h.bas.y, undefined, 1)} (${h.bas.x}) à ${nombre(h.haut.y, undefined, 1)} (${h.haut.x}).`,
-      graphique: { type: 'barres', unite: '', mesure: 'Homicides pour 100 000 habitants', axeX: 'Pays', decimales: 1 },
+      retenir: `En ${h.annee}, la police et la gendarmerie ont enregistré ${nombre(h.france.y, 'homicide', 1)}${h.france.y >= 2 ? 's' : ''} pour 100 000 habitants en France. ${h.rang === 1 ? `C'est le taux le plus élevé des ${h.pays} pays comparés` : `La France est ${h.rang}e sur ${h.pays} pays, du taux le plus élevé au plus faible`}. Le taux va de ${nombre(h.bas.y, undefined, 1)} (${h.bas.x}) à ${nombre(h.haut.y, undefined, 1)} (${h.haut.x}).`,
+      graphique: { type: 'barres', unite: '', mesure: 'Homicides enregistrés pour 100 000 habitants', axeX: 'Pays', decimales: 1 },
       points: h.points.map((p) => ({ x: p.x, y: arrondir(p.y, 1) })),
       source: jeuEurostat('crim_off_cat', 'infractions enregistrées par la police'),
       periode: { debut: h.annee, fin: h.annee },
@@ -192,8 +205,8 @@ export function construireSecurite({ delinquance, homicides, quartier, intervent
       id: 'securite-incendies',
       titre: "Y a-t-il plus d'incendies qu'avant ?",
       retenir: `Les pompiers sont intervenus sur ${nombre(feuxFin.incendies)} incendies en ${feuxFin.annee}, ${direEcart(feuxDebut.incendies, feuxFin.incendies, feuxDebut.annee)}. ${record === feuxFin ? `C'est le nombre le plus élevé depuis ${feuxDebut.annee}.` : `Le nombre le plus élevé depuis ${feuxDebut.annee} est celui de ${record.annee} : ${nombre(record.incendies)}.`}`,
-      graphique: { type: 'courbe', unite: 'milliers', mesure: "Incendies dans l'année", axeX: 'Année', decimales: 1 },
-      points: feux.map((f) => ({ x: f.annee, y: arrondir(f.incendies / 1000, 1) })),
+      graphique: { type: 'courbe', unite: '', mesure: "Incendies dans l'année", axeX: 'Année', decimales: 0 },
+      points: feux.map((f) => ({ x: f.annee, y: f.incendies })),
       source: SECOURS,
       periode: { debut: feuxDebut.annee, fin: feuxFin.annee },
       limite: `Feux de logements, de véhicules, de végétation, de poubelles…, quelle que soit leur taille : ce nombre ne dit pas quelle surface a brûlé.${manques.length ? ` Chiffres manquants : ${manques.join(', ')}.` : ''}`,
@@ -241,7 +254,7 @@ export const securite: Collecteur = {
     ])
     return {
       questions: construireSecurite({
-        delinquance, homicides, quartier, defense, interventions: compterInterventions(fichiers.at(-1)!), incendies: fichiers.map(compterIncendies),
+        delinquance, homicides, quartier, defense, interventions: dernieresInterventions(fichiers), incendies: reperer(fichiers.map(compterIncendies)),
         militaires: lireFeuilles(militaires, ['Militaires']).Militaires!,
       }),
     }

@@ -125,7 +125,7 @@ export function construireJustice({ suivi, capacite, densites, motifs, ages, inf
       ...commun,
       id: 'justice-etablissements',
       titre: 'Quelles prisons sont les plus pleines ?',
-      retenir: `Au 1er ${lirePeriode(densites.date)}, la plus pleine est celle de ${pire.nom} : ${nombre(pire.detenus)} détenus pour ${nombre(pire.places)} places dans le quartier le plus chargé. En France, ${nombre(serres)} détenus sur ${nombre(densites.detenus)} vivent dans un quartier où il y a au moins 120 personnes pour 100 places.`,
+      retenir: `Parmi les quartiers d'au moins ${PLACES_MIN} places, le plus plein est celui de ${pire.nom} : ${nombre(pire.detenus)} détenus pour ${nombre(pire.places)} places au 1er ${lirePeriode(densites.date)}. En France, ${nombre(serres)} détenus sur ${nombre(densites.detenus)} vivent dans un quartier où il y a au moins 120 personnes pour 100 places.`,
       graphique: { type: 'barres', unite: '', mesure: 'Détenus pour 100 places', axeX: 'Prison', decimales: 0 },
       points: pleines.map((x) => ({ x: x.nom, y: arrondir(x.taux) })),
       source: MOIS,

@@ -121,10 +121,14 @@ export interface Palmares {
   provisoire: boolean
 }
 
-/** La France parmi les pays d'Europe, la dernière année où elle a répondu. */
+/** En dessous, trop peu de pays ont déjà répondu pour un classement. */
+const REPONSES_MIN = 2 / 3
+/** La France parmi les pays d'Europe, la dernière année où elle a répondu avec la plupart des autres. */
 export function palmares(observations: Observation[], quoi: string): Palmares {
   const pleines = observations.flatMap(({ dims, y }) => (y === null ? [] : [{ geo: dims.geo!, annee: dims.time!, y, provisoire: dims.OBS_FLAG?.includes('p') ?? false }]))
-  const annee = pleines.filter((o) => o.geo === 'FR').map((o) => o.annee).sort().at(-1)
+  const parAnnee = Map.groupBy(pleines, (o) => o.annee)
+  const complet = Math.max(...[...parAnnee.values()].map((l) => l.length))
+  const annee = [...parAnnee].filter(([, l]) => l.some((o) => o.geo === 'FR') && l.length >= REPONSES_MIN * complet).map(([a]) => a).sort().at(-1)
   if (!annee) throw new Error(`${quoi} : la France est absente`)
   const nommer = (geo: string) => (geo === UNION ? 'Union européenne' : (nomPays(CODES_EUROSTAT[geo] ?? geo) ?? geo))
   const tous = pleines

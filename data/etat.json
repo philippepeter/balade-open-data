@@ -475,7 +475,7 @@
     ]
   },
   "elections": {
-    "collecteLe": "2026-12-27T18:41:50.393Z",
+    "collecteLe": "2026-12-27T18:57:01.662Z",
     "statut": "ok",
     "fichiers": [
       "questions/elections-participation.json",
@@ -591,7 +591,7 @@
     ]
   },
   "justice": {
-    "collecteLe": "2026-12-27T18:41:50.393Z",
+    "collecteLe": "2026-12-27T18:57:01.662Z",
     "statut": "ok",
     "fichiers": [
       "questions/justice-prisons.json",
@@ -605,7 +605,7 @@
     ]
   },
   "securite": {
-    "collecteLe": "2026-12-27T18:48:58.192Z",
+    "collecteLe": "2026-12-27T18:58:07.996Z",
     "statut": "ok",
     "fichiers": [
       "questions/securite-delits.json",

@@ -130,6 +130,10 @@ test('blancs et nuls ne sont séparés que quand la source le fait', () => {
   const ancien = new Map([...sources.scrutins].filter(([k]) => !/(2017|2022)_pres_t2/.test(k)))
   expect(q('blancs', construireElections({ ...sources, scrutins: ancien })).retenir).not.toMatch(/de blancs et/)
 })
+test('des blancs séparés dans une partie des bureaux arrêtent la collecte, au lieu de disparaître', async () => {
+  const melange = await compterVotes(suite(bureau('2027_pres_t2', '01001'), bureau('2027_pres_t2', '01002', { blancs: '' })))
+  expect(() => construireElections({ ...sources, scrutins: new Map([...sources.scrutins, ...melange]) })).toThrow(/blancs.*2027/)
+})
 test('le nombre de listes couvre toutes les communes', () => {
   expect(q('listes').points.map((p) => [p.x, p.y])).toEqual([['1 liste', 30], ['2 listes', 40], ['3 listes', 10], ['4 listes', 10], ['5 listes ou plus', 10]])
   expect(q('listes').limite).toMatch(/1 000 habitants|petites communes/)

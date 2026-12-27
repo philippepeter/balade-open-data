@@ -57,8 +57,13 @@ export function lireDensites(classeur: Buffer): Densites {
   if (ensemble.date !== detail.date) throw new Error('prisons : les feuilles ne sont pas du même mois')
   const [, places, detenus] = ensemble.lignes.find((l) => l[0] === 'Total France entière') ?? []
   if (typeof places !== 'number' || typeof detenus !== 'number') throw new Error('prisons : total absent')
-  const quartiers = detail.lignes.flatMap(([nom, p, d]) => (typeof nom === 'string' && typeof p === 'number' && p > 0 && typeof d === 'number' ? [{ nom: nom.trim(), places: p, detenus: d }] : []))
-  if (!quartiers.length) throw new Error('prisons : aucun établissement')
+  const quartiers = detail.lignes.flatMap(([nom, places, detenus]) => {
+    if (typeof nom !== 'string') return []
+    if (typeof places !== 'number' || typeof detenus !== 'number') throw new Error(`prisons : nombre illisible « ${String(typeof places === 'number' ? detenus : places)} » (${nom})`)
+    return places > 0 ? [{ nom: nom.trim(), places, detenus }] : []
+  })
+  const annonces = feuilles.Tab24!.map((l) => /^Au total, ([\d\s]+) détenus/.exec(String(l[0]))?.[1]).find(Boolean)
+  if (Number(annonces?.replace(/\s/g, '')) !== quartiers.reduce((s, q) => s + q.detenus, 0)) throw new Error('prisons : le total annoncé ne correspond pas au détail')
   return { date: ensemble.date, detenus, places, quartiers }
 }
 
@@ -77,7 +82,8 @@ const PETITS_MOTS = new Set(['de', 'des', 'du', 'la', 'le', 'les', 'en', 'sur', 
 export function nommerPrison(brut: string): string {
   const nom = brut.replace(/\s+/g, ' ').trim().replace(/^(MA|CP|CD|MC|CSL|CNE|CPA|EPM|SAS) /, '')
   if (PRISONS[nom]) return PRISONS[nom]
-  return nom.toLowerCase().split(' ').map((m, i) => (m === 'st' ? 'Saint' : m === 'ste' ? 'Sainte' : i > 0 && PETITS_MOTS.has(m) ? m : m[0]!.toUpperCase() + m.slice(1))).join('-')
+  const ville = (v: string) => v.split(' ').map((m, i) => (m === 'st' ? 'Saint' : m === 'ste' ? 'Sainte' : i > 0 && PETITS_MOTS.has(m) ? m : m[0]!.toUpperCase() + m.slice(1))).join('-').replace(/^(Le|La|Les)-/, '$1 ')
+  return nom.toLowerCase().split(' - ').map(ville).join(' - ')
 }
 
 const FAMILLES: [motif: RegExp, famille: string][] = [[/^Délit/, 'Délits'], [/^Contravention/, 'Contraventions'], [/^Crime$/, 'Crimes'], [/^Infraction civile$/, 'Infractions civiles']]

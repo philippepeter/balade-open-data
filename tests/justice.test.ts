@@ -53,6 +53,9 @@ test('un classeur sans date ou sans total arrête la collecte', () => {
   expect(() => lireDensites(refaire((f) => { f.Tab6![1] = ['Effectifs'] }))).toThrow(/date/)
   expect(() => lireDensites(refaire((f) => { f.Tab6 = f.Tab6!.filter((l) => l[0] !== 'Total France entière') }))).toThrow(/total/)
   expect(() => lireDensites(refaire((f) => { f.Tab24![1] = ['Effectifs actualisés au 1er mai 2026'] }))).toThrow(/mois/)
+  const nimes = (l: unknown[]) => String(l[1]).includes('NIMES')
+  expect(() => lireDensites(refaire((f) => { f.Tab24 = f.Tab24!.map((l) => (nimes(l) ? l.map((v) => (typeof v === 'number' ? 'n.d.' : v)) : l)) }))).toThrow(/n\.d\..*NIMES/)
+  expect(() => lireDensites(refaire((f) => { f.Tab24 = f.Tab24!.filter((l) => !nimes(l)) }))).toThrow(/total/)
 })
 test('le dernier classeur se choisit d’après la date de son adresse', () => {
   const url = (f: string) => ({ title: 'Statistiques mensuelles', url: `https://ici.fr/${f}.xlsx` })
@@ -68,10 +71,10 @@ test('les plus pleines, à partir de 50 places, une ligne par prison', () => {
   expect(points.map((p) => p.x)).not.toContain('La Roche-sur-Yon')
   expect(new Set(points.map((p) => p.x)).size).toBe(10)
   expect(limite).toMatch(/50 places/)
-  expect(lisible(retenir)).toContain('312 détenus pour 114 places')
+  expect(lisible(retenir)).toContain("Parmi les quartiers d'au moins 50 places, le plus plein est celui de Majicavo (Mayotte) : 312 détenus pour 114 places")
 })
 test('un nom de prison non prévu reste lisible', () => {
-  expect(['MA ST BRIEUC', 'CP MONT DE MARSAN', 'CSL CORBEIL ESSONNES', 'CP BOIS D ARCY', 'CP VILLE NOUVELLE SUR MER', 'MA  NIMES '].map(nommerPrison)).toEqual(['Saint-Brieuc', 'Mont-de-Marsan', 'Corbeil-Essonnes', "Bois-d'Arcy", 'Ville-Nouvelle-sur-Mer', 'Nîmes'])
+  expect(['MA ST BRIEUC', 'CP MONT DE MARSAN', 'CSL CORBEIL ESSONNES', 'CP BOIS D ARCY', 'CP VILLE NOUVELLE SUR MER', 'MA  NIMES ', 'CP LE HAVRE', 'MA LE PUY EN VELAY', 'CP FRESNES - VILLEJUIF'].map(nommerPrison)).toEqual(['Saint-Brieuc', 'Mont-de-Marsan', 'Corbeil-Essonnes', "Bois-d'Arcy", 'Ville-Nouvelle-sur-Mer', 'Nîmes', 'Le Havre', 'Le Puy-en-Velay', 'Fresnes - Villejuif'])
 })
 test('les motifs sont en français courant et font un tout', () => {
   const { points } = q('motifs')
@@ -118,6 +121,9 @@ test('le palmarès montre toujours la France, sans classer l’Union européenne
   expect([p.haut.x, p.bas.x, p.france.y]).toEqual(['Autriche', 'Allemagne', 50])
   expect(p.provisoire).toBe(false)
   expect(palmares([{ ...o('FR', '2024', 1), dims: { geo: 'FR', time: '2024', OBS_FLAG: 'bp' } }], 'essai').provisoire).toBe(true)
+  // Une année où peu de pays ont déjà répondu ne ferait pas un classement.
+  const partielle = palmares([...pays, o('FR', '2024', 50), o('FR', '2025', 51), o('AT', '2025', 1)], 'essai')
+  expect(partielle.annee).toBe('2024')
   expect(() => palmares(pays, 'essai')).toThrow(/France/)
 })
 test('le palmarès nomme la Grèce et le Royaume-Uni malgré leurs codes', () => {
