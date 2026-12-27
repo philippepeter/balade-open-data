@@ -138,6 +138,19 @@ test('chaque graphique a son tableau', async ({ page }) => {
   }
 })
 
+for (const largeur of [360, 1200])
+  test(`les pages de La planète tiennent dans ${largeur} px`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 800 })
+    for (const theme of ['eau', 'nature', 'risques', 'agriculture']) {
+      await page.goto(`theme/${theme}/`)
+      await expect(page.locator('[data-graphique] svg'), theme).toHaveCount(PAR_THEME.get(theme)!)
+      await sansDebordement(page)
+    }
+    await page.goto('question/risques-catastrophes/#commune=06088')
+    await expect(page.locator('[data-commune-toile] svg')).toBeVisible()
+    await sansDebordement(page)
+  })
+
 test('un taux annonce ce qu’il mesure, pas un nombre total', async ({ page }) => {
   await page.goto('question/entreprises-creations/')
   await expect(page.locator('.mesure')).toHaveText(/^Créations pour 10.000 habitants$/)
@@ -152,6 +165,8 @@ test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
   await expect(ouverts.getByRole('heading', { level: 3 })).toHaveText(['Vivre et apprendre', "L'économie", 'La planète'])
   const vivre = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'Vivre et apprendre' }) })
   await expect(vivre.getByRole('link')).toHaveCount(6)
+  const planete = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'La planète' }) })
+  await expect(planete.getByRole('link')).toHaveCount(6)
   // Le chiffre d'une carte répond à la question posée au-dessus.
   await expect(vivre.locator('li').filter({ hasText: 'Combien de jeunes ont le bac' })).toContainText("d'une génération a le bac")
   await expect(vivre.locator('li').filter({ hasText: 'la même retraite' })).toContainText('de retraite brute moyenne pour les femmes')

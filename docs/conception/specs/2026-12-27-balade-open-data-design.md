@@ -67,10 +67,10 @@ Inventaire du 27/12/2026 sur data.gouv.fr (78 320 jeux, 1 655 API) : les 200 jeu
 |  | Commerce extérieur | Avec qui commerce-t-on ? Que vend et qu'achète la France ? | Eurostat (Comext) : les fichiers des Douanes sur data.gouv.fr datent de juin 2024 |
 | **La planète** | Énergie | *Pilote, voir plus bas* | éCO2mix |
 |  | Climat et météo | *Pilote, voir plus bas* | Météo-France |
-|  | Eau et mer | L'eau du robinet est-elle conforme ? Combien de sauvetages en mer ? | Ministère de la Santé, CROSS |
-|  | Nature, forêt et biodiversité | Comment nos sols sont-ils occupés ? Où observe-t-on quelles espèces ? | CORINE Land Cover, GBIF |
-|  | Pollution, déchets et risques | Quelles communes sont exposées ? Combien de déchets produit-on ? | Géorisques, ADEME |
-|  | Agriculture et alimentation | Où cultive-t-on bio ? Que contiennent nos aliments ? | Agence Bio, Ciqual |
+|  | Eau et mer | L'eau du robinet est-elle conforme ? Combien de sauvetages en mer ? | Ministère de la Santé, ministère de la Transition écologique, CROSS (SECMAR) |
+|  | Nature, forêt et biodiversité | Comment nos sols sont-ils occupés ? Où observe-t-on quelles espèces ? | Eurostat, ministère de la Transition écologique, GBIF |
+|  | Pollution, déchets et risques | Quelles catastrophes touchent nos communes ? Que deviennent nos poubelles ? | Base Gaspar, Eurostat, Ineris et Santé publique France (via le ministère) |
+|  | Agriculture et alimentation | Où cultive-t-on bio ? Quels aliments réchauffent le climat ? | Ministère de la Transition écologique, Eurostat, Ademe (Agribalyse) |
 | **Circuler et se connecter** | Transports et routes | Quand ont lieu les accidents ? Où covoiture-t-on ? | Ministère de l'Intérieur, Registre de covoiturage |
 |  | Numérique et télécoms | Où en est la fibre ? Où capte-t-on mal ? | Arcep |
 |  | Territoires et urbanisme (cadastre, outre-mer) | Où construit-on ? Quelles friches attendent une nouvelle vie ? | SDES, Cartofriches |

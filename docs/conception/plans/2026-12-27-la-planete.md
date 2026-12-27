@@ -64,6 +64,8 @@
 
 **À confirmer :** `agriculture-aliments` n'entre dans le site que si le fichier s'ouvre et si sa licence convient. Sinon le thème ouvre avec 6 questions et la 24ᵉ est reportée.
 
+**Tranché le 27/12/2026 :** l'entrepôt qui héberge Ciqual est toujours en maintenance (erreur 503). La question est reportée : l'univers ouvre avec 23 nouvelles questions.
+
 **Écarté :** le fichier détaillé des sauvetages, presque vide après 2020 (163 opérations en 2025) ; la synthèse, complète, le remplace. Les émissions de gaz par commune d'Ecolab, dont les totaux s'écartent de l'inventaire national. Les prélèvements d'eau de 2021 et 2022, que le producteur ne dit pas fiables. Les observations du GBIF sous licence non commerciale. Open Food Facts (partage à l'identique).
 
 **Reporté :** déchets par département (dernière année 2021), nombre de fermes par département (dernière année 2020), bouteilles en plastique recyclées par région, produits bio à la cantine, débarquements de pêche, feux de forêt (base BDIFF consultable seulement par formulaire), prix de l'eau (archives à décompresser).

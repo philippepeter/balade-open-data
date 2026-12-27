@@ -2,8 +2,9 @@
 
 Un site pour se promener dans les données publiques : la France par thème, et environ 200 pays à comparer.
 
-- **Quinze thèmes ouverts** : vivre et apprendre (population, santé, revenus et solidarité, logement, éducation, enseignement supérieur), l'économie (croissance, prix, emploi, entreprises, épargne, argent public, commerce extérieur), énergie et climat. 14 autres sont prévus.
+- **Dix-neuf thèmes ouverts** : vivre et apprendre (population, santé, revenus et solidarité, logement, éducation, enseignement supérieur), l'économie (croissance, prix, emploi, entreprises, épargne, argent public, commerce extérieur), la planète (énergie, climat, eau et mer, nature, pollution et risques, agriculture). 10 autres sont prévus.
 - **Votre prénom** : combien de bébés l'ont reçu chaque année depuis 1900, quand il est dans les 100 premiers. La recherche se fait dans le navigateur, rien n'est envoyé.
+- **Votre commune** : ses reconnaissances en catastrophe naturelle depuis 1982 et son potentiel radon. Seule la liste du département choisi est chargée.
 - **Comparateur** : 19 indicateurs, jusqu'à 6 pays, en courbes, classement, carte ou globe 3D.
 - **Sans serveur ni clé d'API** : une collecte nocturne écrit des fichiers JSON, le site est statique.
 
@@ -29,7 +30,7 @@ npm run dev
 | `npm run verifier` | Types, tests et construction |
 | `npm run e2e` | Tests dans un navigateur (`npx playwright install chromium` la première fois) |
 
-Sources disponibles : `energie`, `immobilier`, `climat`, `croissance`, `prix`, `emploi`, `entreprises`, `epargne`, `argent-public`, `commerce`, `population`, `sante`, `solidarite`, `education`, `superieur`, `pays`, `dette`, `electricite`.
+Sources disponibles : `energie`, `immobilier`, `climat`, `croissance`, `prix`, `emploi`, `entreprises`, `epargne`, `argent-public`, `commerce`, `population`, `sante`, `solidarite`, `education`, `superieur`, `eau`, `nature`, `risques`, `agriculture`, `pays`, `dette`, `electricite`.
 
 ## Publication
 
