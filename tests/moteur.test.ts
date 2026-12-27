@@ -118,7 +118,8 @@ describe('réponses tronquées', () => {
     ['croissance-annees', -7.4, 'ok'], ['croissance-annees', -60, 'echec'], ['croissance-secteurs', -3, 'echec'],
     ['prix-hausses', -23.4, 'ok'], ['prix-hausses', 136, 'ok'], ['argent-public-dette', 119.6, 'ok'], ['argent-public-dette', 1196, 'echec'],
     ['population-departements', -0.9, 'ok'], ['population-departements', -30, 'echec'],
-  ])('%s à %d %% : %s', async (id, y, statut) => {
+    ['territoires-outre-mer', 147, 'ok'], ['territoires-outre-mer', 500, 'echec'], ['transports-carburants', 2.36, 'ok'], ['transports-carburants', 20, 'echec'],
+  ])('%s à %d : %s', async (id, y, statut) => {
     const q = { ...question(id, [{ x: 'a', y }]), graphique: { type: 'barres' as const, unite: '%', axeX: 'X' } }
     expect((await executer([source('s', { questions: [q] })], dossier, JOUR1)).s?.statut).toBe(statut)
   })

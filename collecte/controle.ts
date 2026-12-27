@@ -30,6 +30,8 @@ const BORNES_QUESTION: Record<string, [min: number, max: number]> = {
   'argent-public-dette': [0, 250],
   'population-departements': [-10, 10],
   'nature-oiseaux': [0, 400],
+  'transports-carburants': [0.3, 5],
+  'territoires-outre-mer': [50, 250],
 }
 
 const mesures = (q: Question) => q.points.filter((p) => p.y !== null).length
