@@ -1,6 +1,7 @@
 import isoPays from 'i18n-iso-countries'
 import etat from '../data/etat.json'
 import type { Communes } from './communes.ts'
+import type { CommunesFibre } from './fibre.ts'
 import type { Etat, Indicateur, Question } from './modele.ts'
 import { nomPays } from './noms-pays.ts'
 
@@ -55,6 +56,9 @@ export const PAYS: Pays[] = [...new Set(INDICATEURS.flatMap((i) => Object.keys(i
   .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
 
 /** Les fichiers de communes, un par département, dans l'ordre des codes. */
-export const DEPARTEMENTS = Object.entries(import.meta.glob<{ default: unknown }>('../data/documents/communes/*.json', { eager: true }))
-  .map(([chemin, module]) => ({ code: /([^/]+)\.json$/.exec(chemin)![1]!, communes: module.default as Communes }))
-  .sort((a, b) => a.code.localeCompare(b.code))
+const parDepartement = <T>(modules: Record<string, { default: unknown }>) =>
+  Object.entries(modules)
+    .map(([chemin, module]) => ({ code: /([^/]+)\.json$/.exec(chemin)![1]!, communes: module.default as T }))
+    .sort((a, b) => a.code.localeCompare(b.code))
+export const DEPARTEMENTS = parDepartement<Communes>(import.meta.glob('../data/documents/communes/*.json', { eager: true }))
+export const DEPARTEMENTS_FIBRE = parDepartement<CommunesFibre>(import.meta.glob('../data/documents/fibre/*.json', { eager: true }))

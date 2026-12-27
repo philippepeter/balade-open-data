@@ -1,8 +1,32 @@
-import { chercher, proposer, raconter, typesDe, type Commune, type Communes } from '../communes.ts'
+import { chercher, proposer, raconter, typesDe, type Communes } from '../communes.ts'
+import { raconterFibre, type CommunesFibre } from '../fibre.ts'
 import type { Question } from '../modele.ts'
 import { animer, dessiner } from './trace.ts'
 
 const GRAPHIQUE: Question['graphique'] = { type: 'barres', unite: '', axeX: 'Catastrophe', decimales: 0 }
+
+interface Liste {
+  departement: string
+  communes: Record<string, { nom: string }>
+}
+interface Reponse {
+  nom: string
+  texte: string
+  /** Les barres à dessiner : une seule n'apprendrait rien de plus que la phrase. */
+  points: { x: string; y: number }[]
+}
+/** Ce que l'on dit d'une commune, selon le sujet de la question. */
+const SUJETS: Record<string, (liste: Liste, code: string) => Reponse> = {
+  risques(liste, code) {
+    const { communes, jusqua } = liste as Communes
+    const commune = communes[code]!
+    return { nom: commune.nom, texte: raconter(commune, jusqua), points: typesDe(commune).map(([x, y]) => ({ x, y })) }
+  },
+  fibre(liste, code) {
+    const { communes, trimestre } = liste as CommunesFibre
+    return { nom: communes[code]!.nom, texte: raconterFibre(communes[code]!, trimestre), points: [] }
+  },
+}
 
 const zone = document.querySelector<HTMLElement>('[data-commune]')
 if (zone) preparer(zone)
@@ -12,10 +36,11 @@ function preparer(zone: HTMLElement) {
   const champ = zone.querySelector('input')!
   const nom = zone.querySelector<HTMLElement>('[data-commune-nom]')!
   const resultat = zone.querySelector<HTMLElement>('[data-commune-resultat]')!
-  const figure = zone.querySelector<HTMLElement>('[data-commune-figure]')!
-  const toile = zone.querySelector<HTMLElement>('[data-commune-toile]')!
-  const chargees = new Map<string, Promise<Communes>>()
-  let montree: Commune | null = null
+  const figure = zone.querySelector<HTMLElement>('[data-commune-figure]')
+  const toile = zone.querySelector<HTMLElement>('[data-commune-toile]')
+  const repondre = SUJETS[zone.dataset.sujet!]!
+  const chargees = new Map<string, Promise<Liste>>()
+  let montree: Reponse | null = null
   let demande = 0
 
   /** Un fichier par département, chargé une fois ; une panne n'empêche pas de réessayer. */
@@ -24,7 +49,7 @@ function preparer(zone: HTMLElement) {
     if (connue) return connue
     const demandee = fetch(`${zone.dataset.commune}${code}.json`).then(async (r) => {
       if (!r.ok) throw new Error(String(r.status))
-      return (await r.json()) as Communes
+      return (await r.json()) as Liste
     })
     chargees.set(code, demandee)
     demandee.catch(() => chargees.delete(code))
@@ -32,20 +57,19 @@ function preparer(zone: HTMLElement) {
   }
 
   const rendre = (anime: boolean) => {
-    if (!montree || !toile.clientWidth) return
-    const points = typesDe(montree).map(([x, y]) => ({ x, y }))
-    const svg = dessiner(GRAPHIQUE, points, Math.floor(toile.clientWidth), `Reconnaissances en catastrophe naturelle, commune : ${montree.nom}`)
+    if (!montree || !toile?.clientWidth) return
+    const svg = dessiner(GRAPHIQUE, montree.points, Math.floor(toile.clientWidth), `Reconnaissances en catastrophe naturelle, commune : ${montree.nom}`)
     toile.replaceChildren(...(svg ? [svg] : []))
     if (svg && anime) animer(svg)
   }
 
-  const montrer = (texte: string, commune: Commune | null = null, ou = '') => {
-    montree = commune
-    nom.hidden = !commune
-    nom.textContent = commune ? `${commune.nom} (${ou})` : ''
+  const montrer = (texte: string, reponse: Reponse | null = null, ou = '') => {
+    montree = reponse
+    nom.hidden = !reponse
+    nom.textContent = reponse ? `${reponse.nom} (${ou})` : ''
     resultat.textContent = texte
-    // Une seule barre n'apprend rien de plus que la phrase.
-    figure.hidden = !commune || Object.keys(commune.types).length < 2
+    if (!figure || !toile) return
+    figure.hidden = !reponse || reponse.points.length < 2
     toile.replaceChildren()
     if (!figure.hidden) rendre(true)
   }
@@ -63,7 +87,12 @@ function preparer(zone: HTMLElement) {
 
   const adresse = (code: string | null) => history.replaceState(null, '', code ? `#commune=${code}` : location.pathname + location.search)
 
-  const lister = (communes: Communes) =>
+  const montrerCommune = (liste: Liste, code: string) => {
+    const reponse = repondre(liste, code)
+    montrer(reponse.texte, reponse, liste.departement)
+  }
+
+  const lister = (communes: Liste) =>
     zone.querySelector('datalist')!.replaceChildren(...Object.values(communes.communes).map((c) => new Option(c.nom, c.nom)))
 
   departement.addEventListener('change', async () => {
@@ -90,7 +119,7 @@ function preparer(zone: HTMLElement) {
     const code = chercher(communes, saisie)
     if (code) {
       adresse(code)
-      return montrer(raconter(communes.communes[code]!, communes.jusqua), communes.communes[code]!, communes.departement)
+      return montrerCommune(communes, code)
     }
     const proches = proposer(communes, saisie)
     montrer(`Aucune commune « ${saisie} » dans ce département.${proches.length ? ` Noms proches : ${proches.join(', ')}.` : ' Une commune qui a fusionné porte son nouveau nom.'}`)
@@ -107,12 +136,13 @@ function preparer(zone: HTMLElement) {
     lister(communes)
     const commune = communes.communes[code]
     champ.value = commune?.nom ?? ''
-    if (commune) montrer(raconter(commune, communes.jusqua), commune, communes.departement)
+    if (commune) montrerCommune(communes, code)
     else montrer('')
   }
   addEventListener('hashchange', () => void depuisAdresse())
   void depuisAdresse()
 
+  if (!toile) return
   let largeur = 0
   new ResizeObserver(() => {
     if (toile.clientWidth === largeur) return

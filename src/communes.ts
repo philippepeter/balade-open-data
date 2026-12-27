@@ -29,8 +29,13 @@ const RADON = { 1: 'faible', 2: 'moyen', 3: 'fort' }
 const cle = (nom: string) => normaliser(nom.replace(/[’().]/g, ' ')).replace(/^-|-$/g, '').replace(/\bST-/g, 'SAINT-').replace(/\bSTE-/g, 'SAINTE-')
 const sansArticle = (nom: string) => cle(nom).replace(/^(LE|LA|LES|L)-/, '')
 
+/** Ce qu'il faut pour chercher : des noms, par code. */
+interface Noms {
+  communes: Record<string, { nom: string }>
+}
+
 /** Le code de la commune qui porte ce nom, avec ou sans son article. */
-export function chercher({ communes }: Communes, saisie: string): string | null {
+export function chercher({ communes }: Noms, saisie: string): string | null {
   for (const forme of [cle, sansArticle]) {
     const cherche = forme(saisie)
     const trouvee = cherche && Object.keys(communes).find((code) => forme(communes[code]!.nom) === cherche)
@@ -40,7 +45,7 @@ export function chercher({ communes }: Communes, saisie: string): string | null 
 }
 
 /** Jusqu'à cinq noms qui commencent comme la saisie. */
-export function proposer({ communes }: Communes, saisie: string): string[] {
+export function proposer({ communes }: Noms, saisie: string): string[] {
   const debut = sansArticle(saisie)
   if (!debut) return []
   return Object.values(communes).map((c) => c.nom).filter((nom) => sansArticle(nom).startsWith(debut)).sort((a, b) => a.localeCompare(b, 'fr')).slice(0, 5)

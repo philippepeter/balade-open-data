@@ -4,6 +4,7 @@ import type { Question } from '../../src/modele.ts'
 import { enqueteMobile, lireFeuilles, serieAnnuelle, serieTrimestrielle, type Tableau } from '../arcep.ts'
 import { corps, dernierFichier, fichierDatagouv, jeuDatagouv } from '../datagouv.ts'
 import { eurostat, type Mesure, type Observation } from '../lecteurs.ts'
+import { regrouperFibre } from '../fibre.ts'
 import type { Collecteur } from '../moteur.ts'
 import { FERMETURES, lireAlertes, lireMobile, lireZones, type Alerte, type Mobile, type Zones } from '../numerique.ts'
 import { choisir, exigerDepartements, jeuEurostat, nomDepartement, parPeriode } from '../organismes.ts'
@@ -245,6 +246,7 @@ export const numerique: Collecteur = {
         fibre: lireFeuilles(fibre, FEUILLES), zones, mobile: lireMobile(enquete.classeur), enquete: enquete.annee, usages, jamais,
         annuel: lireFeuilles(annuel, ['Open Data'])['Open Data']!, alertes: extraireAlertes(alertes),
       }),
+      documents: regrouperFibre(zones),
     }
   },
 }
