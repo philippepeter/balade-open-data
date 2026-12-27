@@ -14,6 +14,7 @@ const ORDRE = [
   'epargne-taux-logement', 'epargne-menages', 'epargne-livrets',
   'argent-public-dette', 'argent-public-depenses', 'argent-public-impot',
   'commerce-partenaires', 'commerce-produits', 'commerce-solde',
+  'population-prenoms', 'population-naissances', 'population-departements', 'population-meres',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

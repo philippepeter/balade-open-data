@@ -65,7 +65,7 @@ test('la Moselle est non disponible, pas à zéro', async ({ page }) => {
 })
 
 test('chaque graphique a son tableau', async ({ page }) => {
-  expect(PAR_THEME.size).toBe(10)
+  expect(PAR_THEME.size).toBe(11)
   for (const [theme, questions] of PAR_THEME) {
     await page.goto(`theme/${theme}/`)
     await expect(page.locator('[data-graphique] svg'), theme).toHaveCount(questions)

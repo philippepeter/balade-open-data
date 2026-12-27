@@ -22,6 +22,7 @@ const VITRINE: Record<ThemePret, { question: string; ecart?: [plus: string, moin
   epargne: { question: 'epargne-taux-logement' },
   'argent-public': { question: 'argent-public-dette' },
   commerce: { question: 'commerce-solde', ecart: ['Exportations', 'Importations'] },
+  population: { question: 'population-naissances', ecart: ['Naissances', 'Décès'] },
 }
 const ouverts = UNIVERS.map((univers) => ({
   univers,

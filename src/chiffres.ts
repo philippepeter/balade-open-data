@@ -102,6 +102,16 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(achats.y, 'Md€', 1), nom: "de marchandises achetées à l'étranger", detail: `en ${achats.x}` },
     ]
   },
+  population: (q) => {
+    const [naissances, departements, age] = [q('population-naissances'), q('population-departements'), dernier(q('population-meres'))]
+    const [ne, mort, haut] = [dernier(naissances, 'Naissances'), dernier(naissances, 'Décès'), premier(departements)]
+    const solde = ne.y! - mort.y!
+    return [
+      { valeur: nombre(Math.abs(solde)), nom: solde < 0 ? 'décès de plus que de naissances' : 'naissances de plus que de décès', detail: `en ${ne.x}` },
+      { valeur: nombre(age.y, 'ans', 1), nom: "en moyenne à la naissance d'un enfant, pour les mères", detail: `en ${age.x}` },
+      { valeur: nombre(haut.y, '%', 1), nom: `par an, l'évolution de la population la plus forte : ${haut.x}`, detail: `de ${departements.periode.debut} à ${departements.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {
