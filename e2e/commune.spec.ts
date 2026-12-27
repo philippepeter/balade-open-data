@@ -99,3 +99,18 @@ test('la fibre de sa commune, sur la page du cuivre', async ({ page }) => {
   await zone.getByRole('button', { name: 'Voir ma commune' }).click()
   await expect(zone.getByRole('status')).toContainText('Aucune commune « Atlantide »')
 })
+
+test('les élections de sa commune, sur la page des listes', async ({ page }) => {
+  await page.goto('question/elections-listes/')
+  const zone = page.locator('[data-commune]')
+  await zone.getByLabel('Votre département').selectOption('48')
+  await zone.getByLabel('Votre commune').fill('mende')
+  await zone.getByRole('button', { name: 'Voir ma commune' }).click()
+  await expect(zone.getByRole('status')).toContainText('Mende (Lozère)')
+  await expect(zone.getByRole('status')).toContainText(/Aux municipales de \d{4}, (une seule liste se présentait|\d+ listes se présentaient)\./)
+  await expect(zone.getByRole('status')).toContainText(/\d+\s% des inscrits ont voté au premier tour, contre \d+\s% en France/)
+  await expect(page).toHaveURL(/#commune=48095$/)
+  await zone.getByLabel('Votre commune').fill('Atlantide')
+  await zone.getByRole('button', { name: 'Voir ma commune' }).click()
+  await expect(zone.getByRole('status')).toContainText('Aucune commune « Atlantide »')
+})

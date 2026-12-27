@@ -1,5 +1,8 @@
+import { chercher } from '../src/communes.ts'
+import type { CommunesElections } from '../src/elections.ts'
 import { lireNombre } from '../src/format.ts'
-import { nomDepartement } from './organismes.ts'
+import { exigerDepartements, nomDepartement } from './organismes.ts'
+import { arrondir } from './phrases.ts'
 
 export interface Bureaux {
   inscrits: number
@@ -125,4 +128,33 @@ export async function compterListes(lignes: AsyncIterable<Record<string, string>
     return duel ? [[commune, duel] as const] : []
   })
   return { annee, communes: new Map(duels) }
+}
+
+/** null quand les nombres du fichier ne peuvent pas être vrais : une commune y a plus de votants que d'inscrits, une autre aucun votant mais des votes. */
+const participation = ({ inscrits, votants, blancs, nuls }: Bureaux): number | null =>
+  inscrits > 0 && votants > 0 && votants <= inscrits && nuls >= 0 && votants >= nuls + (blancs ?? 0) ? arrondir((100 * votants) / inscrits, 2) : null
+
+/** Un écart d'inscrits plus grand en quelques années vient presque toujours d'une fusion ou d'une scission. */
+const PERIMETRE = 1.35
+const memeCommune = (a: Bureaux, b: Bureaux) => a.inscrits <= PERIMETRE * b.inscrits && b.inscrits <= PERIMETRE * a.inscrits
+
+/** Un fichier par département. */
+export function regrouperElections(municipales: Scrutin, presidentielle: Scrutin, duels: Map<string, Duel>): Record<string, CommunesElections> {
+  const france = arrondir((100 * municipales.france.votants) / municipales.france.inscrits, 2)
+  const fichiers: Record<string, CommunesElections> = {}
+  const fichier = (code: string) => {
+    const departement = departementDe(code)
+    return departement && (fichiers[`elections/${departement}`] ??= { departement: nomDepartement(departement)!, municipales: municipales.annee, presidentielle: presidentielle.annee, france, communes: {} })
+  }
+  for (const [code, votes] of municipales.communes) {
+    const [ou, duel, avant] = [fichier(code), duels.get(code), presidentielle.communes.get(code)]
+    if (ou && duel) ou.communes[code] = { nom: votes.nom, ...duel, participation: participation(votes), presidentielle: avant && memeCommune(votes, avant) ? participation(avant) : null }
+  }
+  exigerDepartements(Object.values(fichiers).map((f) => f.departement), 'élections par commune')
+  // Sans liste candidate, ou fusionnée depuis : on la garde, sauf si une autre commune porte maintenant son nom.
+  for (const [code, avant] of presidentielle.communes) {
+    const ou = fichier(code)
+    if (ou && !ou.communes[code] && !chercher(ou, avant.nom)) ou.communes[code] = { nom: avant.nom, listes: 0, tour: 1, ecart: null, participation: null, presidentielle: participation(avant) }
+  }
+  return fichiers
 }

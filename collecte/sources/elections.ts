@@ -1,7 +1,7 @@
 import { lirePeriode, nombre } from '../../src/format.ts'
 import type { Question } from '../../src/modele.ts'
 import { choisirFichier, corps, dernierFichier, jeuDatagouv, lignesCsv } from '../datagouv.ts'
-import { COLONNES_LISTES, COLONNES_VOTES, compterListes, compterVotes, departementDe, dernier, retenir, scrutinsDe, type Bureaux, type Listes, type Scrutin } from '../elections.ts'
+import { COLONNES_LISTES, COLONNES_VOTES, compterListes, compterVotes, departementDe, dernier, regrouperElections, retenir, scrutinsDe, type Bureaux, type Listes, type Scrutin } from '../elections.ts'
 import { compterMaires, compterRessources, partDesFemmes, type Maires, type Ressources } from '../elus.ts'
 import { telecharger, type Collecteur } from '../moteur.ts'
 import { exigerDepartements, nomDepartement } from '../organismes.ts'
@@ -228,8 +228,8 @@ export const elections: Collecteur = {
       elus(),
       dernierFichier(PARTIS, /^comptes_partis_exercice_\d{4}\.csv$/, 'comptes des partis').then(async (r) => compterRessources(await r.text())),
     ])
-    const municipales = dernier(scrutins, 'muni', 1).annee
-    if (listes.annee !== municipales) throw new Error(`élections : listes de ${listes.annee}, votes de ${municipales}`)
-    return { questions: construireElections({ scrutins, listes, ...repertoire, partis }) }
+    const municipales = dernier(scrutins, 'muni', 1)
+    if (listes.annee !== municipales.annee) throw new Error(`élections : listes de ${listes.annee}, votes de ${municipales.annee}`)
+    return { questions: construireElections({ scrutins, listes, ...repertoire, partis }), documents: regrouperElections(municipales, dernier(scrutins, 'pres', 1), listes.communes) }
   },
 }

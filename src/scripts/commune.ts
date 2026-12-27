@@ -1,4 +1,5 @@
 import { chercher, proposer, raconter, typesDe, type Communes } from '../communes.ts'
+import { raconterElections, type CommunesElections } from '../elections.ts'
 import { raconterFibre, type CommunesFibre } from '../fibre.ts'
 import type { Question } from '../modele.ts'
 import { animer, dessiner } from './trace.ts'
@@ -25,6 +26,11 @@ const SUJETS: Record<string, (liste: Liste, code: string) => Reponse> = {
   fibre(liste, code) {
     const { communes, trimestre } = liste as CommunesFibre
     return { nom: communes[code]!.nom, texte: raconterFibre(communes[code]!, trimestre), points: [] }
+  },
+  elections(liste, code) {
+    const elections = liste as CommunesElections
+    const commune = elections.communes[code]!
+    return { nom: commune.nom, texte: raconterElections(commune, elections), points: [] }
   },
 }
 

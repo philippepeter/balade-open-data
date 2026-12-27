@@ -34,6 +34,7 @@ const chiffres = chiffresCles(theme.id as ThemePret, QUESTIONS)
           {q.id === 'population-prenoms' && <Prenom />}
           {q.id === 'risques-catastrophes' && <Commune sujet="risques" />}
           {q.id === 'numerique-cuivre' && <Commune sujet="fibre" />}
+          {q.id === 'elections-listes' && <Commune sujet="elections" />}
         </div>
       </section>
     ))}
