@@ -32,6 +32,8 @@ Le reste relève de choix de conception, validés avec le document.
 
 **Accueil** : 6 univers regroupant 29 thèmes, une carte par thème (un chiffre, une mini-courbe, une question) et le bouton « Surprends-moi ».
 
+En haut de l'accueil, un relief 3D montre le CO₂ par habitant de dix pays : une rangée par pays, une barre par an, la France en rouge. On le tourne au doigt, on lit une barre en la touchant ou avec les réglages « Pays » et « Année ». Un dessin fixe s'affiche d'abord et reste en place si la 3D n'est pas disponible. Le mouvement s'arrête avec un bouton, et ne démarre pas si le visiteur a réduit les animations.
+
 **Page de thème** : 3 ou 4 chiffres clés, puis au moins 2 « questions » (4 pour les trois thèmes pilotes), puis « À voir aussi ».
 
 **Une question** comprend : un titre sous forme de question, un graphique, une phrase à retenir, la source, la période couverte et la date de collecte. Elle a sa propre adresse, pour être partagée. Un filtre par région ou département apparaît seulement si les données le permettent.

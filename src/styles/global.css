@@ -57,6 +57,7 @@ a { color: inherit; text-decoration-color: var(--foret-trait); text-decoration-t
 a:hover { text-decoration-color: var(--rouge); }
 :focus-visible { outline: 3px solid var(--eau); outline-offset: 3px; }
 button, select, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
 
 .cadre { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
 .discret { color: var(--encre-2); font-size: 0.95rem; }

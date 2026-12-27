@@ -38,12 +38,76 @@ test('de l’accueil à une question', async ({ page }) => {
   await sansDebordement(page)
 })
 
-test('le relief se parcourt au clavier', async ({ page }) => {
+const sansWebGL = (page: Page) => page.addInitScript(() => {
+  const origine = HTMLCanvasElement.prototype.getContext
+  HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...reste: unknown[]) {
+    return type.startsWith('webgl') ? null : (origine as (...a: unknown[]) => unknown).call(this, type, ...reste)
+  } as typeof origine
+})
+
+test('l’accueil montre les pays en relief, et le mouvement s’arrête', async ({ page }) => {
   await page.goto('./')
-  const curseur = page.getByRole('slider')
-  await curseur.focus()
-  await curseur.press('Home')
-  await expect(page.locator('[data-heure]')).toHaveText('à 0 h')
+  await expect(page.locator('[data-zone] canvas')).toBeVisible()
+  await expect(page.locator('[data-zone] svg')).toBeHidden()
+  await expect(page.locator('[data-detail]')).toContainText('France')
+  const nom = page.locator('[data-zone] .nom').first()
+  const place = () => nom.getAttribute('style')
+  const avant = await place()
+  await expect.poll(place).not.toBe(avant)
+  await page.getByRole('button', { name: 'Arrêter le mouvement' }).click()
+  await expect(page.getByRole('button', { name: 'Reprendre le mouvement' })).toBeVisible()
+  await page.waitForTimeout(700)
+  const arret = await place()
+  await page.waitForTimeout(400)
+  expect(await place()).toBe(arret)
+  await sansDebordement(page)
+})
+
+test('le relief de l’accueil se lit au clavier', async ({ page }) => {
+  await page.goto('./')
+  const annee = page.getByRole('slider', { name: 'Année' })
+  await annee.focus()
+  await annee.press('Home')
+  await expect(page.locator('[data-detail]')).toHaveText('de CO₂ par habitant, France, 1990')
+  const avant = await page.locator('[data-valeur]').textContent()
+  await page.getByRole('combobox', { name: 'Pays' }).selectOption('Inde')
+  await expect(page.locator('[data-detail]')).toHaveText('de CO₂ par habitant, Inde, 1990')
+  expect(await page.locator('[data-valeur]').textContent()).not.toBe(avant)
+})
+
+test('sans WebGL, un dessin fixe remplace le relief', async ({ page }) => {
+  await sansWebGL(page)
+  await page.goto('./')
+  await page.getByRole('combobox', { name: 'Pays' }).selectOption('Japon')
+  await expect(page.locator('[data-detail]')).toContainText('Japon')
+  await expect(page.locator('[data-zone] svg')).toBeVisible()
+  await expect(page.locator('[data-zone] canvas')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Arrêter le mouvement' })).toBeHidden()
+})
+
+test('le relief ne bouge pas si le visiteur a réduit les animations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./')
+  await expect(page.locator('[data-zone] canvas')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Arrêter le mouvement' })).toBeHidden()
+  const nom = page.locator('[data-zone] .nom').first()
+  await expect(nom).toHaveAttribute('style', /translate/)
+  const place = await nom.getAttribute('style')
+  await page.waitForTimeout(400)
+  expect(await nom.getAttribute('style')).toBe(place)
+})
+
+test('toucher une barre lit sa valeur', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.locator('[data-zone] canvas')).toBeVisible()
+  await page.getByRole('button', { name: 'Arrêter le mouvement' }).click()
+  // Les barres mettent un instant à sortir du sol.
+  await expect(async () => {
+    await page.locator('[data-zone]').scrollIntoViewIfNeeded()
+    const cadre = (await page.locator('[data-zone]').boundingBox())!
+    await page.mouse.click(cadre.x + cadre.width * 0.45, cadre.y + cadre.height * 0.4)
+    await expect(page.locator('[data-detail]')).not.toContainText('France', { timeout: 200 })
+  }).toPass()
 })
 
 test('Surprends-moi change toujours de question', async ({ page }) => {
@@ -162,12 +226,7 @@ test('le globe ne se charge qu’à l’ouverture, puis suit l’indicateur', as
 })
 
 test('sans WebGL, la carte remplace le globe', async ({ page }) => {
-  await page.addInitScript(() => {
-    const origine = HTMLCanvasElement.prototype.getContext
-    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...reste: unknown[]) {
-      return type.startsWith('webgl') ? null : (origine as (...a: unknown[]) => unknown).call(this, type, ...reste)
-    } as typeof origine
-  })
+  await sansWebGL(page)
   await page.goto('comparer/')
   await page.getByRole('tab', { name: 'Globe' }).click()
   await expect(page.getByText("Le globe 3D n'est pas disponible")).toBeVisible()

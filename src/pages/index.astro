@@ -1,7 +1,7 @@
 ---
 import Balise from '../components/Balise.astro'
 import Etincelle from '../components/Etincelle.astro'
-import Relief from '../components/Relief.astro'
+import Profondeur from '../components/Profondeur.astro'
 import { chiffresCles } from '../chiffres.ts'
 import { QUESTIONS, INDICATEURS } from '../donnees.ts'
 import Page from '../layouts/Page.astro'
@@ -48,11 +48,10 @@ const ouverts = UNIVERS.map((univers) => ({
 })).filter((u) => u.themes.length)
 ---
 <Page section="themes">
-  <div class="cadre ouverture">
+  <Profondeur i={INDICATEURS.find((x) => x.id === 'co2-habitant')!}>
     <h1>Promenez-vous dans les chiffres de la France et du monde</h1>
     <p>Des questions simples, des données publiques, et un sentier qui mène de l'une à l'autre.</p>
-  </div>
-  <Relief q={q('energie-heure-de-pointe')} />
+  </Profondeur>
 
   <section class="cadre" id="themes">
     <h2>Les sentiers ouverts</h2>
@@ -103,9 +102,6 @@ const ouverts = UNIVERS.map((univers) => ({
   </section>
 </Page>
 <style>
-  .ouverture { padding-top: clamp(1.2rem, 4vw, 3rem); }
-  .ouverture h1 { max-width: 16em; }
-  .ouverture p { margin-top: 0.9rem; font-size: 1.2rem; max-width: 34em; }
   h2 + p { margin-top: 0.5rem; }
   section { margin-top: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 1rem; }
   h3 { display: flex; align-items: center; gap: 0.65rem; }

@@ -1,0 +1,75 @@
+---
+import { ecrireAdresse } from '../comparaison.ts'
+import { lien } from '../liens.ts'
+import type { Indicateur } from '../modele.ts'
+import { projeter, ranger, RELIEF, reperesPays, VUE } from '../profondeur.ts'
+
+interface Props { i: Indicateur }
+const { i } = Astro.props
+const { annees, rangees } = ranger(i)
+const france = rangees.findIndex((r) => r.code === 'FRA')
+const reperes = reperesPays(rangees.map((r) => r.code))
+const max = Math.max(...rangees.flatMap((r) => r.valeurs))
+const periode = `de ${annees[0]} à ${annees.at(-1)}`
+const comparer = lien('comparer/') + ecrireAdresse({ indicateur: i.id, pays: ['FRA', 'USA', 'CHN', 'DEU', 'IND'] })
+
+/** Le dessin fixe : une silhouette par pays, vue du même endroit que la 3D. */
+const { largeur, profondeur, hauteur } = RELIEF
+const ecran = (x: number, y: number, z: number) => projeter([x, y, z], VUE).map((v, k) => (k ? -1 : 1) * Math.round(v * 500)) as [number, number]
+const silhouettes = rangees.map(({ code, nom, valeurs }, l) => {
+  const z = ((l + 0.5) / rangees.length - 0.5) * profondeur
+  const x = (c: number) => (c / annees.length - 0.5) * largeur
+  const haut = valeurs.flatMap((v, c) => [ecran(x(c), (hauteur * v) / max, z), ecran(x(c + 1), (hauteur * v) / max, z)])
+  return { code, nom, bord: ecran(-largeur / 2 - 0.15, 0, z), trace: `M${[ecran(x(0), 0, z), ...haut, ecran(x(annees.length), 0, z)].map((p) => p.join(' ')).join('L')}Z` }
+})
+---
+<div class="cadre ouverture" data-profondeur>
+  <div class="titre"><slot /></div>
+  <div class="zone" data-zone aria-hidden="true">
+    <svg viewBox="-720 -500 1400 1000" data-fixe>
+      {silhouettes.map((s) => <path class:list={{ france: s.code === 'FRA' }} d={s.trace} />)}
+      {silhouettes.filter((s) => reperes.includes(s.code)).map((s) => <text x={s.bord[0]} y={s.bord[1]} text-anchor="end">{s.nom}</text>)}
+    </svg>
+  </div>
+  <div class="lecture">
+    <p aria-live="polite"><strong data-valeur></strong> <span data-detail></span></p>
+    <div class="reglages">
+      <div><label for="relief-pays">Pays</label><select id="relief-pays" data-pays>{rangees.map((r, k) => <option value={k} selected={k === france}>{r.nom}</option>)}</select></div>
+      <div class="annee"><label for="relief-annee">Année</label><input id="relief-annee" type="range" min="0" max={annees.length - 1} value={annees.length - 1} data-annee /></div>
+    </div>
+    <p class="discret">Le CO₂ émis par habitant, {periode} : une rangée par pays, la France en rouge. Source : {i.source.nom}. <a href={comparer}>Comparer ces pays</a></p>
+    <button class="bouton" type="button" data-mouvement hidden>Arrêter le mouvement</button>
+  </div>
+  <script type="application/json" data-relief set:html={JSON.stringify({ annees, rangees, reperes })} />
+</div>
+<script>
+  import '../scripts/profondeur.ts'
+</script>
+<style>
+  .ouverture { display: grid; gap: 1.2rem 2rem; padding-top: clamp(0.6rem, 2vw, 1.6rem); }
+  .titre > :global(p) { margin-top: 0.9rem; font-size: 1.2rem; max-width: 34em; }
+  .zone { position: relative; height: 18rem; user-select: none; -webkit-user-select: none; }
+  .zone svg { display: block; overflow: visible; width: 100%; height: 100%; }
+  .zone path { fill: color-mix(in srgb, var(--foret-trait) 65%, var(--plan)); stroke: var(--plan); stroke-width: 2; }
+  .zone path:global(.choisi) { fill: var(--eau); }
+  .zone path.france { fill: var(--rouge); }
+  .zone text { font-size: 46px; fill: var(--encre-2); }
+  .zone :global(canvas) { position: absolute; inset: 0; display: block; cursor: grab; touch-action: pan-y; }
+  .zone :global(canvas:active) { cursor: grabbing; }
+  .zone :global(.nom) { position: absolute; inset: 0 auto auto 0; font-size: 0.85rem; line-height: 1; color: var(--encre-2); white-space: nowrap; pointer-events: none; }
+  .zone :global(.nom.france) { color: var(--rouge); font-weight: 650; }
+  .lecture { display: grid; gap: 0.9rem; justify-items: start; }
+  .lecture strong { display: block; font-size: 1.9rem; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .reglages { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; width: 100%; }
+  .reglages label { display: block; font-weight: 600; }
+  select { padding: 0.45rem 0.7rem; background: var(--surface); border: 2px solid var(--trait); border-radius: 2px; }
+  .annee { flex: 1 1 11rem; max-width: 22rem; }
+  input { width: 100%; min-height: 2.6rem; accent-color: var(--rouge); cursor: ew-resize; }
+  @media (max-width: 799px) { .zone :global(.nom.large) { display: none; } }
+  @media (min-width: 800px) {
+    .ouverture { grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); }
+    .titre :global(h1) { font-size: clamp(2.3rem, 1rem + 2.6vw, 3.3rem); }
+    .zone { grid-area: 1 / 2 / 3 / 3; height: clamp(24rem, 42vw, 34rem); align-self: center; }
+    .zone text { font-size: 27px; }
+  }
+</style>
