@@ -112,6 +112,15 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(haut.y, '%', 1), nom: `par an, l'évolution de la population la plus forte : ${haut.x}`, detail: `de ${departements.periode.debut} à ${departements.periode.fin}` },
     ]
   },
+  sante: (q) => {
+    const [vie, medecins, medicaments] = [q('sante-esperance'), q('sante-medecins'), premier(q('sante-medicaments'))]
+    const [femmes, hommes, bas] = [dernier(vie, 'Femmes'), dernier(vie, 'Hommes'), dernier(medecins)]
+    return [
+      { valeur: nombre(femmes.y, 'ans', 1), nom: `d'espérance de vie pour une femme, ${nombre(hommes.y, 'ans', 1)} pour un homme`, detail: `en ${femmes.x}` },
+      { valeur: nombre(bas.y), nom: `généralistes pour 100 000 habitants, département de ${bas.x}`, detail: `en ${medecins.periode.fin}` },
+      { valeur: nombre(medicaments.y, 'Md€', 1), nom: `remboursés pour la famille « ${medicaments.x.toLowerCase()} »`, detail: `en ${q('sante-medicaments').periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

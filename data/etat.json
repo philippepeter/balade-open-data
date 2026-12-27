@@ -140,5 +140,15 @@
       "questions/population-meres.json",
       "documents/prenoms.json"
     ]
+  },
+  "sante": {
+    "collecteLe": "2026-12-27T13:37:31.622Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/sante-esperance.json",
+      "questions/sante-medecins.json",
+      "questions/sante-medicaments.json",
+      "questions/sante-deces.json"
+    ]
   }
 }

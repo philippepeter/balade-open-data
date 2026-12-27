@@ -15,6 +15,7 @@ const ORDRE = [
   'argent-public-dette', 'argent-public-depenses', 'argent-public-impot',
   'commerce-partenaires', 'commerce-produits', 'commerce-solde',
   'population-prenoms', 'population-naissances', 'population-departements', 'population-meres',
+  'sante-esperance', 'sante-medecins', 'sante-medicaments', 'sante-deces',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',
