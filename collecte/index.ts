@@ -19,8 +19,9 @@ import { superieur } from './sources/superieur.ts'
 import { eau } from './sources/eau.ts'
 import { nature } from './sources/nature.ts'
 import { risques } from './sources/risques.ts'
+import { agriculture } from './sources/agriculture.ts'
 
-const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, population, sante, solidarite, education, superieur, eau, nature, risques, ...COLLECTEURS_PAYS]
+const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, population, sante, solidarite, education, superieur, eau, nature, risques, agriculture, ...COLLECTEURS_PAYS]
 
 const { values, positionals: demandes } = parseArgs({ allowPositionals: true, options: { forcer: { type: 'string' } } })
 const forcer = values.forcer || undefined

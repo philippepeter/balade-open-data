@@ -28,11 +28,14 @@ export const POPULATION = jeuInsee('DS_ESTIMATION_POPULATION', 'estimations de p
 export const choisir = (observations: Observation[], dims: Record<string, string>) =>
   observations.filter((o) => Object.entries(dims).every(([k, v]) => o.dims[k] === v))
 
+/** L'Insee et Eurostat ne nomment pas la période pareil. */
+const periodeDe = ({ dims }: Observation) => dims.TIME_PERIOD ?? dims.time!
+
 /** Une valeur par période, dans l'ordre. Deux valeurs pour une période : la requête est trop large. */
 export function parPeriode(observations: Observation[], quoi: string): { x: string; y: number }[] {
   const points = observations
     .filter((o): o is Observation & { y: number } => o.y !== null)
-    .map((o) => ({ x: o.dims.TIME_PERIOD!, y: o.y }))
+    .map((o) => ({ x: periodeDe(o), y: o.y }))
     .sort((a, b) => a.x.localeCompare(b.x))
   if (!points.length) throw new Error(`${quoi} : aucune valeur`)
   if (new Set(points.map((p) => p.x)).size !== points.length) throw new Error(`${quoi} : plusieurs valeurs pour une même période`)

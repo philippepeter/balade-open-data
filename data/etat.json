@@ -317,5 +317,17 @@
       "documents/communes/974.json",
       "documents/communes/976.json"
     ]
+  },
+  "agriculture": {
+    "collecteLe": "2026-12-27T16:07:25.518Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/agriculture-bio.json",
+      "questions/agriculture-bio-evolution.json",
+      "questions/agriculture-cultures.json",
+      "questions/agriculture-vaches.json",
+      "questions/agriculture-pesticides.json",
+      "questions/agriculture-empreinte.json"
+    ]
   }
 }

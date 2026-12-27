@@ -174,6 +174,15 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(100 * Math.round(chaleur.y! / 100)), nom: 'décès environ attribués à la chaleur', detail: `à l'été ${chaleur.x}` },
     ]
   },
+  agriculture: (q) => {
+    const [part, vaches, cultures] = [dernier(q('agriculture-bio-evolution')), dernier(q('agriculture-vaches')), q('agriculture-cultures')]
+    const premiere = cultures.points[0]!
+    return [
+      { valeur: nombre(part.y, '%', 1), nom: 'des terres agricoles en bio', detail: `en ${part.x}` },
+      { valeur: nombre(vaches.y, 'millions', 1), nom: 'de vaches laitières', detail: `fin ${vaches.x}` },
+      { valeur: nombre(premiere.y! / 1000, 'millions', 1), nom: `d'hectares pour la première culture : ${premiere.x.toLowerCase()}`, detail: `en ${cultures.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {
