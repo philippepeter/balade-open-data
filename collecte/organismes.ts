@@ -1,4 +1,5 @@
 import type { Source } from '../src/modele.ts'
+import departements from './departements.json' with { type: 'json' }
 import type { Observation } from './lecteurs.ts'
 
 const LICENCE_INSEE = 'Licence Ouverte 2.0'
@@ -46,4 +47,11 @@ export function parSecteur(observations: Observation[], attendus: string[]): { x
     if (nom && y !== null) totaux.set(nom, (totaux.get(nom) ?? 0) + y)
   }
   return [...totaux].map(([x, y]) => ({ x, y })).sort((a, b) => b.y - a.y)
+}
+
+const DEPARTEMENTS: Record<string, string> = departements
+const DEPARTEMENTS_MIN = 95
+export const nomDepartement = (code: string): string | undefined => DEPARTEMENTS[code]
+export function exigerDepartements(nombre: number, quoi: string) {
+  if (nombre < DEPARTEMENTS_MIN) throw new Error(`${quoi} : ${nombre} départements au lieu de ${DEPARTEMENTS_MIN} au moins`)
 }

@@ -58,6 +58,16 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(premier(hausse).y, '%', 1), nom: `de hausse pour la catégorie « ${premier(hausse).x.toLowerCase()} »`, detail: `de ${hausse.periode.debut} à ${hausse.periode.fin}` },
     ]
   },
+  emploi: (q) => {
+    const [taux, salaires, fh] = [dernier(q('emploi-chomage')), q('emploi-salaires'), q('emploi-femmes-hommes')]
+    const [femmes, hommes] = [dernier(fh, 'Femmes'), dernier(fh, 'Hommes')]
+    const ecart = 100 * (1 - femmes.y! / hommes.y!)
+    return [
+      { valeur: nombre(taux.y, '%', 1), nom: 'des actifs sont au chômage', detail: lirePeriode(taux.x) },
+      { valeur: nombre(salaires.points.find((p) => p.x === 'Secteur privé')!.y, '€'), nom: 'net par mois en moyenne dans le privé', detail: `en ${salaires.periode.fin}` },
+      { valeur: nombre(Math.abs(ecart), '%', 1), nom: `de salaire en ${ecart < 0 ? 'plus' : 'moins'} pour les femmes dans le privé`, detail: `en ${femmes.x}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

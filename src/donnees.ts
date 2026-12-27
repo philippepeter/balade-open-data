@@ -9,6 +9,7 @@ const ORDRE = [
   'climat-plus-chaud', 'climat-jours-chauds', 'climat-gel', 'climat-pluie',
   'croissance-richesse', 'croissance-annees', 'croissance-secteurs',
   'prix-hausses', 'prix-cent-euros', 'prix-inflation',
+  'emploi-chomage', 'emploi-departements', 'emploi-salaires', 'emploi-femmes-hommes',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',
