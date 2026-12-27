@@ -8,7 +8,10 @@ export function nombre(v: Valeur, unite?: string, decimales = 0): string {
     minimumFractionDigits: decimales,
     maximumFractionDigits: decimales,
   }).format(v)
-  return unite ? texte + INSECABLE + unite : texte
+  if (!unite) return texte
+  // « 1,8 million », mais « 2,0 millions » : le pluriel commence à deux.
+  const singulier = /^milli(on|ard)s$/.test(unite) && Math.abs(Number(v.toFixed(decimales))) < 2
+  return texte + INSECABLE + (singulier ? unite.slice(0, -1) : unite)
 }
 
 /** Une case vide n'est pas un zéro : elle devient null. */

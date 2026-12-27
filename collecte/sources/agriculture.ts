@@ -40,9 +40,9 @@ export function construireAgriculture(bio: Ligne[], cultures: Observation[], vac
   const [bio0, bio1, pic] = [evolutionBio[0]!, evolutionBio.at(-1)!, maximum(evolutionBio)]
   const parDepartement = bio
     .filter((l) => l.annee === bio1.x && valeur(l, 'valeur') !== null)
-    .map((l) => ({ x: nomDepartement(texte(l, 'code')) ?? texte(l, 'nom'), y: arrondir(valeur(l, 'valeur')!, 1) }))
+    .map((l) => ({ x: nomDepartement(texte(l, 'code')) ?? texte(l, 'nom'), y: valeur(l, 'valeur')! }))
   exigerDepartements(parDepartement.map((p) => p.x), 'bio', SANS_CHAMPS)
-  const rangs = extremes(parDepartement, COUPURE)
+  const rangs = extremes(parDepartement, COUPURE, 1)
   const [haut, bas] = [rangs[0]!, rangs.at(-1)!]
 
   const surfaces = (annee: string) =>

@@ -50,3 +50,7 @@ test('une somme et une inversion ne se coupent pas en fin de ligne', () => {
   expect(typo('Les prix montent-ils encore ? Peut-on ?')).toContain('montent-\u2060ils')
   expect(typo('169 pour 10 000 habitants en 2025')).toBe('169 pour 10\u00a0000 habitants en 2025')
 })
+test('le pluriel de million commence à deux', () => {
+  expect([1.8, 1.96, 2.4, 0.5].map((v) => nombre(v, 'millions', 1).replace('\u00a0', ' '))).toEqual(['1,8 million', '2,0 millions', '2,4 millions', '0,5 million'])
+  expect(nombre(1.2, 'milliards', 1)).toBe('1,2\u00a0milliard')
+})

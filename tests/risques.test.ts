@@ -15,31 +15,37 @@ test('cinq questions complètes', () => {
 })
 
 const ligne = (code: string, type: string, debut: string, fin = debut) => `1;${code};Aix;;;13;Bouches-du-Rhône;93;;;;;${type};${debut} 00:00:00.000;${fin} 00:00:00.000;2025-07-09 00:00:00.000\n`
-test('une catastrophe répétée compte une fois', async () => {
+test('une catastrophe répétée, ou inscrite sous deux causes, est un seul événement', async () => {
   const lire = (...lignes: string[]) => compterCatastrophes(flux(Buffer.from(lignes.join(''))))
   const r = await lire(
     ligne('13001', 'Inondations', '2020-01-01'), ligne('13001', 'Inondations', '2020-01-01'), ligne('13001', 'Inondations', '2021-01-01'),
     ligne('13001', 'Sécheresse', '2022-04-01'), ligne('13001', 'Retrait-gonflement des argiles', '2022-04-01'),
+    ligne('13001', 'Mouvements de terrain', '2021-01-01'),
+    ligne('13001', 'Cyclones / Tempêtes', '1982-11-06', '1982-11-10'), ligne('13001', 'Inondations', '1982-11-06', '1982-11-10'),
     ligne('13001', 'Inondations', '1999-12-25', '1999-12-29'), ligne('13001', 'Mouvements de terrain', '1999-12-25', '1999-12-29'),
   )
-  expect(r.communes.get('13001')).toEqual({ nom: 'Aix', departement: '13', types: { Inondation: 2, Sécheresse: 1, 'Tempête de 1999': 1 }, derniere: '2022' })
+  expect(r.communes.get('13001')).toEqual({ nom: 'Aix', departement: '13', types: { Inondation: 2, Sécheresse: 1, 'Mouvement de terrain': 1, 'Tempête de 1982': 1, 'Tempête de 1999': 1 }, evenements: 5, derniere: '2022' })
   expect(r.jusqua).toBe('2025-07')
   await expect(lire(ligne('13001', 'Météorite', '2020-01-01'))).rejects.toThrow('Météorite')
   await expect(compterCatastrophes(flux(Buffer.from('1;2;3\n')))).rejects.toThrow('3 colonnes au lieu de 16')
 })
-test('le classement met à part la tempête de 1999', () => {
+test('le classement met à part les tempêtes de 1982 et de 1999', () => {
   const q = question('risques-catastrophes', { ...reconnaissances, jusqua: '2025-07' })
-  expect(q.points.map((p) => p.x)).not.toContain('Tempête de 1999')
+  expect(q.points.map((p) => p.x)).not.toEqual(expect.arrayContaining([expect.stringMatching(/^Tempête de/)]))
   expect(q.points.every((p) => p.y! > 0)).toBe(true)
-  expect(lisible(q.retenir)).toContain('tempête de décembre 1999')
+  expect(lisible(q.retenir)).toMatch(/novembre 1982 \(\d+ communes\) et décembre 1999 \(\d+ communes\)/)
   expect(q.limite).toContain('juillet 2025')
+  expect(q.limite).toContain('un même événement peut avoir plusieurs causes')
   expect(q.periode.debut).toBe('1982')
 })
 test('l’air, polluant par polluant', () => {
   const q = question('risques-air')
   expect(q.points).toHaveLength(12)
   expect(q.points[0]).toEqual({ x: '2009', y: 17.2, serie: "Dioxyde d'azote" })
-  expect(lisible(q.retenir)).toContain("dioxyde d'azote (−69 %)")
+  expect(lisible(q.retenir)).toContain('particules PM10 (−49 %)')
+  // La série saute entre 2015 et 2016 : la baisse se lit seulement après.
+  expect(lisible(q.retenir)).toContain("Le dioxyde d'azote a baissé de 44 % depuis 2016")
+  expect(q.retenir).not.toContain('69')
   expect(lisible(q.retenir)).toContain('ozone (+3 %)')
   expect(lisible(q.retenir)).toContain('96 départements sur 96')
   expect(() => construire(reconnaissances, air.filter((l) => l.code !== '33'))).toThrow('Gironde')

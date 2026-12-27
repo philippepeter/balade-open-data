@@ -15,18 +15,23 @@ function lireRadon(classe: string): 1 | 2 | 3 {
 }
 
 /** Un fichier par département : le visiteur ne charge que le sien. La liste complète des communes vient du fichier du radon. */
-export function fichiersCommunes({ communes: reconnues }: Reconnaissances, radon: Ligne[]): Record<string, Communes> {
+export function fichiersCommunes({ communes: reconnues, jusqua }: Reconnaissances, radon: Ligne[]): Record<string, Communes> {
   const fichiers: Record<string, Communes> = {}
   const ajouter = (code: string, nom: string, classe: 1 | 2 | 3 | null) => {
     const departement = departementDe(code)
     const nomComplet = nomDepartement(departement)
     // Quelques communes d'outre-mer sont hors des départements.
     if (!nomComplet) return
-    const { communes } = (fichiers[`communes/${departement}`] ??= { departement: nomComplet, communes: {} })
+    const { communes } = (fichiers[`communes/${departement}`] ??= { departement: nomComplet, jusqua, communes: {} })
     const connue = communes[code]
-    // Une ville en arrondissements garde le potentiel le plus fort des siens.
-    if (connue) connue.radon = classe && connue.radon ? (Math.max(classe, connue.radon) as 1 | 2 | 3) : (classe ?? connue.radon)
-    else communes[code] = { nom, radon: classe, types: reconnues.get(code)?.types ?? {}, derniere: reconnues.get(code)?.derniere ?? null }
+    if (!connue) {
+      const { types = {}, evenements = 0, derniere = null } = reconnues.get(code) ?? {}
+      communes[code] = { nom, radon: classe, types, evenements, derniere }
+    } else if (classe && connue.radon && classe !== connue.radon) {
+      // Une ville en arrondissements garde le potentiel le plus fort des siens, et le dit.
+      connue.radon = Math.max(classe, connue.radon) as 1 | 2 | 3
+      connue.radonInegal = true
+    }
   }
   const annee = radon.map((l) => texte(l, 'annee')).reduce((a, b) => (b > a ? b : a))
   for (const l of radon.filter((r) => r.annee === annee)) {

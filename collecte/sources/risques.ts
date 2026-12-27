@@ -1,8 +1,8 @@
 import { lirePeriode, nombre } from '../../src/format.ts'
 import type { Question } from '../../src/modele.ts'
-import { CATNAT, telechargerCatastrophes, TEMPETE_1999, type Reconnaissances } from '../catastrophes.ts'
+import { CATNAT, telechargerCatastrophes, TEMPETES, type Reconnaissances } from '../catastrophes.ts'
 import { fichiersCommunes } from '../communes.ts'
-import { ecolab, jeuDatagouv, jeuEcolab } from '../datagouv.ts'
+import { ecolab, jeuDatagouv, jeuEcolab, REVUE } from '../datagouv.ts'
 import { eurostat, texte, valeur, type Ligne, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
 import { choisir, exigerDepartements, jeuEurostat, nomDepartement } from '../organismes.ts'
@@ -13,7 +13,10 @@ const CHALEUR = '6b22b0b8aadc54c8ad722d7c'
 const RADON = '6adffb69047a1040af6990ee'
 const OUTRE_MER = ['971', '972', '973', '974', '976']
 
-const POLLUANTS = [['NO2', "Dioxyde d'azote"], ['PM10', 'Particules PM10'], ['PM2.5', 'Particules fines PM2,5'], ['O3', 'Ozone']] as const
+const AZOTE = "Dioxyde d'azote"
+/** La série saute entre 2015 et 2016 dans presque tous les départements. */
+const RUPTURE_AZOTE = '2016'
+const POLLUANTS = [['NO2', AZOTE], ['PM10', 'Particules PM10'], ['PM2.5', 'Particules fines PM2,5'], ['O3', 'Ozone']] as const
 /** Moyenne annuelle conseillée par l'Organisation mondiale de la santé depuis 2021, en µg/m³. */
 const SEUIL_OMS = 5
 
@@ -46,9 +49,12 @@ export function construireRisques({ communes, jusqua }: Reconnaissances, air: Li
 
   const totaux = new Map<string, number>()
   for (const { types } of communes.values()) for (const [type, n] of Object.entries(types)) totaux.set(type, (totaux.get(type) ?? 0) + n)
-  const tempete = totaux.get(TEMPETE_1999)
-  if (!tempete) throw new Error('catastrophes naturelles : tempête de 1999 absente')
-  const catastrophes = [...totaux].filter(([type]) => type !== TEMPETE_1999 && type !== 'Autre').map(([x, y]) => ({ x, y })).sort((a, b) => b.y - a.y)
+  const tempetes = TEMPETES.map(({ type, nom }) => {
+    const n = totaux.get(type)
+    if (!n) throw new Error(`catastrophes naturelles : ${type} absente`)
+    return `${nom} (${nombre(n)} communes)`
+  })
+  const catastrophes = [...totaux].filter(([type]) => type !== 'Autre' && !TEMPETES.some((t) => t.type === type)).map(([x, y]) => ({ x, y })).sort((a, b) => b.y - a.y)
   const [c1, c2] = catastrophes as [{ x: string; y: number }, { x: string; y: number }]
 
   const anneesAir = [...new Set(air.map((l) => texte(l, 'annee')))].sort()
@@ -60,10 +66,12 @@ export function construireRisques({ communes, jusqua }: Reconnaissances, air: Li
   const moyenne = (v: number[]) => v.reduce((s, y) => s + y, 0) / v.length
   const [a0, a1] = [anneesAir[0]!, anneesAir.at(-1)!]
   const pollution = POLLUANTS.map(([code, serie]) => ({ serie, points: anneesAir.map((x) => ({ x, y: moyenne(mesurer(code, x)), serie })) }))
-  const evolutions = pollution.map(({ serie, points }) => {
-    const ecart = Math.round(100 * (points.at(-1)!.y / points[0]!.y - 1))
+  const variation = (points: { x: string; y: number }[], depuis = a0) => Math.round(100 * (points.at(-1)!.y / points.find((p) => p.x === depuis)!.y - 1))
+  const evolutions = pollution.filter(({ serie }) => serie !== AZOTE).map(({ serie, points }) => {
+    const ecart = variation(points)
     return `${serie.charAt(0).toLowerCase()}${serie.slice(1)} (${ecart < 0 ? '−' : '+'}${nombre(Math.abs(ecart), '%')})`
   })
+  const azote = variation(pollution.find(({ serie }) => serie === AZOTE)!.points, RUPTURE_AZOTE)
   const fines = mesurer('PM2.5', a1)
 
   const anneesChaleur = [...new Set(chaleur.map((l) => texte(l, 'annee')))].sort()
@@ -98,23 +106,23 @@ export function construireRisques({ communes, jusqua }: Reconnaissances, air: Li
       ...commun,
       id: 'risques-catastrophes',
       titre: 'Quelles catastrophes touchent nos communes ?',
-      retenir: `Depuis 1982, les deux causes les plus fréquentes de reconnaissance en catastrophe naturelle sont « ${c1.x.toLowerCase()} » (${nombre(c1.y)} fois) et « ${c2.x.toLowerCase()} » (${nombre(c2.y)} fois). La tempête de décembre 1999 a touché à elle seule ${nombre(tempete)} communes : elle est comptée à part.`,
+      retenir: `Depuis 1982, les deux causes les plus fréquentes de reconnaissance en catastrophe naturelle sont « ${c1.x.toLowerCase()} » (${nombre(c1.y)} fois) et « ${c2.x.toLowerCase()} » (${nombre(c2.y)} fois). Deux tempêtes hors norme sont comptées à part : ${liste(tempetes)}.`,
       graphique: { type: 'barres', unite: '', mesure: 'Reconnaissances, commune par commune', axeX: 'Catastrophe', decimales: 0 },
       points: catastrophes,
       source: jeuDatagouv(CATNAT, 'Ministère de la Transition écologique, arrêtés de catastrophe naturelle (base Gaspar)'),
       periode: { debut: '1982', fin: jusqua },
-      limite: `Une inondation qui touche dix communes compte dix fois. Un arrêté permet d'être indemnisé : il ne mesure pas la gravité. En métropole, les dégâts du vent sont couverts par l'assurance habituelle et n'apparaissent presque pas. Les derniers arrêtés du fichier datent de ${lirePeriode(jusqua)}.`,
+      limite: `Une inondation qui touche dix communes compte dix fois, et un même événement peut avoir plusieurs causes, comme une inondation avec un mouvement de terrain. Un arrêté permet d'être indemnisé : il ne mesure pas la gravité. « Cyclone ou tempête » date surtout des années 1980 : depuis 1990, l'assurance habituelle couvre les dégâts du vent en métropole. Les derniers arrêtés du fichier datent de ${lirePeriode(jusqua)}.`,
     },
     {
       ...commun,
       id: 'risques-air',
       titre: "L'air est-il plus propre qu'avant ?",
-      retenir: `Entre ${a0} et ${a1} : ${liste(evolutions)}. En ${a1}, les particules fines dépassent encore la moyenne conseillée par l'OMS (${SEUIL_OMS} µg/m³) dans ${fines.filter((y) => y > SEUIL_OMS).length} départements sur ${fines.length}.`,
+      retenir: `Entre ${a0} et ${a1} : ${liste(evolutions)}. Le dioxyde d'azote a ${azote < 0 ? 'baissé' : 'augmenté'} de ${nombre(Math.abs(azote), '%')} depuis ${RUPTURE_AZOTE}. En ${a1}, les particules fines dépassent encore la moyenne conseillée par l'OMS (${SEUIL_OMS} µg/m³) dans ${fines.filter((y) => y > SEUIL_OMS).length} départements sur ${fines.length}.`,
       graphique: { type: 'courbe', unite: 'µg/m³', mesure: 'Moyenne des départements', axeX: 'Année', decimales: 1 },
       points: pollution.flatMap(({ points }) => points.map((p) => ({ ...p, y: arrondir(p.y, 1) }))),
       source: jeuEcolab(AIR, "concentration de polluants dans l'air, d'après l'Ineris"),
       periode: { debut: a0, fin: a1 },
-      limite: "Pollution de fond, en France métropolitaine : près d'une route à fort trafic, l'air est plus chargé. Mesures des stations complétées par un modèle. Chaque département pèse autant, quelle que soit sa population. Le dioxyde d'azote chute d'un coup entre 2015 et 2016 : un changement de calcul n'est pas exclu. L'ozone se forme au soleil à partir d'autres polluants.",
+      limite: "Pollution de fond, en France métropolitaine : près d'une route à fort trafic, l'air est plus chargé. Mesures des stations complétées par un modèle. Chaque département pèse autant, quelle que soit sa population. Le dioxyde d'azote chute d'un coup entre 2015 et 2016, sans doute à cause d'un changement de calcul : mieux vaut ne pas comparer avant et après. L'ozone se forme au soleil à partir d'autres polluants." + REVUE,
     },
     {
       ...commun,
@@ -125,7 +133,7 @@ export function construireRisques({ communes, jusqua }: Reconnaissances, air: Li
       points: etes,
       source: jeuEcolab(CHALEUR, "décès attribuables à la chaleur, d'après Santé publique France"),
       periode: { debut: etes[0]!.x, fin: ete.x },
-      limite: "France métropolitaine, du 1er juin au 15 septembre, pendant les canicules et en dehors. C'est une estimation statistique, avec une marge d'erreur : la chaleur est rarement inscrite comme cause de décès, car elle aggrave surtout des maladies. La série commence après l'été 2003.",
+      limite: "France métropolitaine, du 1er juin au 15 septembre, pendant les canicules et en dehors. C'est une estimation statistique, avec une marge d'erreur : la chaleur est rarement inscrite comme cause de décès, car elle aggrave surtout des maladies. La série commence après l'été 2003." + REVUE,
     },
     {
       ...commun,
@@ -147,7 +155,7 @@ export function construireRisques({ communes, jusqua }: Reconnaissances, air: Li
       points: destinations.flatMap(({ points }) => points),
       source: jeuEurostat('env_wasmun', 'déchets municipaux'),
       periode: { debut: d0, fin: d1 },
-      limite: "Déchets des ménages et des petits commerces, apports en déchèterie compris ; pas ceux des usines ni des chantiers. La méthode a changé en 2024 : cette année se compare avec prudence aux précédentes. Presque toute l'incinération produit de la chaleur ou de l'électricité. Une partie de ce qui est trié ne peut pas être recyclée.",
+      limite: "Déchets des ménages et des petits commerces, apports en déchèterie compris ; pas ceux des usines ni des chantiers. Déchets produits et déchets traités sont comptés séparément : les trois parts ne tombent pas exactement sur le total. La méthode a changé en 2024 : cette année se compare avec prudence aux précédentes. Presque toute l'incinération produit de la chaleur ou de l'électricité. Une partie de ce qui est trié ne peut pas être recyclée.",
     },
   ]
 }

@@ -1,6 +1,6 @@
 import { nombre } from '../../src/format.ts'
 import type { Question } from '../../src/modele.ts'
-import { ecolab, jeuEcolab } from '../datagouv.ts'
+import { ecolab, jeuEcolab, REVUE } from '../datagouv.ts'
 import { GBIF, telechargerObservations, type Observations } from '../gbif.ts'
 import { eurostat, texte, valeur, type Ligne, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
@@ -127,7 +127,7 @@ export function construireNature(sols: Observation[], terres: Ligne[], forets: L
       points: extremes(boisees, COUPURE),
       source: jeuEcolab(FORETS, "taux de boisement, d'après l'inventaire forestier de l'IGN"),
       periode: { debut: anneeForets, fin: anneeForets },
-      limite: `Les ${COUPURE} parts les plus fortes et les ${COUPURE} plus faibles. Sans Paris, les Hauts-de-Seine, la Seine-Saint-Denis, le Val-de-Marne, les Yvelines, l'Essonne et le Val-d'Oise, qui n'ont pas de chiffre séparé, ni l'outre-mer, absent de cette source. Une grande forêt n'est pas toujours une forêt riche en espèces.`,
+      limite: `Les ${COUPURE} parts les plus fortes et les ${COUPURE} plus faibles. Sans Paris, les Hauts-de-Seine, la Seine-Saint-Denis, le Val-de-Marne, les Yvelines, l'Essonne et le Val-d'Oise, qui n'ont pas de chiffre séparé, ni l'outre-mer, absent de cette source. Une grande forêt n'est pas toujours une forêt riche en espèces.${REVUE}`,
     },
     {
       ...commun,
@@ -171,7 +171,7 @@ export const nature: Collecteur = {
     const fin = new Date().getFullYear() - 1
     const [sols, oiseaux, terres, forets, observations] = await Promise.all([
       eurostat('statistics', 'lan_lcv_ovw', { geo: 'FR', unit: 'PC', landcover: Object.keys(SOLS) }),
-      eurostat('statistics', 'env_bio3', { statinfo: 'SME', unit: 'I90' }),
+      eurostat('statistics', 'env_bio3', { geo: 'EU27_2020', statinfo: 'SME', unit: 'I90' }),
       ecolab(TERRES, 'departement', ['secteur_enaf', 'valeur'], 'terres construites'),
       ecolab(FORETS, 'departement', ['valeur'], 'forêts'),
       telechargerObservations([String(fin - 10), String(fin)]),

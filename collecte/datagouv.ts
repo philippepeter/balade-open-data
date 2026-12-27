@@ -38,6 +38,8 @@ export async function ecolab(id: string, maille: Maille, champs: string[], quoi:
 }
 
 export const jeuDatagouv = (id: string, nom: string): Source => ({ nom, url: `https://www.data.gouv.fr/datasets/${id}`, licence: LICENCE_ETAT })
+/** Le ministère revoit certains de ses indicateurs, et le signale sur leur fiche. */
+export const REVUE = ' Le ministère indique que cet indicateur est en cours de revue.'
 export const jeuEcolab = (id: string, nom: string): Source => jeuDatagouv(id, `Ministère de la Transition écologique, ${nom}`)
 
 interface OptionsCsv {

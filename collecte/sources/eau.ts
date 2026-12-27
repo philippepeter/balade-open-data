@@ -1,6 +1,6 @@
 import { nombre } from '../../src/format.ts'
 import type { Question } from '../../src/modele.ts'
-import { ecolab, jeuDatagouv, jeuEcolab } from '../datagouv.ts'
+import { ecolab, jeuDatagouv, jeuEcolab, REVUE } from '../datagouv.ts'
 import { texte, valeur, type Ligne } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
 import { exigerDepartements, nomDepartement } from '../organismes.ts'
@@ -57,7 +57,7 @@ export function construireEau(prelevements: Prelevements, usages: Ligne[], baign
   const [microbesFin, chimieFin, pic] = [part(prelevements[fin]!.microbes), chimie.at(-1)!, maximum(chimie)]
   const robinet = Object.entries(prelevements[fin]!.departements).flatMap(([code, mesures]) => {
     const x = nomDepartement(code)
-    return x ? [{ x, y: arrondir(part(mesures), 1) }] : []
+    return x ? [{ x, y: part(mesures) }] : []
   })
   exigerDepartements(robinet.map((d) => d.x), 'eau du robinet')
   const [haut, bas] = [maximum(robinet), minimum(robinet)]
@@ -80,7 +80,7 @@ export function construireEau(prelevements: Prelevements, usages: Ligne[], baign
   exigerDepartements([...sites.keys()], 'baignade')
   const compter = (lignes: Ligne[], qualite?: string) =>
     lignes.reduce((s, l) => s + (l.niveau_qualite_eau_baignade !== 'Non classé' && (!qualite || l.niveau_qualite_eau_baignade === qualite) ? (valeur(l, 'valeur') ?? 0) : 0), 0)
-  const plages = [...sites].filter(([, l]) => compter(l) >= SITES_MIN).map(([x, l]) => ({ x, y: arrondir((100 * compter(l, 'Excellente')) / compter(l), 1) }))
+  const plages = [...sites].filter(([, l]) => compter(l) >= SITES_MIN).map(([x, l]) => ({ x, y: (100 * compter(l, 'Excellente')) / compter(l) }))
   const [propre, moins] = [maximum(plages), minimum(plages)]
   const tous = [...sites.values()].flat()
 
@@ -107,7 +107,7 @@ export function construireEau(prelevements: Prelevements, usages: Ligne[], baign
       titre: "Où l'eau du robinet dépasse-t-elle le plus souvent une limite chimique ?",
       retenir: `En ${fin}, la part de prélèvements au-dessus d'une limite chimique va de ${nombre(bas.y, '%', 1)} (${bas.x}) à ${nombre(haut.y, '%', 1)} (${haut.x}).`,
       graphique: { type: 'barres', unite: '%', mesure: "Prélèvements au-dessus d'une limite chimique", axeX: 'Département', coupure: COUPURE, decimales: 1 },
-      points: extremes(robinet, COUPURE),
+      points: extremes(robinet, COUPURE, 1),
       source: CONTROLE,
       periode: { debut: fin, fin },
       limite: `Les ${COUPURE} parts les plus fortes et les ${COUPURE} plus faibles. Dépasser une limite ne veut pas dire que l'eau est dangereuse. Un réseau en difficulté est contrôlé plus souvent, ce qui gonfle la part. Pour votre commune, la mairie affiche les derniers résultats.`,
@@ -129,10 +129,10 @@ export function construireEau(prelevements: Prelevements, usages: Ligne[], baign
       titre: "Où l'eau de baignade est-elle la meilleure ?",
       retenir: `En ${saison}, dans les ${plages.length} départements qui comptent au moins ${SITES_MIN} sites, la part d'eaux classées « excellentes » va de ${nombre(moins.y, '%', 1)} (${moins.x}) à ${nombre(propre.y, '%', 1)} (${propre.x}). Dans tout le pays, ${nombre(compter(tous, 'Insuffisante'))} sites sur ${nombre(compter(tous))} ont une eau insuffisante.`,
       graphique: { type: 'barres', unite: '%', mesure: 'Sites à la qualité « excellente »', axeX: 'Département', coupure: COUPURE, decimales: 1 },
-      points: extremes(plages, COUPURE),
+      points: extremes(plages, COUPURE, 1),
       source: jeuEcolab(BAIGNADE, 'qualité des eaux de baignade'),
       periode: { debut: saison, fin: saison },
-      limite: `Mer, lacs et rivières. Les ${COUPURE} meilleures parts et les ${COUPURE} plus faibles, là où il y a au moins ${SITES_MIN} sites classés. La note vient de deux bactéries mesurées sur quatre saisons : « bonne » et « suffisante » permettent aussi de se baigner. Elle ne dit rien des algues, des déchets ni des courants.`,
+      limite: `Mer, lacs et rivières. Les ${COUPURE} meilleures parts et les ${COUPURE} plus faibles, là où il y a au moins ${SITES_MIN} sites classés. La note vient de deux bactéries mesurées sur quatre saisons : « bonne » et « suffisante » permettent aussi de se baigner. Elle ne dit rien des algues, des déchets ni des courants.${REVUE}`,
     },
     {
       ...commun,

@@ -64,3 +64,21 @@ test('le fichier en panne se redemande', async ({ page }) => {
   await champ.press('Enter')
   await expect(page.locator('[data-commune-nom]')).toHaveText('Marseille (Bouches-du-Rhône)')
 })
+
+test('une réponse en retard ne s’affiche pas après un changement d’avis', async ({ page }) => {
+  let liberer = () => {}
+  const attente = new Promise<void>((r) => { liberer = r })
+  await page.route('**/donnees/communes/13.json', async (r) => { await attente; await r.continue() })
+  await page.goto(QUESTION)
+  await page.getByLabel('Votre département').selectOption('13')
+  const champ = page.getByLabel('Votre commune')
+  await champ.fill('Marseille')
+  await champ.press('Enter')
+  await page.getByLabel('Votre département').selectOption('')
+  const arrivee = page.waitForResponse('**/donnees/communes/13.json')
+  liberer()
+  await (await arrivee).finished()
+  await page.waitForTimeout(200)
+  await expect(page.locator('[data-commune-nom]')).toBeHidden()
+  expect(page.url()).not.toContain('#commune')
+})

@@ -14,8 +14,10 @@ const test = base.extend<{ erreurs: string[] }>({
 
 /** Nombre de questions publiées par thème. */
 const PAR_THEME = new Map<string, number>()
+const DATEES = new Set<string>()
 for (const f of readdirSync('data/questions')) {
-  const { theme } = JSON.parse(readFileSync(`data/questions/${f}`, 'utf8')) as { theme: string }
+  const { theme, titre, graphique } = JSON.parse(readFileSync(`data/questions/${f}`, 'utf8')) as { theme: string; titre: string; graphique: { axeX: string } }
+  if (/^(Année|Rentrée|Trimestre|Mois)/.test(graphique.axeX)) DATEES.add(titre)
   PAR_THEME.set(theme, (PAR_THEME.get(theme) ?? 0) + 1)
 }
 
@@ -165,6 +167,8 @@ test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
   await expect(ouverts.getByRole('heading', { level: 3 })).toHaveText(['Vivre et apprendre', "L'économie", 'La planète'])
   const vivre = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'Vivre et apprendre' }) })
   await expect(vivre.getByRole('link')).toHaveCount(6)
+  // Une petite courbe ne relie que des dates, jamais des catégories.
+  for (const titre of await ouverts.locator('.question').allTextContents()) expect(DATEES).toContain(titre.replace(/\u2060/g, '').replace(/\u00a0/g, ' '))
   const planete = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'La planète' }) })
   await expect(planete.getByRole('link')).toHaveCount(6)
   // Le chiffre d'une carte répond à la question posée au-dessus.

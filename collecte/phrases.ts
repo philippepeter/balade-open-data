@@ -11,10 +11,11 @@ export function evolution(avant: number, apres: number): 'hausse' | 'baisse' | '
 export type Plein = Point & { y: number }
 export const pleins = (points: Point[]) => points.filter((p): p is Plein => p.y !== null)
 
-/** Les n plus fortes valeurs puis les n plus faibles, sans doublon. */
-export function extremes(points: Point[], n = 5): Plein[] {
+/** Les n plus fortes valeurs puis les n plus faibles, sans doublon. Le classement se fait avant l'arrondi. */
+export function extremes(points: Point[], n = 5, decimales?: number): Plein[] {
   const tries = pleins(points).sort((a, b) => b.y - a.y || a.x.localeCompare(b.x, 'fr'))
-  return tries.length <= 2 * n ? tries : [...tries.slice(0, n), ...tries.slice(-n)]
+  const garde = tries.length <= 2 * n ? tries : [...tries.slice(0, n), ...tries.slice(-n)]
+  return decimales === undefined ? garde : garde.map((p) => ({ ...p, y: arrondir(p.y, decimales) }))
 }
 
 /** a, b et c */

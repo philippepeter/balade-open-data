@@ -67,6 +67,7 @@ function preparer(zone: HTMLElement) {
     zone.querySelector('datalist')!.replaceChildren(...Object.values(communes.communes).map((c) => new Option(c.nom, c.nom)))
 
   departement.addEventListener('change', async () => {
+    demande++ // Une réponse encore en route ne doit plus s'afficher.
     // Une saisie faite avant de choisir le département est gardée.
     if (montree) champ.value = ''
     montrer('')
@@ -79,6 +80,7 @@ function preparer(zone: HTMLElement) {
 
   zone.querySelector('form')!.addEventListener('submit', async (e) => {
     e.preventDefault()
+    demande++
     const saisie = champ.value.trim()
     adresse(null)
     if (!departement.value) return montrer("Choisissez d'abord votre département.")
@@ -88,7 +90,7 @@ function preparer(zone: HTMLElement) {
     const code = chercher(communes, saisie)
     if (code) {
       adresse(code)
-      return montrer(raconter(communes.communes[code]!), communes.communes[code]!, communes.departement)
+      return montrer(raconter(communes.communes[code]!, communes.jusqua), communes.communes[code]!, communes.departement)
     }
     const proches = proposer(communes, saisie)
     montrer(`Aucune commune « ${saisie} » dans ce département.${proches.length ? ` Noms proches : ${proches.join(', ')}.` : ' Une commune qui a fusionné porte son nouveau nom.'}`)
@@ -105,7 +107,7 @@ function preparer(zone: HTMLElement) {
     lister(communes)
     const commune = communes.communes[code]
     champ.value = commune?.nom ?? ''
-    if (commune) montrer(raconter(commune), commune, communes.departement)
+    if (commune) montrer(raconter(commune, communes.jusqua), commune, communes.departement)
     else montrer('')
   }
   addEventListener('hashchange', () => void depuisAdresse())
