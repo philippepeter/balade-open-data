@@ -242,6 +242,14 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(particuliers.points.find((p) => p.x === 'Particuliers et sociétés')!.y, '%'), nom: 'des monuments historiques appartiennent à des particuliers ou à des sociétés', detail: `en ${particuliers.periode.fin}` },
     ]
   },
+  sport: (q) => {
+    const [licences, associations, europe] = [q('sport-licences'), dernier(q('sport-associations')), q('sport-europe')]
+    return [
+      { valeur: nombre(premier(licences).y! / 1e6, 'millions', 1), nom: `de licences pour le premier sport : ${premier(licences).x.toLowerCase()}`, detail: `en ${licences.periode.fin}` },
+      { valeur: nombre(associations.y), nom: "associations créées dans l'année", detail: `en ${associations.x}` },
+      { valeur: nombre(europe.points.find((p) => p.x === 'France')!.y, '%'), nom: "des habitants font au moins 150 minutes d'activité physique par semaine", detail: `en ${europe.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

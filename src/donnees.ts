@@ -33,6 +33,7 @@ const ORDRE = [
   'justice-prisons', 'justice-etablissements', 'justice-motifs', 'justice-ages', 'justice-dehors', 'justice-depenses', 'justice-confiance', 'justice-infractions',
   'securite-delits', 'securite-cambriolages', 'securite-homicides', 'securite-quartier', 'securite-pompiers', 'securite-incendies', 'securite-defense', 'securite-femmes',
   'culture-sorties', 'culture-musees', 'culture-visites', 'culture-monuments', 'culture-siecles', 'culture-proprietaires', 'culture-livres', 'culture-journaux', 'culture-festivals',
+  'sport-licences', 'sport-femmes', 'sport-ages', 'sport-equipements', 'sport-piscines', 'sport-europe', 'sport-associations', 'sport-projets',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

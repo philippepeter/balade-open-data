@@ -632,5 +632,19 @@
       "questions/culture-journaux.json",
       "questions/culture-festivals.json"
     ]
+  },
+  "sport": {
+    "collecteLe": "2026-12-27T21:02:11.189Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/sport-licences.json",
+      "questions/sport-femmes.json",
+      "questions/sport-ages.json",
+      "questions/sport-equipements.json",
+      "questions/sport-piscines.json",
+      "questions/sport-europe.json",
+      "questions/sport-associations.json",
+      "questions/sport-projets.json"
+    ]
   }
 }

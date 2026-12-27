@@ -1,0 +1,389 @@
+{
+  "observations" : [ {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2024",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "_T",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1029.8
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2024",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "OTH_NON_RENTED_ACCOM",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 19.6
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2024",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "HOTEL",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 165.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2024",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "OTH_RENTED_ACCOM",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 56.8
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2024",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "SECOND_HOME",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 141.5
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2024",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "CAMPING",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 69.7
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2024",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "RENTAL",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 178.3
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2024",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "FRIENDS_FAMILY",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 398.9
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2025",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "CAMPING",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 70.8
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2025",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "HOTEL",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 171.3
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2025",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "OTH_RENTED_ACCOM",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 57.6
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2025",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "_T",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 1020.6
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2025",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "RENTAL",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 176.9
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2025",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "SECOND_HOME",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 134.9
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2025",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "OTH_NON_RENTED_ACCOM",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 22.5
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "1",
+      "UNIT_MULT" : "6"
+    },
+    "dimensions" : {
+      "GEO" : "2025-FRANCE-FM",
+      "SEASONAL_ADJUST" : "N",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "TRAVEL_DEST" : "_T",
+      "MODE_TRANSPORT" : "_T",
+      "FREQ" : "A",
+      "TIME_PERIOD" : "2025",
+      "UNIT_MEASURE" : "NR",
+      "TYPE_TOUR_ACCOMODATION" : "FRIENDS_FAMILY",
+      "TRAVEL_REASON" : "VST_PERSO"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 386.6
+      }
+    }
+  } ],
+  "identifier" : "DS_SUIVI_DDE_TOUR",
+  "paging" : {
+    "first" : "https://api.insee.fr/melodi/data/DS_SUIVI_DDE_TOUR?TOUR_MEASURE=NIGHT_SPENT&TRAVEL_REASON=VST_PERSO&FREQ=A&MODE_TRANSPORT=_T&TRAVEL_DEST=_T&TIME_PERIOD=2025&TIME_PERIOD=2024&maxResult=5000&page=1"
+  },
+  "publisher" : {
+    "id" : "INSEE",
+    "label" : [ {
+      "content" : "Institut national de la statistique et des etudes economiques (INSEE)",
+      "lang" : "fr"
+    }, {
+      "content" : "National Institute of Statistics and Economic Studies",
+      "lang" : "en"
+    } ]
+  },
+  "title" : {
+    "en" : "Monitoring tourist demand ",
+    "fr" : "Suivi de la demande touristique"
+  }
+}
