@@ -23,6 +23,17 @@ export function choisirDernier(jeu: unknown, motif: RegExp, quoi: string): strin
   return trouves.reduce((a, b) => (b.title > a.title ? b : a)).url
 }
 
+/** Un fichier par an, dont le titre ou l'adresse porte l'année : du plus ancien au plus récent. */
+export function choisirParAnnee(jeu: unknown, motif: RegExp, quoi: string): { annee: string; url: string }[] {
+  const { resources = [] } = (jeu ?? {}) as { resources?: { title: string; url: string }[] }
+  const trouves = resources.flatMap(({ title, url }) => {
+    const annee = (motif.exec(title) ?? motif.exec(url))?.[1]
+    return annee ? [{ annee, url }] : []
+  })
+  if (!trouves.length) throw new Error(`${quoi} : fichier introuvable`)
+  return trouves.sort((a, b) => a.annee.localeCompare(b.annee))
+}
+
 export async function dernierFichier(id: string, motif: RegExp, quoi: string, delai?: number): Promise<Response> {
   const jeu = await (await telecharger(`https://www.data.gouv.fr/api/1/datasets/${id}/`)).json()
   return telecharger(choisirDernier(jeu, motif, quoi), delai ? { delai } : {})

@@ -58,6 +58,8 @@ const CATALOGUE: (Fiche & { origine: Origine })[] = [
     ['inegalites', 'SI.POV.GINI', 'Plateforme pauvreté et inégalités', 'Inégalités', 'indice de Gini', "De 0 (tout le monde a le même niveau de vie) à 100 (une personne a tout). Selon les pays, l'enquête mesure le revenu ou la consommation."],
     ['education', 'SE.XPD.TOTL.GD.ZS', 'UNESCO', "Dépenses d'éducation", '% du PIB', "Dépenses publiques d'éducation, rapportées à la richesse produite."],
     ['femmes-parlement', 'SG.GEN.PARL.ZS', 'Union interparlementaire', 'Femmes au Parlement', '%', 'Part des sièges occupés par des femmes à la chambre basse ou unique du Parlement.'],
+    ['homicides', 'VC.IHR.PSRC.P5', "Office des Nations unies contre la drogue et le crime", 'Homicides', 'pour 100 000 habitants', "Personnes tuées volontairement par quelqu'un d'autre, hors guerres, pour 100 000 habitants. Chaque pays compte à sa façon."],
+    ['defense', 'MS.MIL.XPND.GD.ZS', "Institut international de recherche sur la paix de Stockholm", 'Dépenses militaires', '% du PIB', 'Dépenses pour les armées, pensions des militaires comprises, rapportées à la richesse produite.'],
     ['recherche', 'GB.XPD.RSDV.GD.ZS', 'UNESCO', 'Dépenses de recherche', '% du PIB', 'Dépenses publiques et privées de recherche et développement, rapportées à la richesse produite.'],
   ]),
   ...bm('Planète et numérique', [

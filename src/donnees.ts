@@ -30,11 +30,12 @@ const ORDRE = [
   'territoires-communes', 'territoires-permis', 'territoires-construction', 'territoires-secondaires', 'territoires-friches', 'territoires-travail', 'territoires-outre-mer',
   'elections-participation', 'elections-departements', 'elections-blancs', 'elections-listes', 'elections-une-voix', 'elections-femmes', 'elections-maires', 'elections-metiers', 'elections-partis',
   'justice-prisons', 'justice-etablissements', 'justice-motifs', 'justice-ages', 'justice-dehors', 'justice-depenses', 'justice-confiance', 'justice-infractions',
+  'securite-delits', 'securite-cambriolages', 'securite-homicides', 'securite-quartier', 'securite-pompiers', 'securite-incendies', 'securite-defense', 'securite-femmes',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',
   'population', 'plus-65-ans', 'fecondite', 'esperance-vie', 'sante',
-  'inegalites', 'education', 'femmes-parlement', 'recherche',
+  'inegalites', 'education', 'femmes-parlement', 'recherche', 'homicides', 'defense',
   'co2-habitant', 'renouvelables', 'forets', 'co2-electricite', 'internet',
 ]
 const ranger = <T extends { id: string }>(liste: T[], ordre: string[]) => liste.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id))

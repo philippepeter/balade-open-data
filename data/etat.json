@@ -30,7 +30,7 @@
     ]
   },
   "pays": {
-    "collecteLe": "2026-12-27T17:41:42.685Z",
+    "collecteLe": "2026-12-27T18:37:02.687Z",
     "statut": "ok",
     "fichiers": [
       "pays/pib-habitant.json",
@@ -45,6 +45,8 @@
       "pays/inegalites.json",
       "pays/education.json",
       "pays/femmes-parlement.json",
+      "pays/homicides.json",
+      "pays/defense.json",
       "pays/recherche.json",
       "pays/co2-habitant.json",
       "pays/renouvelables.json",
@@ -499,6 +501,20 @@
       "questions/justice-depenses.json",
       "questions/justice-confiance.json",
       "questions/justice-infractions.json"
+    ]
+  },
+  "securite": {
+    "collecteLe": "2026-12-27T18:37:02.687Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/securite-delits.json",
+      "questions/securite-cambriolages.json",
+      "questions/securite-homicides.json",
+      "questions/securite-quartier.json",
+      "questions/securite-pompiers.json",
+      "questions/securite-incendies.json",
+      "questions/securite-defense.json",
+      "questions/securite-femmes.json"
     ]
   }
 }

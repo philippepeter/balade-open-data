@@ -226,6 +226,14 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(depenses.points.find((p) => p.x === 'France')!.y, '€'), nom: 'dépensés par habitant pour les tribunaux', detail: `en ${depenses.periode.fin}` },
     ]
   },
+  securite: (q) => {
+    const [appels, delits, armee] = [q('securite-pompiers'), dernier(q('securite-delits'), 'Violences sexuelles'), dernier(q('securite-defense'), 'France')]
+    return [
+      { valeur: nombre(somme(appels.points) / 1000, 'millions', 1), nom: "d'interventions des pompiers", detail: `en ${appels.periode.fin}` },
+      { valeur: nombre(1000 * delits.y!), nom: 'victimes environ de violences sexuelles enregistrées par la police et la gendarmerie', detail: `en ${delits.x}` },
+      { valeur: nombre(armee.y, '%', 1), nom: 'de la richesse produite consacrés à la défense', detail: `en ${armee.x}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {
