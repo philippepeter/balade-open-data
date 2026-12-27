@@ -161,5 +161,15 @@
       "questions/solidarite-retraites.json",
       "questions/solidarite-accessibilite.json"
     ]
+  },
+  "education": {
+    "collecteLe": "2026-12-27T13:43:14.241Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/education-bac.json",
+      "questions/education-generation.json",
+      "questions/education-milieu.json",
+      "questions/education-public-prive.json"
+    ]
   }
 }

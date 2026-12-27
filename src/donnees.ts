@@ -17,6 +17,7 @@ const ORDRE = [
   'population-prenoms', 'population-naissances', 'population-departements', 'population-meres',
   'sante-esperance', 'sante-medecins', 'sante-medicaments', 'sante-deces',
   'solidarite-pauvrete', 'solidarite-ecart', 'solidarite-privations', 'solidarite-retraites', 'solidarite-accessibilite',
+  'education-bac', 'education-generation', 'education-milieu', 'education-public-prive',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

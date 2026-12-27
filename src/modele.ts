@@ -15,7 +15,7 @@ export interface Source {
   licence: string
 }
 
-export type ThemePret = 'energie' | 'immobilier' | 'climat' | 'croissance' | 'prix' | 'emploi' | 'entreprises' | 'epargne' | 'argent-public' | 'commerce' | 'population' | 'sante' | 'solidarite'
+export type ThemePret = 'energie' | 'immobilier' | 'climat' | 'croissance' | 'prix' | 'emploi' | 'entreprises' | 'epargne' | 'argent-public' | 'commerce' | 'population' | 'sante' | 'solidarite' | 'education'
 
 export interface Question {
   id: string
