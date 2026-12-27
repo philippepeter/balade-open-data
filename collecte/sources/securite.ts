@@ -181,7 +181,7 @@ export function construireSecurite({ delinquance, homicides, quartier, intervent
       id: 'securite-pompiers',
       titre: 'Pourquoi appelle-t-on les pompiers ?',
       retenir: `En ${interventions.annee}, les pompiers sont intervenus ${nombre(total / 1e6, 'millions', 1)} de fois : ${nombre((100 * secours) / total, '%')} pour porter secours à une personne, ${nombre((100 * motifs.get('Incendies')!) / total, '%')} pour un incendie. Ils se sont aussi déplacés ${nombre(interventions.guepes)} fois pour des guêpes, des frelons ou des abeilles.`,
-      graphique: { type: 'barres', unite: 'milliers', mesure: "Interventions dans l'année", axeX: "Motif d'appel", decimales: 0 },
+      graphique: { type: 'barres', unite: '', mesure: "Milliers d'interventions dans l'année", axeX: "Motif d'appel", decimales: 0 },
       points: [...motifs].map(([x, y]) => ({ x, y: arrondir(y / 1000) })).sort((a, b) => Number(a.x === 'Autres') - Number(b.x === 'Autres') || b.y - a.y),
       source: SECOURS,
       periode: { debut: interventions.annee, fin: interventions.annee },

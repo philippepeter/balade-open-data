@@ -74,9 +74,9 @@ Inventaire du 27/12/2026 sur data.gouv.fr (78 320 jeux, 1 655 API) : les 200 jeu
 | **Circuler et se connecter** | Transports et routes | Quand ont lieu les accidents ? Où covoiture-t-on ? | Ministère de l'Intérieur, Registre de covoiturage, Aviation civile, Insee, Eurostat |
 |  | Numérique et télécoms | Où en est la fibre ? Où capte-t-on mal ? | Arcep, ANCT, Eurostat |
 |  | Territoires et urbanisme (outre-mer) | Où construit-on ? Quelles friches attendent une nouvelle vie ? | API Géo, Insee, SDES, Eurostat, Cartofriches (Cerema) |
-| **La vie publique** | Élections et politique (Parlement, élus) | Où vote-t-on le plus ? Qui sont nos élus ? | Ministère de l'Intérieur |
-|  | Justice et droit | Combien de lois changent chaque année ? Que jugent les tribunaux ? | LEGI, Ministère de la Justice |
-|  | Sécurité, secours et défense | Comment évolue la délinquance enregistrée ? Pour quoi appelle-t-on les pompiers ? | Ministère de l'Intérieur |
+| **La vie publique** | Élections et politique (Parlement, élus) | Vote-t-on moins qu'avant ? Où vote-t-on le plus ? | Ministère de l'Intérieur (résultats réunis sur data.gouv.fr, Répertoire national des élus), Commission des comptes de campagne |
+|  | Justice et droit | Les prisons sont-elles pleines ? Pourquoi est-on en prison ? | Ministère de la Justice, Eurostat. Le nombre de lois (LEGI) est reporté : son hébergement n'est pas ouvert à la collecte |
+|  | Sécurité, secours et défense | Quels délits augmentent ? Pourquoi appelle-t-on les pompiers ? | Ministère de l'Intérieur, Ministère des Armées, Eurostat |
 | **Sortir et découvrir** | Culture, médias et patrimoine | Où sont les monuments historiques ? Que regarde-t-on à la télévision ? | Ministère de la Culture, CNC |
 |  | Sport et associations | Quels sports pratique-t-on, et où ? Combien d'associations naissent chaque année ? | Ministère des Sports, INJEP, JOAFE |
 |  | Tourisme et loisirs | Que visite-t-on près de chez soi ? Où sont les lieux touristiques ? | DATAtourisme |
@@ -103,13 +103,13 @@ Le visiteur choisit un indicateur, puis jusqu'à 6 pays. La France est préséle
 
 **Globe 3D** : une vue animée du monde, en relief selon l'indicateur, que l'on fait tourner. La carte plate la remplace sur les appareils qui ne la supportent pas.
 
-### 19 indicateurs de départ
+### 21 indicateurs
 
 | Domaine | Indicateurs |
 |---|---|
 | Économie | PIB par habitant (pouvoir d'achat), croissance, inflation, chômage, dette publique (FMI) |
 | Population et santé | Population, part des 65 ans et plus, fécondité, espérance de vie, dépenses de santé |
-| Société | Inégalités (indice de Gini), dépenses d'éducation, femmes au Parlement, recherche |
+| Société | Inégalités (indice de Gini), dépenses d'éducation, femmes au Parlement, recherche, homicides, dépenses militaires |
 | Planète et numérique | CO₂ par habitant, part des renouvelables, forêts, CO₂ de l'électricité (Our World in Data), accès à internet |
 
 18 viennent de la Banque mondiale. Couverture mesurée depuis 2020 : de 110 pays (recherche) à 217 (population), et 116 pour les inégalités. Écartés : la dette vue par la Banque mondiale (rien pour la France) et les arrivées de touristes (rien après 2020 pour la France).

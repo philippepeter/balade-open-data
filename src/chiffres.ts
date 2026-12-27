@@ -227,10 +227,10 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
     ]
   },
   securite: (q) => {
-    const [appels, delits, armee] = [q('securite-pompiers'), dernier(q('securite-delits'), 'Violences sexuelles'), dernier(q('securite-defense'), 'France')]
+    const [feux, delits, armee] = [dernier(q('securite-incendies')), dernier(q('securite-delits'), 'Violences sexuelles'), dernier(q('securite-defense'), 'France')]
     return [
-      { valeur: nombre(somme(appels.points) / 1000, 'millions', 1), nom: "d'interventions des pompiers", detail: `en ${appels.periode.fin}` },
-      { valeur: nombre(1000 * delits.y!), nom: 'victimes environ de violences sexuelles enregistrées par la police et la gendarmerie', detail: `en ${delits.x}` },
+      { valeur: nombre(1000 * feux.y!), nom: 'incendies ont mobilisé les pompiers', detail: `en ${feux.x}` },
+      { valeur: nombre(1000 * delits.y!), nom: 'victimes de violences sexuelles enregistrées par la police et la gendarmerie', detail: `en ${delits.x}` },
       { valeur: nombre(armee.y, '%', 1), nom: 'de la richesse produite consacrés à la défense', detail: `en ${armee.x}` },
     ]
   },

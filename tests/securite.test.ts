@@ -104,7 +104,7 @@ test('le fichier de la dernière année se choisit d’après son adresse', () =
   expect(() => choisirParAnnee({}, /(\d{4})/, 'pompiers')).toThrow(/pompiers/)
 })
 test('trois chiffres clés datés', () => {
-  expect(chiffresCles('securite', questions).map((c) => lisible(c.valeur))).toEqual(['4,8 millions', '132 100', '1,9 %'])
+  expect(chiffresCles('securite', questions).map((c) => lisible(c.valeur))).toEqual(['234 700', '132 100', '1,9 %'])
 })
 test('le comparateur connaît les homicides et la défense', () => {
   expect(INDICATEURS.filter((i) => ['homicides', 'defense'].includes(i.id)).map((i) => [i.domaine, i.unite])).toEqual([['Société', 'pour 100 000 habitants'], ['Société', '% du PIB']])

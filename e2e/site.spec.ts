@@ -180,7 +180,7 @@ test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
   await page.goto('./')
   const ouverts = page.locator('#themes')
   await expect(ouverts.getByRole('link')).toHaveCount(PAR_THEME.size)
-  await expect(ouverts.getByRole('heading', { level: 3 })).toHaveText(['Vivre et apprendre', "L'économie", 'La planète', 'Circuler et se connecter'])
+  await expect(ouverts.getByRole('heading', { level: 3 })).toHaveText(['Vivre et apprendre', "L'économie", 'La planète', 'Circuler et se connecter', 'La vie publique'])
   const vivre = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'Vivre et apprendre' }) })
   await expect(vivre.getByRole('link')).toHaveCount(6)
   // Une petite courbe ne relie que des dates, jamais des catégories.
@@ -189,6 +189,8 @@ test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
   await expect(planete.getByRole('link')).toHaveCount(6)
   const circuler = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'Circuler et se connecter' }) })
   await expect(circuler.getByRole('link')).toHaveCount(3)
+  const publique = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'La vie publique' }) })
+  await expect(publique.getByRole('link')).toHaveCount(3)
   // Le chiffre d'une carte répond à la question posée au-dessus.
   await expect(vivre.locator('li').filter({ hasText: 'Combien de jeunes ont le bac' })).toContainText("d'une génération a le bac")
   await expect(vivre.locator('li').filter({ hasText: 'la même retraite' })).toContainText('de retraite brute moyenne pour les femmes')
