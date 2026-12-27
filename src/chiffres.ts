@@ -68,6 +68,39 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(Math.abs(ecart), '%', 1), nom: `de salaire en ${ecart < 0 ? 'plus' : 'moins'} pour les femmes dans le privé`, detail: `en ${femmes.x}` },
     ]
   },
+  entreprises: (q) => {
+    const [creations, secteurs, faillites] = [q('entreprises-creations'), q('entreprises-secteurs'), dernier(q('entreprises-faillites'))]
+    return [
+      { valeur: nombre(faillites.y), nom: 'entreprises ont fait faillite', detail: `en ${faillites.x}` },
+      { valeur: nombre(premier(creations).y), nom: `créations pour 10 000 habitants, département de ${premier(creations).x}`, detail: `en ${creations.periode.fin}` },
+      { valeur: nombre(premier(secteurs).y, '%', 1), nom: `des créations concernent la catégorie « ${premier(secteurs).x.toLowerCase()} »`, detail: `en ${secteurs.periode.fin}` },
+    ]
+  },
+  epargne: (q) => {
+    const [credit, menages, livret] = [dernier(q('epargne-taux-logement')), dernier(q('epargne-menages')), dernier(q('epargne-livrets'), 'Livrets')]
+    return [
+      { valeur: nombre(credit.y, '%', 2), nom: "de taux d'intérêt moyen pour un logement", detail: lirePeriode(credit.x) },
+      { valeur: nombre(menages.y, '%', 1), nom: 'du revenu des ménages est mis de côté', detail: `en ${menages.x}` },
+      { valeur: nombre(livret.y, '%', 2), nom: 'de rendement moyen des livrets', detail: lirePeriode(livret.x) },
+    ]
+  },
+  'argent-public': (q) => {
+    const [dette, depenses, impot] = [dernier(q('argent-public-dette')), q('argent-public-depenses'), q('argent-public-impot')]
+    return [
+      { valeur: nombre(dette.y, '%', 1), nom: 'du produit intérieur brut : la dette publique', detail: lirePeriode(dette.x) },
+      { valeur: nombre(premier(depenses).y, '%', 1), nom: `des dépenses vont au domaine « ${premier(depenses).x.toLowerCase()} »`, detail: `en ${depenses.periode.fin}` },
+      { valeur: nombre(premier(impot).y, '€'), nom: `d'impôt sur le revenu par foyer, département de ${premier(impot).x}`, detail: `revenus de ${impot.periode.fin}` },
+    ]
+  },
+  commerce: (q) => {
+    const [solde, partenaires] = [q('commerce-solde'), q('commerce-partenaires')]
+    const [ventes, achats] = [dernier(solde, 'Exportations'), dernier(solde, 'Importations')]
+    return [
+      { valeur: nombre(ventes.y, 'Md€', 1), nom: "de marchandises vendues à l'étranger", detail: `en ${ventes.x}` },
+      { valeur: nombre(achats.y, 'Md€', 1), nom: "de marchandises achetées à l'étranger", detail: `en ${achats.x}` },
+      { valeur: nombre(premier(partenaires).y, 'Md€', 1), nom: `de ventes au premier partenaire : ${premier(partenaires).x}`, detail: `en ${partenaires.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

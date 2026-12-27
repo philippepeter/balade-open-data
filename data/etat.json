@@ -93,5 +93,41 @@
       "questions/emploi-salaires.json",
       "questions/emploi-femmes-hommes.json"
     ]
+  },
+  "entreprises": {
+    "collecteLe": "2026-12-27T12:04:07.896Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/entreprises-creations.json",
+      "questions/entreprises-secteurs.json",
+      "questions/entreprises-faillites.json"
+    ]
+  },
+  "epargne": {
+    "collecteLe": "2026-12-27T12:04:07.896Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/epargne-taux-logement.json",
+      "questions/epargne-menages.json",
+      "questions/epargne-livrets.json"
+    ]
+  },
+  "argent-public": {
+    "collecteLe": "2026-12-27T12:04:19.162Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/argent-public-dette.json",
+      "questions/argent-public-depenses.json",
+      "questions/argent-public-impot.json"
+    ]
+  },
+  "commerce": {
+    "collecteLe": "2026-12-27T12:04:19.162Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/commerce-partenaires.json",
+      "questions/commerce-produits.json",
+      "questions/commerce-solde.json"
+    ]
   }
 }

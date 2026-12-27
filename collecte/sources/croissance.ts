@@ -2,7 +2,7 @@ import { nombre } from '../../src/format.ts'
 import type { Question } from '../../src/modele.ts'
 import { melodi, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
-import { choisir, jeuInsee, parPeriode, parSecteur, SECTEURS } from '../organismes.ts'
+import { choisir, derniereAnnee, jeuInsee, parPeriode, parSecteur, SECTEURS } from '../organismes.ts'
 import { arrondir, liste, minimum } from '../phrases.ts'
 
 const PIB = jeuInsee('DD_CNA_AGREGATS', 'comptes nationaux annuels')
@@ -24,7 +24,7 @@ export function construireCroissance(pib: Observation[], variations: Observation
     ? `Depuis ${annees[0]!.x}, l'activité a connu ${reculs.length} ${reculs.length > 1 ? 'reculs' : 'recul'} : en ${liste(reculs.map((p) => p.x))}. Le plus fort : ${nombre(pire.y, '%', 1)} en ${pire.x}.`
     : `Depuis ${annees[0]!.x}, l'activité n'a jamais reculé sur une année entière. La plus faible hausse : ${nombre(pire.y, '%', 1)} en ${pire.x}.`
 
-  const annee = parPeriodeMax(secteurs)
+  const annee = derniereAnnee(secteurs, 'secteurs')
   const valeurs = parSecteur(choisir(secteurs, { TIME_PERIOD: annee }), Object.keys(SECTEURS))
   const total = valeurs.reduce((s, p) => s + p.y, 0)
   const parts = valeurs.map((p) => ({ x: p.x, y: arrondir((100 * p.y) / total, 1) }))
@@ -64,13 +64,6 @@ export function construireCroissance(pib: Observation[], variations: Observation
       limite: "Part de chaque secteur dans la valeur ajoutée. L'immobilier comprend les loyers que les propriétaires économisent en habitant chez eux.",
     },
   ]
-}
-
-/** L'année la plus récente présente dans le jeu. */
-function parPeriodeMax(observations: Observation[]): string {
-  const annees = observations.filter((o) => o.y !== null).map((o) => o.dims.TIME_PERIOD!)
-  if (!annees.length) throw new Error('secteurs : aucune valeur')
-  return annees.reduce((a, b) => (b > a ? b : a))
 }
 
 export const croissance: Collecteur = {

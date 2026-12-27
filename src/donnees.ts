@@ -1,7 +1,7 @@
 import isoPays from 'i18n-iso-countries'
-import francais from 'i18n-iso-countries/langs/fr.json'
 import etat from '../data/etat.json'
 import type { Etat, Indicateur, Question } from './modele.ts'
+import { nomPays } from './noms-pays.ts'
 
 const ORDRE = [
   'energie-heure-de-pointe', 'energie-origine', 'energie-hiver-ete', 'energie-solaire-eolien',
@@ -10,6 +10,10 @@ const ORDRE = [
   'croissance-richesse', 'croissance-annees', 'croissance-secteurs',
   'prix-hausses', 'prix-cent-euros', 'prix-inflation',
   'emploi-chomage', 'emploi-departements', 'emploi-salaires', 'emploi-femmes-hommes',
+  'entreprises-creations', 'entreprises-secteurs', 'entreprises-faillites',
+  'epargne-taux-logement', 'epargne-menages', 'epargne-livrets',
+  'argent-public-dette', 'argent-public-depenses', 'argent-public-impot',
+  'commerce-partenaires', 'commerce-produits', 'commerce-solde',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',
@@ -29,20 +33,11 @@ const COLLECTEURS: Record<string, string> = { dette: 'dette', 'co2-electricite':
 export const collecteQuestion = (q: Question) => ETAT[q.theme]!.collecteLe
 export const collecteIndicateur = (i: Indicateur) => ETAT[COLLECTEURS[i.id] ?? 'pays']!.collecteLe
 
-isoPays.registerLocale(francais)
-/** Noms absents de la liste ISO, ou plus courants en français. */
-const NOMS: Record<string, string> = {
-  XKX: 'Kosovo', CHI: 'Îles Anglo-Normandes', USA: 'États-Unis', GBR: 'Royaume-Uni', RUS: 'Russie',
-  KOR: 'Corée du Sud', PRK: 'Corée du Nord', IRN: 'Iran', SYR: 'Syrie', LAO: 'Laos', VNM: 'Viêt Nam', CZE: 'Tchéquie',
-  TWN: 'Taïwan', PSE: 'Palestine', TZA: 'Tanzanie', MDA: 'Moldavie', MKD: 'Macédoine du Nord', FSM: 'Micronésie',
-  BOL: 'Bolivie', VEN: 'Venezuela', BRN: 'Brunei',
-}
-
 export interface Pays {
   code: string
   nom: string
   numero: string
 }
 export const PAYS: Pays[] = [...new Set(INDICATEURS.flatMap((i) => Object.keys(i.valeurs)))]
-  .map((code) => ({ code, nom: NOMS[code] ?? isoPays.getName(code, 'fr') ?? code, numero: isoPays.alpha3ToNumeric(code) ?? '' }))
+  .map((code) => ({ code, nom: nomPays(code) ?? code, numero: isoPays.alpha3ToNumeric(code) ?? '' }))
   .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))

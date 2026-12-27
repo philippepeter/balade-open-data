@@ -1,14 +1,18 @@
 import { parseArgs } from 'node:util'
 import { executer, type Collecteur } from './moteur.ts'
 import { COLLECTEURS_PAYS } from './sources/pays.ts'
+import { argentPublic } from './sources/argent-public.ts'
 import { climat } from './sources/climat.ts'
+import { commerce } from './sources/commerce.ts'
 import { croissance } from './sources/croissance.ts'
 import { emploi } from './sources/emploi.ts'
 import { energie } from './sources/energie.ts'
+import { entreprises } from './sources/entreprises.ts'
+import { epargne } from './sources/epargne.ts'
 import { immobilier } from './sources/immobilier.ts'
 import { prix } from './sources/prix.ts'
 
-const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, ...COLLECTEURS_PAYS]
+const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, ...COLLECTEURS_PAYS]
 
 const { values, positionals: demandes } = parseArgs({ allowPositionals: true, options: { forcer: { type: 'string' } } })
 const forcer = values.forcer || undefined

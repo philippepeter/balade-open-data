@@ -30,6 +30,13 @@ export function parPeriode(observations: Observation[], quoi: string): { x: stri
   return points
 }
 
+/** L'année la plus récente qui a une valeur. */
+export function derniereAnnee(observations: Observation[], quoi: string): string {
+  const annees = observations.filter((o) => o.y !== null).map((o) => o.dims.TIME_PERIOD!)
+  if (!annees.length) throw new Error(`${quoi} : aucune valeur`)
+  return annees.reduce((a, b) => (b > a ? b : a))
+}
+
 /** Sections de la nomenclature d'activités, en mots courants. */
 export const SECTEURS: Record<string, string> = {
   A: 'Agriculture', B: 'Énergie, eau et mines', C: 'Industrie', D: 'Énergie, eau et mines', E: 'Énergie, eau et mines', F: 'Construction',
