@@ -54,8 +54,10 @@ interface OptionsCourbe {
   description: string
 }
 
-export function courbe(lignes: Ligne[], { largeur, unite, decimales, couleurs, description }: OptionsCourbe) {
+/** Une ligne à la valeur vide interrompt le tracé, sans le relier d'un bord à l'autre du trou. */
+export function courbe(toutes: (Omit<Ligne, 'y'> & { y: number | null })[], { largeur, unite, decimales, couleurs, description }: OptionsCourbe) {
   const mesure: Mesure = { unite, ...(decimales !== undefined && { decimales }) }
+  const lignes = toutes.filter((l): l is Ligne => l.y !== null)
   const plusieurs = couleurs.size > 1
   const xs = [...new Set(lignes.map((l) => l.x))]
   const nombres = typeof xs[0] === 'number'
@@ -67,6 +69,7 @@ export function courbe(lignes: Ligne[], { largeur, unite, decimales, couleurs, d
     return { x, y: ici[0]!.y, texte: [lirePeriode(String(x)), ...detail].join('\n') }
   })
   const fins = [...Map.groupBy(lignes, (l) => l.serie).values()].map((s) => s.at(-1)!)
+  const bornes = nombres ? [Math.min(...toutes.map((l) => l.x as number)), Math.max(...toutes.map((l) => l.x as number))] : []
   const heures = xs.every((x) => /^\d\d:\d\d$/.test(String(x)))
   return Plot.plot({
     width: largeur,
@@ -77,14 +80,14 @@ export function courbe(lignes: Ligne[], { largeur, unite, decimales, couleurs, d
     style,
     ariaLabel: description,
     x: nombres
-      ? { label: null, tickFormat: (d: number) => String(d), ticks: Math.max(3, Math.floor(largeur / 90)), interval: 1 }
+      ? { domain: bornes, label: null, tickFormat: (d: number) => String(d), ticks: Math.max(3, Math.floor(largeur / 90)), interval: 1 }
       : { type: 'point', domain: xs, label: null, ticks: reperesTemps(xs.map(String), largeur), tickFormat: (d: string) => (heures ? `${Number(d.slice(0, 2))} h` : d.slice(0, 4)) },
     y: { label: unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true },
     marks: [
       Plot.gridY({ stroke: 'var(--grille)', strokeOpacity: 1, ticks: 5 }),
       ...(lignes.some((l) => l.y < 0) ? [Plot.ruleY([0], { stroke: 'var(--encre-2)' })] : []),
       Plot.ruleX(bulles, Plot.pointerX({ x: 'x', stroke: 'var(--encre-2)' })),
-      Plot.line(lignes, { x: 'x', y: 'y', z: 'serie', stroke: (l: Ligne) => couleurs.get(l.serie), strokeWidth: 2.25, strokeLinejoin: 'round', strokeLinecap: 'round', className: 'trace-ligne' }),
+      Plot.line(toutes, { x: 'x', y: 'y', z: 'serie', stroke: (l: Ligne) => couleurs.get(l.serie), strokeWidth: 2.25, strokeLinejoin: 'round', strokeLinecap: 'round', className: 'trace-ligne' }),
       Plot.dot(fins, { x: 'x', y: 'y', r: 4.5, fill: (l: Ligne) => couleurs.get(l.serie), stroke: 'var(--surface)', strokeWidth: 2 }),
       Plot.tip(bulles, Plot.pointerX({ x: 'x', y: 'y', title: 'texte', ...bulle })),
     ],
@@ -212,8 +215,8 @@ export function dessiner(q: Question['graphique'], points: Point[], largeur: num
   const series = seriesDe(points)
   if (q.type === 'barres') return barres(pleins, q, series, largeur, description)
   if (q.type === 'aires') return aires(pleins, q, largeur, description)
-  const annees = pleins.every((p) => /^\d{4}$/.test(p.x))
-  const lignes = pleins.map((p) => ({ x: annees ? Number(p.x) : p.x, y: p.y, serie: p.serie ?? '' }))
+  const annees = points.every((p) => /^\d{4}$/.test(p.x))
+  const lignes = points.map((p) => ({ x: annees ? Number(p.x) : p.x, y: p.y, serie: p.serie ?? '' }))
   const couleurs = new Map((series.length ? series : ['']).map((s, i) => [s, couleur(i)]))
   return courbe(lignes, { largeur, unite: q.unite, decimales: q.decimales, couleurs, description })
 }

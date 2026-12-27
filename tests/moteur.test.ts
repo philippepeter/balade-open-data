@@ -169,3 +169,23 @@ describe('telecharger', () => {
     expect(attendre.mock.calls).toEqual([[attendu]])
   })
 })
+
+describe('fichiers associés à un thème', () => {
+  const prenoms = (n: number) => ({ debut: 1900, noms: Object.fromEntries(Array.from({ length: n }, (_, i) => [`Nom${i}`, i])) })
+  const avec = (contenu: unknown): Resultat => ({ questions: [question('q', 3)], documents: { prenoms: contenu } })
+
+  test('il est écrit et suivi', async () => {
+    const etat = await executer([source('s', avec(prenoms(10)))], dossier, JOUR1)
+    expect(etat.s?.statut).toBe('ok')
+    expect(JSON.parse(await readFile(join(dossier, 'documents/prenoms.json'), 'utf8'))).toEqual(prenoms(10))
+  })
+  test('un fichier qui fond ou disparaît est refusé', async () => {
+    await executer([source('s', avec(prenoms(100)))], dossier, JOUR1)
+    expect((await executer([source('s', avec(prenoms(20)))], dossier, JOUR2)).s?.erreur).toContain('prenoms')
+    expect((await executer([source('s', { questions: [question('q', 3)] })], dossier, JOUR2)).s?.erreur).toContain('prenoms : a disparu')
+    expect(JSON.parse(await readFile(join(dossier, 'documents/prenoms.json'), 'utf8'))).toEqual(prenoms(100))
+  })
+  test('trop lourd : refusé', async () => {
+    expect((await executer([source('s', avec(prenoms(20_000)))], dossier, JOUR1)).s?.erreur).toContain('trop lourd')
+  })
+})

@@ -101,6 +101,15 @@ for (const largeur of [360, 900]) {
   })
 }
 
+test('une courbe s’interrompt quand la donnée manque', async ({ page }) => {
+  const points = Array.from({ length: 21 }, (_, i) => ({ x: String(2000 + i), y: i > 5 && i < 12 ? null : i > 17 ? null : 100 + i }))
+  await tracer(page, { type: 'courbe', unite: '', axeX: 'Année', decimales: 0 }, points, 600)
+  const trace = await page.locator('.trace-ligne path').getAttribute('d')
+  expect(trace!.match(/M/g)).toHaveLength(2)
+  const reperes = (await boites(page, 'svg text')).map((b) => b.texte)
+  expect(reperes).toContain('2020')
+})
+
 test('la précision de la source est respectée', async ({ page }) => {
   await tracer(page, { type: 'barres', unite: '%', axeX: 'Département', decimales: 1 }, [{ x: 'Lot', y: 7.4 }], 360)
   await expect(page.getByText('7,4 %', { exact: false }).first()).toBeVisible()

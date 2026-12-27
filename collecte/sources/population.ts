@@ -123,6 +123,6 @@ export const population: Collecteur = {
     const deces = await melodi('DS_DECES_MORTALITE_SERIES', { ...annuel, GEO: 'FRANCE-F', EC_MEASURE: 'DTH_PLACE_REG', SEX: '_T', AGE: '_T' })
     const evolutions = await melodi('DS_ESTIMATION_POPULATION', { GEO: 'DEP', EP_MEASURE: 'EVO_POP_REF_PERIOD_RT', SEX: '_T', AGE: '_T' })
     const meres = await melodi('DS_NAISSANCES_FECONDITE_SERIES', { ...annuel, GEO: 'FRANCE-FM', EC_MEASURE: 'AVERAGE_MOTHER' })
-    return { questions: construirePopulation(prenoms, naissances, deces, evolutions, meres) }
+    return { questions: construirePopulation(prenoms, naissances, deces, evolutions, meres), documents: { prenoms } }
   },
 }

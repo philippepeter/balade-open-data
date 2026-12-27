@@ -6,6 +6,8 @@ import { controler, serialiser } from './controle.ts'
 export interface Resultat {
   questions?: Question[]
   indicateurs?: Indicateur[]
+  /** Autres fichiers du thème, par nom : écrits dans `documents/`. */
+  documents?: Record<string, unknown>
 }
 
 export interface Collecteur {
@@ -34,11 +36,13 @@ async function ecrire(chemin: string, contenu: string) {
 }
 
 async function lireAncien(dossier: string, fichiers: string[]): Promise<Resultat> {
-  const ancien = { questions: [] as Question[], indicateurs: [] as Indicateur[] }
+  const ancien = { questions: [] as Question[], indicateurs: [] as Indicateur[], documents: {} as Record<string, unknown> }
   for (const f of fichiers) {
     const contenu = await lireJson<Question | Indicateur>(join(dossier, f))
     if (!contenu) continue
-    if ('points' in contenu) ancien.questions.push(contenu)
+    const document = /^documents\/(.+)\.json$/.exec(f)?.[1]
+    if (document) ancien.documents[document] = contenu
+    else if ('points' in contenu) ancien.questions.push(contenu)
     else ancien.indicateurs.push(contenu)
   }
   return ancien
@@ -79,6 +83,10 @@ async function executerUne(c: Collecteur, dossier: string, avant: EtatDisque | u
     for (const i of resultat.indicateurs ?? []) {
       fichiers.push(`pays/${i.id}.json`)
       await ecrire(join(dossier, `pays/${i.id}.json`), serialiser(i))
+    }
+    for (const [nom, contenu] of Object.entries(resultat.documents ?? {})) {
+      fichiers.push(`documents/${nom}.json`)
+      await ecrire(join(dossier, `documents/${nom}.json`), serialiser(contenu))
     }
     return { collecteLe: maintenant.toISOString(), statut: 'ok', fichiers }
   } catch (e) {

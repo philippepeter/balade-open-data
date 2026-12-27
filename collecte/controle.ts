@@ -49,9 +49,11 @@ function controlerIndicateur(i: Indicateur): string[] {
   return illisible ? [`${i.id} : valeur illisible`] : []
 }
 
-export function serialiser(objet: Question | Indicateur): string {
+export function serialiser(objet: unknown): string {
   return JSON.stringify(objet) + '\n'
 }
+
+const octets = ({ contenu }: { contenu: unknown }) => Buffer.byteLength(serialiser(contenu))
 
 function comparer<T extends { id: string }>(nouveaux: T[], anciens: T[], taille: (t: T) => number): string[] {
   return anciens.flatMap((ancien) => {
@@ -82,16 +84,18 @@ function comparerPays(nouveau: Indicateur, ancien?: Indicateur): string[] {
 export function controler(nouveau: Resultat, ancien: Resultat | null): string[] {
   const questions = nouveau.questions ?? []
   const indicateurs = nouveau.indicateurs ?? []
+  const documents = (r: Resultat | null) => Object.entries(r?.documents ?? {}).map(([id, contenu]) => ({ id, contenu }))
   if (questions.length + indicateurs.length === 0) return ['résultat vide']
   return [
     ...questions.flatMap(controlerQuestion),
     ...indicateurs.flatMap(controlerIndicateur),
-    ...[...questions, ...indicateurs]
-      .filter((o) => Buffer.byteLength(serialiser(o)) >= TAILLE_MAX)
+    ...[...questions.map((q) => ({ id: q.id, contenu: q })), ...indicateurs.map((i) => ({ id: i.id, contenu: i })), ...documents(nouveau)]
+      .filter((o) => octets(o) >= TAILLE_MAX)
       .map((o) => `${o.id} : fichier trop lourd`),
     ...comparer(questions, ancien?.questions ?? [], mesures),
     ...questions.flatMap((q) => comparerPeriode(q, ancien?.questions?.find((a) => a.id === q.id))),
     ...indicateurs.flatMap((i) => comparerPays(i, ancien?.indicateurs?.find((a) => a.id === i.id))),
     ...comparer(indicateurs, ancien?.indicateurs ?? [], compter),
+    ...comparer(documents(nouveau), documents(ancien), octets),
   ]
 }

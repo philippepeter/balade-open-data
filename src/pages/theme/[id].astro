@@ -1,6 +1,7 @@
 ---
 import Bifurcation from '../../components/Bifurcation.astro'
 import Graphique from '../../components/Graphique.astro'
+import Prenom from '../../components/Prenom.astro'
 import { chiffresCles } from '../../chiffres.ts'
 import { QUESTIONS } from '../../donnees.ts'
 import Page from '../../layouts/Page.astro'
@@ -26,7 +27,10 @@ const chiffres = chiffresCles(theme.id as ThemePret, QUESTIONS)
           <h2><a href={lien(`question/${q.id}/`)}>{typo(q.titre)}</a></h2>
           <p>{typo(q.retenir)}</p>
         </div>
-        <Graphique q={q} />
+        <div>
+          <Graphique q={q} />
+          {q.id === 'population-prenoms' && <Prenom />}
+        </div>
       </section>
     ))}
     <Bifurcation theme={theme.id} />
@@ -41,6 +45,7 @@ const chiffres = chiffresCles(theme.id as ThemePret, QUESTIONS)
   section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 3rem; margin-top: clamp(3rem, 7vw, 5rem); }
   @media (min-width: 60rem) { section { grid-template-columns: 19rem minmax(0, 1fr); } .texte { position: sticky; top: 2rem; align-self: start; } }
   .texte p { margin-top: 0.8rem; font-size: 1.12rem; }
+  section > div { min-width: 0; }
   h2 a { text-decoration: none; }
   h2 a:hover { text-decoration: underline; text-decoration-color: var(--rouge); }
 </style>

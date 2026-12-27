@@ -1,0 +1,38 @@
+---
+import { lien } from '../liens.ts'
+---
+<section class="prenom" data-prenom={lien('donnees/prenoms.json')} aria-labelledby="titre-prenom">
+  <h2 id="titre-prenom">Et le vôtre ?</h2>
+  <form>
+    <label for="prenom">Votre prénom</label>
+    <input id="prenom" type="text" name="prenom" list="prenoms-connus" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" />
+    <datalist id="prenoms-connus"></datalist>
+    <button class="bouton plein">Voir sa courbe</button>
+  </form>
+  <p class="resultat" data-prenom-resultat role="status"></p>
+  <figure class="graphique" data-prenom-figure hidden>
+    <ul class="legende"></ul>
+    <p class="mesure">Naissances par an, quand le prénom est dans les 100 premiers</p>
+    <div class="toile" data-prenom-toile></div>
+    <details>
+      <summary>Voir les chiffres</summary>
+      <div class="tableau" tabindex="0" role="region" aria-label="Naissances par an avec ce prénom">
+        <table>
+          <thead><tr><th scope="col">Année</th><th scope="col">Série</th><th scope="col">Naissances</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </figure>
+  <p class="discret">Ce que vous écrivez reste dans votre navigateur. La courbe s'interrompt les années où le prénom n'est pas dans les 100 premiers.</p>
+</section>
+<script src="../scripts/prenom.ts"></script>
+<style>
+  .prenom { margin-top: 3rem; }
+  form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 0.9rem; }
+  input { width: 14rem; }
+  .resultat { margin-top: 1rem; font-size: 1.12rem; max-width: 44em; }
+  .resultat:empty { display: none; }
+  figure { margin-top: 1.2rem; }
+  .discret { margin-top: 0.9rem; max-width: 46em; }
+</style>

@@ -1,6 +1,6 @@
-import { lirePeriode, lireValeur } from '../format.ts'
 import type { Point, Question } from '../modele.ts'
 import { seriesDe } from '../reperes.ts'
+import { lignesTableau } from './tableau.ts'
 import { animer, dessiner } from './trace.ts'
 
 for (const figure of document.querySelectorAll<HTMLElement>('[data-graphique]')) {
@@ -23,15 +23,7 @@ for (const figure of document.querySelectorAll<HTMLElement>('[data-graphique]'))
   }
 
   const remplirTableau = (liste: Point[]) => {
-    figure.querySelector('[data-lignes]')!.replaceChildren(
-      ...liste.map((p) => {
-        const tr = document.createElement('tr')
-        tr.insertCell().textContent = lirePeriode(p.x)
-        if (seriesDe(points).length > 1) tr.insertCell().textContent = p.serie ?? ''
-        tr.insertCell().textContent = lireValeur(p, graphique)
-        return tr
-      }),
-    )
+    figure.querySelector('[data-lignes]')!.replaceChildren(...lignesTableau(liste, graphique, seriesDe(points).length > 1))
   }
 
   // Le navigateur peut restaurer un choix précédent au rechargement.
