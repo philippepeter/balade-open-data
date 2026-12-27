@@ -1,0 +1,151 @@
+import { mkdtemp, readFile, readdir } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { executer, telecharger, type Collecteur, type Resultat } from '../collecte/moteur.ts'
+import type { Indicateur, Point, Question } from '../src/modele.ts'
+
+const JOUR1 = new Date('2026-01-01T03:00:00Z')
+const JOUR2 = new Date('2026-01-02T03:00:00Z')
+
+function question(id: string, points: number | Point[]): Question {
+  return {
+    id,
+    theme: 'energie',
+    titre: 'Combien ?',
+    retenir: 'Beaucoup.',
+    graphique: { type: 'barres', unite: 'MW', axeX: 'Heure' },
+    points: typeof points === 'number' ? Array.from({ length: points }, (_, i) => ({ x: String(i), y: i })) : points,
+    source: { nom: 'Test', url: 'https://example.org', licence: 'Libre' },
+    periode: { debut: '2020', fin: '2025' },
+  }
+}
+const source = (nom: string, r: Resultat | Error): Collecteur => ({
+  nom,
+  collecter: async () => {
+    if (r instanceof Error) throw r
+    return r
+  },
+})
+
+let dossier: string
+const lire = (chemin: string) => readFile(join(dossier, chemin), 'utf8')
+beforeEach(async () => {
+  dossier = await mkdtemp(join(tmpdir(), 'collecte-'))
+})
+
+describe('executer', () => {
+  test('un résultat vide laisse la dernière version valide et sa date', async () => {
+    await executer([source('s', { questions: [question('q', 3)] })], dossier, JOUR1)
+    const avant = await lire('questions/q.json')
+    const etat = await executer([source('s', { questions: [] })], dossier, JOUR2)
+    expect(await lire('questions/q.json')).toBe(avant)
+    expect(etat.s).toMatchObject({ statut: 'echec', collecteLe: JOUR1.toISOString() })
+    expect(etat.s?.erreur).toBeTruthy()
+    expect(JSON.parse(await lire('etat.json'))).toEqual(etat)
+  })
+
+  test.each([[79, 'echec'], [80, 'ok']])('%i points au lieu de 100 : %s', async (n, statut) => {
+    await executer([source('s', { questions: [question('q', 100)] })], dossier, JOUR1)
+    const etat = await executer([source('s', { questions: [question('q', n)] })], dossier, JOUR2)
+    expect(etat.s?.statut).toBe(statut)
+  })
+
+  test("une source en panne n'empêche pas les autres", async () => {
+    const etat = await executer(
+      [source('panne', new Error('hors ligne')), source('s', { questions: [question('q', 3)] })],
+      dossier,
+      JOUR1,
+    )
+    expect(etat.panne).toMatchObject({ statut: 'echec', erreur: 'hors ligne' })
+    expect(await readdir(join(dossier, 'questions'))).toEqual(['q.json'])
+  })
+
+  test('une question disparue est refusée', async () => {
+    await executer([source('s', { questions: [question('a', 3), question('b', 3)] })], dossier, JOUR1)
+    const etat = await executer([source('s', { questions: [question('a', 3)] })], dossier, JOUR2)
+    expect(etat.s?.statut).toBe('echec')
+  })
+
+  test('collecter une seule source conserve l’état des autres', async () => {
+    await executer([source('a', { questions: [question('a', 3)] })], dossier, JOUR1)
+    const etat = await executer([source('b', { questions: [question('b', 3)] })], dossier, JOUR2)
+    expect(etat.a?.collecteLe).toBe(JOUR1.toISOString())
+  })
+
+  test.each([
+    ['null accepté', question('q', [{ x: 'a', y: null }, { x: 'b', y: 1 }]), 'ok'],
+    ['tout null refusé', question('q', [{ x: 'a', y: null }]), 'echec'],
+    ['NaN refusé', question('q', [{ x: 'a', y: NaN }]), 'echec'],
+    ['titre non interrogatif refusé', { ...question('q', 3), titre: 'Consommation' }, 'echec'],
+    ['fichier trop lourd refusé', question('q', 20_000), 'echec'],
+  ])('%s', async (_, q, statut) => {
+    expect((await executer([source('s', { questions: [q] })], dossier, JOUR1)).s?.statut).toBe(statut)
+  })
+})
+
+describe('réponses tronquées', () => {
+  const indicateur = (valeurs: Indicateur['valeurs'], unite = '%'): Indicateur => ({
+    id: 'i', titre: 'I', domaine: 'D', unite, definition: '', source: { nom: '', url: '', licence: '' }, valeurs,
+  })
+  const pays = (n: number): Indicateur['valeurs'] => Object.fromEntries(Array.from({ length: n }, (_, k) => [`P${k}`, [[2024, 1]]]))
+  const puis = async (avant: Resultat, apres: Resultat, options = {}) => {
+    await executer([source('s', avant)], dossier, JOUR1)
+    return (await executer([source('s', apres)], dossier, JOUR2, options)).s!
+  }
+
+  test('des valeurs devenues vides comptent comme perdues', async () => {
+    const points = Array.from({ length: 100 }, (_, i) => ({ x: String(i), y: i }))
+    const vides = points.map((p, i) => (i < 50 ? { ...p, y: null } : p))
+    expect((await puis({ questions: [question('q', points)] }, { questions: [question('q', vides)] })).statut).toBe('echec')
+  })
+  test('la période ne recule jamais', async () => {
+    const recule = { ...question('q', 3), periode: { debut: '2020', fin: '2024' } }
+    expect((await puis({ questions: [question('q', 3)] }, { questions: [recule] })).erreur).toContain('2024')
+  })
+  test('la France ne disparaît pas d’un indicateur', async () => {
+    const avant = { ...pays(99), FRA: [[2024, 1]] as [number, number][] }
+    expect((await puis({ indicateurs: [indicateur(avant)] }, { indicateurs: [indicateur(pays(100))] })).erreur).toContain('France')
+  })
+  test.each([[94, 'echec'], [95, 'ok']])('%i pays au lieu de 100 : %s', async (n, statut) => {
+    expect((await puis({ indicateurs: [indicateur(pays(100))] }, { indicateurs: [indicateur(pays(n))] })).statut).toBe(statut)
+  })
+  test.each([['%', 101], ['%', -1], ['€/m²', 0], ['°C', 60], ['jours', 400]])('une valeur invraisemblable est refusée : %s %d', async (unite, y) => {
+    const q = { ...question('q', [{ x: 'a', y }]), graphique: { type: 'barres' as const, unite, axeX: 'X' } }
+    expect((await executer([source('s', { questions: [q] })], dossier, JOUR1)).s?.statut).toBe('echec')
+  })
+  test('une vraie baisse peut être acceptée à la main', async () => {
+    const [avant, apres] = [{ questions: [question('q', 100)] }, { questions: [question('q', 10)] }]
+    expect((await puis(avant, apres, { forcer: 's' })).statut).toBe('ok')
+  })
+})
+
+describe('source bloquée', () => {
+  const bloquee: Collecteur = { nom: 'bloquee', collecter: () => new Promise(() => {}) }
+  test('elle échoue au bout du délai et les suivantes sont collectées', async () => {
+    const etat = await executer([bloquee, source('s', { questions: [question('q', 3)] })], dossier, JOUR1, { limite: 20 })
+    expect(etat.bloquee).toMatchObject({ statut: 'echec' })
+    expect(etat.s?.statut).toBe('ok')
+  }, 1000)
+  test('l’état est écrit après chaque source', async () => {
+    void executer([source('s', { questions: [question('q', 3)] }), bloquee], dossier, JOUR1, { limite: 60_000 })
+    await vi.waitFor(async () => expect(JSON.parse(await lire('etat.json')).s.collecteLe).toBe(JOUR1.toISOString()))
+  })
+})
+
+describe('telecharger', () => {
+  test('réessaie après une erreur 503', async () => {
+    const f = vi.fn<typeof fetch>().mockResolvedValueOnce(new Response('', { status: 503 })).mockResolvedValueOnce(new Response('ok'))
+    expect(await (await telecharger('https://example.org', { fetch: f, pause: 0 })).text()).toBe('ok')
+  })
+  test('s’identifie par le nom du projet', async () => {
+    const f = vi.fn<typeof fetch>().mockResolvedValue(new Response('ok'))
+    await telecharger('https://example.org', { fetch: f, pause: 0 })
+    expect(new Headers(f.mock.calls[0]![1]?.headers).get('user-agent')).toBe('balade-open-data/1.0')
+  })
+  test("n'insiste pas après une erreur 404", async () => {
+    const f = vi.fn<typeof fetch>().mockResolvedValue(new Response('', { status: 404 }))
+    await expect(telecharger('https://example.org', { fetch: f, pause: 0 })).rejects.toThrow('404')
+    expect(f).toHaveBeenCalledTimes(1)
+  })
+})

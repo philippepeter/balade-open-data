@@ -1,0 +1,36 @@
+---
+import Bifurcation from '../../components/Bifurcation.astro'
+import Graphique from '../../components/Graphique.astro'
+import { QUESTIONS } from '../../donnees.ts'
+import Page from '../../layouts/Page.astro'
+import { typo } from '../../format.ts'
+import { lien } from '../../liens.ts'
+import { THEMES } from '../../themes.ts'
+
+export const getStaticPaths = () => QUESTIONS.map((q) => ({ params: { id: q.id }, props: { q } }))
+const { q } = Astro.props
+const theme = THEMES.find((t) => t.id === q.theme)!
+const autres = QUESTIONS.filter((x) => x.theme === q.theme && x.id !== q.id)
+---
+<Page titre={q.titre} description={q.retenir} question={q.id}>
+  <div class="cadre">
+    <p class="retour"><a href={lien(`theme/${theme.id}/`)}><span class:list={['balise', theme.univers]} aria-hidden="true"></span>{theme.nom}</a></p>
+    <h1>{typo(q.titre)}</h1>
+    <p class="retenir">{typo(q.retenir)}</p>
+    <Graphique q={q} />
+    <p class="partage"><button class="bouton" type="button" data-copier>Copier le lien</button></p>
+    <h2>Sur le même sentier</h2>
+    <ul>{autres.map((a) => <li><a href={lien(`question/${a.id}/`)}>{typo(a.titre)}</a></li>)}</ul>
+    <Bifurcation theme={q.theme} />
+  </div>
+</Page>
+<script src="../../scripts/copier.ts"></script>
+<style>
+  .retour { padding-top: 1.6rem; }
+  .retour a { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 550; }
+  h1 { margin-top: 0.8rem; max-width: 20em; font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem); }
+  .retenir { margin-block: 1rem 1.8rem; font-size: 1.25rem; max-width: 44em; }
+  .partage { margin-top: 1.2rem; }
+  h2 { margin-top: 4rem; }
+  ul { margin-top: 0.9rem; display: grid; gap: 0.6rem; font-size: 1.12rem; }
+</style>

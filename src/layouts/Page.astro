@@ -1,0 +1,43 @@
+---
+import '../styles/global.css'
+import { QUESTIONS } from '../donnees.ts'
+import { lien } from '../liens.ts'
+
+interface Props { titre?: string; description?: string; question?: string; section?: 'themes' | 'comparer' | 'sources' }
+const { titre, description = 'Promenez-vous dans les données publiques : énergie, logement, climat, et la France comparée au reste du monde.', question, section } = Astro.props
+const nom = 'Balade open data'
+const menu = [
+  { id: 'themes', nom: 'Thèmes', url: lien('#themes') },
+  { id: 'comparer', nom: 'Comparer les pays', url: lien('comparer/') },
+  { id: 'sources', nom: 'Sources', url: lien('sources/') },
+]
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre ? `${titre} | ${nom}` : nom}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={titre ?? nom} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <link rel="icon" type="image/svg+xml" href={lien('favicon.svg')} />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="cadre entete">
+      <a class="site" href={lien('')}><span class="balise" aria-hidden="true"></span>{nom}</a>
+      <nav aria-label="Menu principal">
+        <ul>{menu.map((m) => <li><a href={m.url} aria-current={section === m.id ? 'page' : undefined}>{m.nom}</a></li>)}</ul>
+      </nav>
+      <button class="bouton" type="button" data-surprise={JSON.stringify(QUESTIONS.map((q) => q.id))} data-actuel={question} data-base={lien('question/')}>Surprends-moi</button>
+    </header>
+    <main id="contenu"><slot /></main>
+    <footer class="cadre pied discret">
+      <p>Données publiques, mises à jour chaque nuit quand la source a changé. <a href={lien('sources/')}>Voir les sources et leurs limites</a></p>
+    </footer>
+    <script src="../scripts/surprise.ts"></script>
+  </body>
+</html>

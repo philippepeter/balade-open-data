@@ -1,0 +1,50 @@
+import type { Valeur } from './modele.ts'
+
+const INSECABLE = '\u00a0'
+
+export function nombre(v: Valeur, unite?: string, decimales = 0): string {
+  if (v === null) return 'non disponible'
+  const texte = new Intl.NumberFormat('fr-FR', {
+    minimumFractionDigits: decimales,
+    maximumFractionDigits: decimales,
+  }).format(v)
+  return unite ? texte + INSECABLE + unite : texte
+}
+
+/** Une case vide n'est pas un zéro : elle devient null. */
+export function lireNombre(texte: string | null | undefined): Valeur {
+  if (texte === null || texte === undefined || texte.trim() === '') return null
+  const n = Number(texte)
+  return Number.isFinite(n) ? n : null
+}
+
+/** 2025, 2021-07 ou 2021-T3 */
+export function lirePeriode(p: string): string {
+  const t = /^(\d{4})-T([1-4])$/.exec(p)
+  if (t) return `${t[2] === '1' ? '1er' : t[2] + 'e'} trimestre ${t[1]}`
+  const m = /^(\d{4})-(\d{2})$/.exec(p)
+  if (m) return new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${p}-01`))
+  return p
+}
+
+export function lireDate(iso: string): string {
+  return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(new Date(iso))
+}
+
+/** Assez de décimales pour distinguer les petites valeurs, aucune pour les grandes. */
+export function decimalesPour(v: number, unite = ''): number {
+  if (unite.startsWith('€') || unite === 'habitants' || unite === 'mm') return 0
+  const a = Math.abs(v)
+  return a >= 1000 ? 0 : a >= 10 ? 1 : 2
+}
+
+export function lireIntervalle(debut: string, fin: string): string {
+  if (debut === fin) return lirePeriode(debut)
+  if (fin === "aujourd'hui") return `depuis ${lirePeriode(debut)}`
+  return debut.includes('-T') ? `du ${lirePeriode(debut)} au ${lirePeriode(fin)}` : `de ${lirePeriode(debut)} à ${lirePeriode(fin)}`
+}
+
+/** Espaces insécables devant la ponctuation haute et dans les guillemets. */
+export function typo(texte: string): string {
+  return texte.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
+}

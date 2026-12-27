@@ -1,0 +1,124 @@
+@import '@fontsource-variable/signika/index.css';
+
+:root {
+  color-scheme: light;
+  --plan: #edf3e8;
+  --surface: #ffffff;
+  --encre: #16302b;
+  --encre-2: #4d635d;
+  --trait: #c9d6c5;
+  --grille: #e3e9e0;
+  --eau: #1b64a8;
+  --rouge: #d2322d;
+  --foret: #2f7a4f;
+  --foret-trait: #7fb58e;
+  --sentier: #ffffff;
+  --serie-1: #257de0; --serie-2: #f47230; --serie-3: #00b894; --serie-4: #f2a600; --serie-5: #ee7fac; --serie-6: #008a17;
+  --seq-1: #cce3fd; --seq-2: #84b9f3; --seq-3: #338ced; --seq-4: #1b64be; --seq-5: #0e3d7e;
+  --sans-donnee: #dfe3dd;
+  --mer: #d3e6ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plan: #0f1a17;
+    --surface: #172823;
+    --encre: #e9f1ea;
+    --encre-2: #a5b8b0;
+    --trait: #34483f;
+    --grille: #273a33;
+    --eau: #7db7f0;
+    --rouge: #ec5a52;
+    --foret: #21573a;
+    --foret-trait: #44825b;
+    --serie-1: #338ced; --serie-2: #e76624; --serie-3: #00a888; --serie-4: #d28e05; --serie-5: #e24d8b; --serie-6: #0aac23;
+    --seq-1: #0e3d7e; --seq-2: #1b64be; --seq-3: #338ced; --seq-4: #84b9f3; --seq-5: #cce3fd;
+    --sans-donnee: #3a4a43;
+    --mer: #14303a;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--plan);
+  color: var(--encre);
+  font: 400 1.0625rem/1.55 'Signika Variable', system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+p { text-wrap: pretty; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.9rem); font-weight: 650; }
+h2 { font-size: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 600; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+a { color: inherit; text-decoration-color: var(--foret-trait); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--rouge); }
+:focus-visible { outline: 3px solid var(--eau); outline-offset: 3px; }
+button, select, input { font: inherit; color: inherit; }
+
+.cadre { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.discret { color: var(--encre-2); font-size: 0.95rem; }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.evitement { position: absolute; left: 1rem; top: -4rem; background: var(--surface); padding: 0.6rem 1rem; z-index: 10; }
+.evitement:focus { top: 1rem; }
+
+.bouton {
+  display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.4rem 1.2rem;
+  border: 2px solid var(--encre); border-radius: 3px; background: transparent; color: var(--encre);
+  font-weight: 550; text-decoration: none; cursor: pointer;
+}
+.bouton:hover { background: var(--encre); color: var(--plan); }
+.bouton.plein { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.bouton.plein:hover { background: var(--encre); border-color: var(--encre); color: var(--plan); }
+@media (prefers-color-scheme: dark) { .bouton.plein { background: #c2362f; border-color: #c2362f; } }
+
+/* Balises de sentier : deux bandes peintes, une paire de couleurs par univers. */
+.balise { display: inline-grid; grid-template-rows: 1fr 1fr; gap: 2px; width: 1.7rem; height: 1.25rem; flex: none; }
+.balise::before, .balise::after { content: ''; background: var(--b2); }
+.balise::before { background: var(--b1); box-shadow: inset 0 0 0 1px rgb(22 48 43 / 0.25); }
+.balise { --b1: #fff; --b2: #d2322d; }
+.balise.vivre { --b1: #f2b705; --b2: #d2322d; }
+.balise.economie { --b1: #f2b705; --b2: #1b64a8; }
+.balise.planete { --b1: #fff; --b2: #2f8a55; }
+.balise.circuler { --b1: #fff; --b2: #1b64a8; }
+.balise.public { --b1: #1b64a8; --b2: #d2322d; }
+.balise.sortir { --b1: #f2b705; --b2: #2f8a55; }
+
+.entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 2rem; padding-block: 1.1rem; }
+.entete .site { display: flex; align-items: center; gap: 0.7rem; font-weight: 650; font-size: 1.15rem; text-decoration: none; }
+.entete ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+.entete li a { display: inline-block; padding-block: 0.35rem; text-decoration: none; }
+.entete li a:hover, .entete li a[aria-current] { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; }
+@media (max-width: 45rem) {
+  .entete nav { order: 3; flex-basis: 100%; }
+  .entete .bouton { min-height: 2.75rem; padding-inline: 0.9rem; }
+}
+.pied { margin-top: 6rem; padding-block: 2rem 3rem; border-top: 2px solid var(--trait); }
+
+.graphique { background: var(--surface); padding: 1.1rem 1.1rem 0.9rem; border-radius: 4px; min-width: 0; }
+.graphique .toile { min-height: 300px; position: relative; }
+.graphique svg { display: block; max-width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.graphique .legende { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-bottom: 0.7rem; font-size: 0.95rem; }
+.graphique .legende li { display: flex; align-items: center; gap: 0.45rem; }
+.graphique .legende i { width: 0.85rem; height: 0.85rem; border-radius: 2px; background: var(--c); }
+.graphique .choix { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+.graphique .vide { display: grid; place-items: center; min-height: 300px; text-align: center; color: var(--encre-2); }
+.source { margin-top: 0.9rem; font-size: 0.9rem; color: var(--encre-2); }
+.source p + p { margin-top: 0.3rem; }
+details { margin-top: 0.8rem; font-size: 0.95rem; }
+summary { cursor: pointer; padding-block: 0.3rem; width: fit-content; }
+.tableau { max-height: 20rem; overflow: auto; margin-top: 0.5rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.35rem 0.9rem 0.35rem 0; border-bottom: 1px solid var(--grille); }
+td:last-child, th:last-child { text-align: right; padding-right: 0.4rem; }
+select, input[type='text'], input[type='search'] {
+  min-height: 2.75rem; padding: 0.35rem 0.7rem; background: var(--surface); border: 2px solid var(--trait); border-radius: 3px; max-width: 100%;
+}
+select:hover, input:hover { border-color: var(--encre-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

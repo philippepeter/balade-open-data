@@ -1,0 +1,26 @@
+import { parseArgs } from 'node:util'
+import { executer, type Collecteur } from './moteur.ts'
+import { COLLECTEURS_PAYS } from './sources/pays.ts'
+import { climat } from './sources/climat.ts'
+import { energie } from './sources/energie.ts'
+import { immobilier } from './sources/immobilier.ts'
+
+const SOURCES: Collecteur[] = [energie, immobilier, climat, ...COLLECTEURS_PAYS]
+
+const { values, positionals: demandes } = parseArgs({ allowPositionals: true, options: { forcer: { type: 'string' } } })
+const forcer = values.forcer || undefined
+const inconnues = [...demandes, ...(forcer ? [forcer] : [])].filter((d) => !SOURCES.some((s) => s.nom === d))
+if (inconnues.length) {
+  console.error(`Source inconnue : ${inconnues.join(', ')}`)
+  process.exit(2)
+}
+
+const choisies = demandes.length ? SOURCES.filter((s) => demandes.includes(s.nom)) : SOURCES
+const etat = await executer(choisies, 'data', new Date(), { forcer })
+for (const { nom } of choisies) {
+  const e = etat[nom]!
+  console.log(e.statut === 'ok' ? `✓ ${nom}` : `✗ ${nom} : ${e.erreur}`)
+}
+if (choisies.some((s) => etat[s.nom]!.statut === 'echec')) process.exit(1)
+// Une source abandonnée peut garder une connexion ouverte.
+process.exit(0)

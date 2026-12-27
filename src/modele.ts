@@ -1,0 +1,47 @@
+export type Valeur = number | null
+
+export interface Point {
+  x: string
+  y: Valeur
+  serie?: string
+  territoire?: string
+}
+
+export interface Source {
+  nom: string
+  url: string
+  licence: string
+}
+
+export type ThemePret = 'energie' | 'immobilier' | 'climat'
+
+export interface Question {
+  id: string
+  theme: ThemePret
+  titre: string
+  retenir: string
+  graphique: { type: 'courbe' | 'barres' | 'aires'; unite: string; axeX: string; /** Nombre de barres avant un saut dans le classement. */ coupure?: number }
+  points: Point[]
+  source: Source
+  periode: { debut: string; fin: string }
+  limite?: string
+}
+
+export interface Indicateur {
+  id: string
+  titre: string
+  domaine: string
+  unite: string
+  definition: string
+  source: Source
+  /** Clé : code ISO alpha-3. Paires [année, valeur], par année croissante. */
+  valeurs: Record<string, [annee: number, valeur: number][]>
+}
+
+export interface EtatSource {
+  collecteLe: string
+  statut: 'ok' | 'echec'
+  erreur?: string
+}
+
+export type Etat = Record<string, EtatSource>

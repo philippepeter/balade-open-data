@@ -1,0 +1,69 @@
+{
+  "energie": {
+    "collecteLe": "2026-12-27T11:21:42.042Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/energie-heure-de-pointe.json",
+      "questions/energie-origine.json",
+      "questions/energie-hiver-ete.json",
+      "questions/energie-solaire-eolien.json"
+    ]
+  },
+  "immobilier": {
+    "collecteLe": "2026-12-27T11:21:42.042Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/immobilier-plus-cher.json",
+      "questions/immobilier-maison-appartement.json",
+      "questions/immobilier-evolution.json",
+      "questions/immobilier-dpe.json"
+    ]
+  },
+  "climat": {
+    "collecteLe": "2026-12-27T11:21:42.042Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/climat-plus-chaud.json",
+      "questions/climat-jours-chauds.json",
+      "questions/climat-gel.json",
+      "questions/climat-pluie.json"
+    ]
+  },
+  "pays": {
+    "collecteLe": "2026-12-27T11:21:42.042Z",
+    "statut": "ok",
+    "fichiers": [
+      "pays/pib-habitant.json",
+      "pays/croissance.json",
+      "pays/inflation.json",
+      "pays/chomage.json",
+      "pays/population.json",
+      "pays/plus-65-ans.json",
+      "pays/fecondite.json",
+      "pays/esperance-vie.json",
+      "pays/sante.json",
+      "pays/inegalites.json",
+      "pays/education.json",
+      "pays/femmes-parlement.json",
+      "pays/recherche.json",
+      "pays/co2-habitant.json",
+      "pays/renouvelables.json",
+      "pays/forets.json",
+      "pays/internet.json"
+    ]
+  },
+  "dette": {
+    "collecteLe": "2026-12-27T11:21:42.042Z",
+    "statut": "ok",
+    "fichiers": [
+      "pays/dette.json"
+    ]
+  },
+  "electricite": {
+    "collecteLe": "2026-12-27T11:21:42.042Z",
+    "statut": "ok",
+    "fichiers": [
+      "pays/co2-electricite.json"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+---
+import { STATIONS } from '../../collecte/stations.ts'
+import { INDICATEURS, QUESTIONS, collecteIndicateur, collecteQuestion } from '../donnees.ts'
+import { lireDate } from '../format.ts'
+import Page from '../layouts/Page.astro'
+
+const lignes = [
+  ...QUESTIONS.map((q) => ({ source: q.source, sujet: q.titre, date: collecteQuestion(q) })),
+  ...INDICATEURS.map((i) => ({ source: i.source, sujet: i.titre, date: collecteIndicateur(i) })),
+]
+const sources = [...Map.groupBy(lignes, (l) => l.source.url).values()].map((l) => ({ ...l[0]!, sujets: l.map((x) => x.sujet) }))
+---
+<Page titre="Sources et méthode" section="sources">
+  <div class="cadre texte">
+    <h1>Sources et méthode</h1>
+    <p>Chaque nuit, un programme interroge les sources ci-dessous. Si l'une d'elles est en panne ou renvoie des données douteuses, le site garde la dernière version valide et affiche sa date.</p>
+    <h2>Comment lire les chiffres</h2>
+    <ul>
+      <li>Une donnée absente est dite « non disponible ». Elle n'est jamais remplacée par un zéro.</li>
+      <li>L'année en cours n'apparaît pas dans les comparaisons annuelles : elle n'est pas finie.</li>
+      <li>Les ventes immobilières ne couvrent ni l'Alsace, ni la Moselle, ni Mayotte.</li>
+      <li>Dans le comparateur, un indicateur vient d'une seule source pour tous les pays. Ses chiffres peuvent donc différer de ceux publiés par chaque pays.</li>
+      <li>Une valeur de plus de cinq ans n'entre ni dans le classement, ni sur la carte, ni sur le globe.</li>
+    </ul>
+    <h2>Le climat vu de 12 villes</h2>
+    <p>Les moyennes portent sur les stations de {STATIONS.map((s) => s.ville).join(', ')}. Une année compte seulement si les 12 stations ont leurs 12 mois. Ces relevés ne sont pas corrigés des déménagements ou changements d'appareils : ils ne remplacent pas l'indicateur national de Météo-France.</p>
+    <h2>Les sources</h2>
+    <ul class="sources">
+      {sources.map((s) => <li><a href={s.source.url}>{s.source.nom}</a><p>{s.sujets.join(' ')}</p><p class="discret">{s.source.licence}. Collecté le {lireDate(s.date)}.</p></li>)}
+    </ul>
+    <h2>Fond de carte</h2>
+    <p>Les contours des pays viennent de <a href="https://www.naturalearthdata.com/">Natural Earth</a>, en version simplifiée. Les plus petits pays n'y figurent pas, mais ils sont dans le classement. Le tracé des frontières disputées est celui de cette source.</p>
+  </div>
+</Page>
+<style>
+  .texte > * { max-width: 46rem; }
+  h1 { padding-block: 2rem 1rem; }
+  h2 { margin-block: 3rem 0.8rem; }
+  ul:not(.sources) { list-style: disc; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+  .sources { display: grid; gap: 1.3rem; }
+</style>

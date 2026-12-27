@@ -1,0 +1,101 @@
+---
+import Etincelle from '../components/Etincelle.astro'
+import Relief from '../components/Relief.astro'
+import { chiffresCles } from '../chiffres.ts'
+import { QUESTIONS, INDICATEURS } from '../donnees.ts'
+import Page from '../layouts/Page.astro'
+import { typo } from '../format.ts'
+import { lien } from '../liens.ts'
+import type { ThemePret } from '../modele.ts'
+import { THEMES, UNIVERS } from '../themes.ts'
+
+const q = (id: string) => QUESTIONS.find((x) => x.id === id)!
+const VITRINE: { id: ThemePret; question: string }[] = [
+  { id: 'climat', question: 'climat-plus-chaud' },
+  { id: 'energie', question: 'energie-hiver-ete' },
+  { id: 'immobilier', question: 'immobilier-evolution' },
+]
+const ouverts = VITRINE.map(({ id, question }) => {
+  const vedette = q(question)
+  return {
+    theme: THEMES.find((t) => t.id === id)!,
+    vedette,
+    chiffre: chiffresCles(id, QUESTIONS)[0]!,
+    valeurs: vedette.points.filter((p) => !p.territoire || p.territoire === 'France').map((p) => p.y),
+  }
+})
+---
+<Page section="themes">
+  <div class="cadre ouverture">
+    <h1>Promenez-vous dans les chiffres de la France et du monde</h1>
+    <p>Des questions simples, des données publiques, et un sentier qui mène de l'une à l'autre.</p>
+  </div>
+  <Relief q={q('energie-heure-de-pointe')} />
+
+  <section class="cadre" id="themes">
+    <h2>Trois sentiers ouverts</h2>
+    <ul class="ouverts">
+      {ouverts.map(({ theme, vedette, chiffre, valeurs }) => (
+        <li>
+          <a href={lien(`theme/${theme.id}/`)}>
+            <h3><span class:list={['balise', theme.univers]} aria-hidden="true"></span>{theme.nom}</h3>
+            <p class="question">{typo(vedette.titre)}</p>
+            <Etincelle valeurs={valeurs} />
+            <p class="chiffre"><strong>{chiffre.valeur}</strong> {chiffre.nom}, <span class="discret">{chiffre.detail}</span></p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="monde">
+    <div class="cadre">
+      <div>
+        <h2>Et ailleurs, c'est comment ?</h2>
+        <p>Choisissez un indicateur et quelques pays : {INDICATEURS.length} mesures, de l'espérance de vie au CO₂, en courbes, en classement ou sur un globe à faire tourner.</p>
+      </div>
+      <a class="bouton plein" href={lien('comparer/')}>Comparer les pays</a>
+    </div>
+  </section>
+
+  <section class="cadre">
+    <h2>La carte des sentiers</h2>
+    <p class="discret">{THEMES.length} thèmes sont prévus. Les noms soulignés sont ouverts, les autres arrivent.</p>
+    <div class="univers">
+      {UNIVERS.map((u) => (
+        <div>
+          <h3><span class:list={['balise', u.id]} aria-hidden="true"></span>{u.nom}</h3>
+          <ul>
+            {THEMES.filter((t) => t.univers === u.id).map((t) => (
+              <li>{t.pret ? <a href={lien(`theme/${t.id}/`)}>{t.nom}</a> : <span>{t.nom} <small>Bientôt</small></span>}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Page>
+<style>
+  .ouverture { padding-top: clamp(1.2rem, 4vw, 3rem); }
+  .ouverture h1 { max-width: 16em; }
+  .ouverture p { margin-top: 0.9rem; font-size: 1.2rem; max-width: 34em; }
+  h2 + p { margin-top: 0.5rem; }
+  section { margin-top: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 1rem; }
+  h3 { display: flex; align-items: center; gap: 0.65rem; }
+  .ouverts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2.2rem 3rem; margin-top: 1.8rem; }
+  .ouverts a { display: grid; gap: 0.7rem; text-decoration: none; padding-top: 1rem; border-top: 4px solid var(--encre); height: 100%; align-content: start; }
+  .ouverts a:hover { border-color: var(--rouge); }
+  .ouverts a:hover .question { text-decoration: underline; text-decoration-color: var(--rouge); text-underline-offset: 0.2em; }
+  .question { font-size: 1.15rem; min-height: 2.9em; }
+  .chiffre strong { font-size: 1.5rem; font-weight: 650; }
+  .monde { background: var(--encre); color: var(--plan); padding-block: clamp(2.2rem, 5vw, 3.6rem); }
+  .monde .cadre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 3rem; }
+  .monde .cadre > div { flex: 1 1 24rem; max-width: 40rem; }
+  .monde p { margin-top: 0.6rem; }
+  .univers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.4rem 3rem; margin-top: 1.8rem; }
+  .univers ul { margin-top: 0.7rem; margin-left: 0.82rem; padding-left: 1.5rem; border-left: 2px dashed var(--foret-trait); }
+  .univers li { padding-block: 0.28rem; }
+  .univers a { font-weight: 600; }
+  .univers span { color: var(--encre-2); }
+  small { font-size: 0.8rem; margin-left: 0.3rem; padding: 0.05rem 0.4rem; border: 1px solid var(--trait); border-radius: 2px; }
+</style>

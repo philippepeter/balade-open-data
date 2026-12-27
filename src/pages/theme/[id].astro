@@ -1,0 +1,46 @@
+---
+import Bifurcation from '../../components/Bifurcation.astro'
+import Graphique from '../../components/Graphique.astro'
+import { chiffresCles } from '../../chiffres.ts'
+import { QUESTIONS } from '../../donnees.ts'
+import Page from '../../layouts/Page.astro'
+import { typo } from '../../format.ts'
+import { lien } from '../../liens.ts'
+import type { ThemePret } from '../../modele.ts'
+import { THEMES } from '../../themes.ts'
+
+export const getStaticPaths = () => THEMES.filter((t) => t.pret).map((theme) => ({ params: { id: theme.id }, props: { theme } }))
+const { theme } = Astro.props
+const questions = QUESTIONS.filter((q) => q.theme === theme.id)
+const chiffres = chiffresCles(theme.id as ThemePret, QUESTIONS)
+---
+<Page titre={theme.nom} description={questions.map((q) => q.titre).join(' ')} section="themes">
+  <div class="cadre">
+    <h1><span class:list={['balise', theme.univers]} aria-hidden="true"></span>{theme.nom}</h1>
+    <ul class="chiffres">
+      {chiffres.map((c) => <li><strong>{c.valeur}</strong><span>{c.nom}</span><span class="discret">{c.detail}</span></li>)}
+    </ul>
+    {questions.map((q) => (
+      <section>
+        <div class="texte">
+          <h2><a href={lien(`question/${q.id}/`)}>{typo(q.titre)}</a></h2>
+          <p>{typo(q.retenir)}</p>
+        </div>
+        <Graphique q={q} />
+      </section>
+    ))}
+    <Bifurcation theme={theme.id} />
+  </div>
+</Page>
+<style>
+  h1 { display: flex; align-items: center; gap: 1rem; padding-top: 2rem; }
+  h1 .balise { width: 2.6rem; height: 2rem; }
+  .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.4rem 2.5rem; margin-top: 2rem; }
+  .chiffres li { display: grid; align-content: start; }
+  .chiffres strong { font-size: 2.1rem; font-weight: 650; line-height: 1.2; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem 3rem; margin-top: clamp(3rem, 7vw, 5rem); }
+  @media (min-width: 60rem) { section { grid-template-columns: 19rem minmax(0, 1fr); } .texte { position: sticky; top: 2rem; align-self: start; } }
+  .texte p { margin-top: 0.8rem; font-size: 1.12rem; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; text-decoration-color: var(--rouge); }
+</style>

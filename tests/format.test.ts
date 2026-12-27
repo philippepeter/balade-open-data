@@ -1,0 +1,45 @@
+import { describe, expect, test } from 'vitest'
+import { decimalesPour, lireIntervalle, lireNombre, nombre, typo } from '../src/format.ts'
+
+const lisible = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ')
+
+describe('nombre', () => {
+  test('une valeur absente est dite non disponible', () => {
+    expect(nombre(null)).toBe('non disponible')
+  })
+  test('zéro reste un zéro', () => {
+    expect(lisible(nombre(0, '%'))).toBe('0 %')
+  })
+  test('arrondit et groupe les milliers à la française', () => {
+    expect(lisible(nombre(1234.5, '€', 0))).toBe('1 235 €')
+  })
+  test('utilise la virgule décimale', () => {
+    expect(nombre(12.34, undefined, 1)).toBe('12,3')
+  })
+})
+
+describe('lireNombre', () => {
+  test.each([['', null], ['  ', null], [null, null], [undefined, null], ['abc', null], ['0', 0], ['12.5', 12.5], ['-3', -3]])(
+    'lit %j comme %j',
+    (texte, attendu) => expect(lireNombre(texte)).toBe(attendu),
+  )
+})
+
+describe('typographie', () => {
+  test('la ponctuation haute ne passe jamais seule à la ligne', () => {
+    expect(typo('Où ? Ici : « là »')).toBe('Où\u00a0? Ici\u00a0: «\u00a0là\u00a0»')
+  })
+  test('un prix s’affiche sans décimale, un taux avec', () => {
+    expect(decimalesPour(816, '€')).toBe(0)
+    expect(decimalesPour(816, '€/m²')).toBe(0)
+    expect(decimalesPour(68997455, 'habitants')).toBe(0)
+    expect(decimalesPour(532, 'mm')).toBe(0)
+    expect(decimalesPour(36.8, '%')).toBe(1)
+  })
+  test('une période s’accorde avec son contenu', () => {
+    expect(lireIntervalle('2021-T3', '2026-T2')).toBe('du 3e trimestre 2021 au 2e trimestre 2026')
+    expect(lireIntervalle('1950', '2025')).toBe('de 1950 à 2025')
+    expect(lireIntervalle('2025', '2025')).toBe('2025')
+    expect(lireIntervalle('2021-07', "aujourd'hui")).toBe('depuis juillet 2021')
+  })
+})

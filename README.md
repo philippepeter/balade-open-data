@@ -1,0 +1,49 @@
+# Balade open data
+
+Un site pour se promener dans les données publiques : la France par thème, et environ 200 pays à comparer.
+
+- **Thèmes ouverts** : énergie, logement et immobilier, climat et météo. 26 autres sont prévus.
+- **Comparateur** : 19 indicateurs, jusqu'à 6 pays, en courbes, classement, carte ou globe 3D.
+- **Sans serveur ni clé d'API** : une collecte nocturne écrit des fichiers JSON, le site est statique.
+
+## Lancer le site
+
+Il faut Node 22 ou plus récent.
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+## Commandes
+
+| Commande | Effet |
+|---|---|
+| `npm run collecte` | Actualise toutes les données |
+| `npm run collecte -- energie climat` | Actualise seulement ces sources |
+| `npm run collecte -- energie --forcer energie` | Accepte une forte baisse de volume, une fois vérifiée |
+| `npm run verifier` | Types, tests et construction |
+| `npm run e2e` | Tests dans un navigateur (`npx playwright install chromium` la première fois) |
+
+Sources disponibles : `energie`, `immobilier`, `climat`, `pays`, `dette`, `electricite`.
+
+## Publication
+
+`publier.yml` publie sur GitHub Pages à chaque envoi sur `main`, et chaque nuit après la collecte. Dans les réglages du dépôt, choisir **Settings → Pages → Source : GitHub Actions**.
+
+Si une source échoue, sa dernière version valide reste en ligne avec sa date, le reste est publié, et le lancement est marqué en échec pour prévenir.
+
+Une collecte est refusée si elle perd plus de 20 % de ses valeurs, si sa période recule ou si la France disparaît. Quand la source a vraiment changé, lancer « Publier » à la main en indiquant son nom dans `forcer`.
+
+## Ajouter un thème
+
+1. Écrire un collecteur dans `collecte/sources/`, avec ses tests sur un extrait réel, et l'inscrire dans `collecte/index.ts`.
+2. Ajouter l'identifiant à `ThemePret` (`src/modele.ts`) et à `PRETS` (`src/themes.ts`).
+3. Donner ses trois chiffres clés dans `src/chiffres.ts` et l'ordre de ses questions dans `src/donnees.ts`.
+
+## Sources des données
+
+Chaque source garde sa licence, affichée sous chaque graphique et sur la page « Sources ». Les données de dette du FMI ne sont pas réutilisables à des fins commerciales sans son accord.
