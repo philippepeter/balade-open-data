@@ -1,5 +1,6 @@
 import isoPays from 'i18n-iso-countries'
 import etat from '../data/etat.json'
+import type { Communes } from './communes.ts'
 import type { Etat, Indicateur, Question } from './modele.ts'
 import { nomPays } from './noms-pays.ts'
 
@@ -49,3 +50,8 @@ export interface Pays {
 export const PAYS: Pays[] = [...new Set(INDICATEURS.flatMap((i) => Object.keys(i.valeurs)))]
   .map((code) => ({ code, nom: nomPays(code) ?? code, numero: isoPays.alpha3ToNumeric(code) ?? '' }))
   .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+
+/** Les fichiers de communes, un par département, dans l'ordre des codes. */
+export const DEPARTEMENTS = Object.entries(import.meta.glob<{ default: unknown }>('../data/documents/communes/*.json', { eager: true }))
+  .map(([chemin, module]) => ({ code: /([^/]+)\.json$/.exec(chemin)![1]!, communes: module.default as Communes }))
+  .sort((a, b) => a.code.localeCompare(b.code))

@@ -1,0 +1,258 @@
+date_mesure,geocode_commune,libelle_commune,classe_potentiel_radon,valeur
+2026-01-01,01001,L'Abergement-Clémenciat,Categorie 1,1.0
+2026-01-01,01002,L'Abergement-de-Varey,Categorie 1,1.0
+2026-01-01,01010,Anglefort,Categorie 1,1.0
+2026-01-01,02001,Abbécourt,Categorie 1,1.0
+2026-01-01,02002,Achery,Categorie 1,1.0
+2026-01-01,03001,Abrest,Categorie 2,1.0
+2026-01-01,03002,Agonges,Categorie 3,1.0
+2026-01-01,04001,Aiglun,Categorie 1,1.0
+2026-01-01,04004,Allemagne-en-Provence,Categorie 1,1.0
+2026-01-01,04054,Châteauredon,Categorie 1,1.0
+2026-01-01,05001,Abriès-Ristolas,Categorie 1,1.0
+2026-01-01,05003,Aiguilles,Categorie 1,1.0
+2026-01-01,06001,Aiglun,Categorie 1,1.0
+2026-01-01,06002,Amirat,Categorie 1,1.0
+2026-01-01,06088,Nice,Categorie 1,1.0
+2026-01-01,07001,Accons,Categorie 3,1.0
+2026-01-01,07002,Ailhon,Categorie 3,1.0
+2026-01-01,08001,Acy-Romance,Categorie 1,1.0
+2026-01-01,08003,Aiglemont,Categorie 1,1.0
+2026-01-01,09001,Aigues-Juntes,Categorie 1,1.0
+2026-01-01,09002,Aigues-Vives,Categorie 1,1.0
+2026-01-01,10002,Ailleville,Categorie 1,1.0
+2026-01-01,10003,Aix-Villemaur-Pâlis,Categorie 1,1.0
+2026-01-01,11001,Aigues-Vives,Categorie 1,1.0
+2026-01-01,11002,Airoux,Categorie 1,1.0
+2026-01-01,12001,Agen-d'Aveyron,Categorie 3,1.0
+2026-01-01,12002,Aguessac,Categorie 1,1.0
+2026-01-01,13001,Aix-en-Provence,Categorie 2,1.0
+2026-01-01,13002,Allauch,Categorie 2,1.0
+2026-01-01,13201,Marseille 1er Arrondissement,Categorie 1,1.0
+2026-01-01,13202,Marseille 2e Arrondissement,Categorie 1,1.0
+2026-01-01,13203,Marseille 3e Arrondissement,Categorie 1,1.0
+2026-01-01,13204,Marseille 4e Arrondissement,Categorie 1,1.0
+2026-01-01,13205,Marseille 5e Arrondissement,Categorie 1,1.0
+2026-01-01,13206,Marseille 6e Arrondissement,Categorie 1,1.0
+2026-01-01,13207,Marseille 7e Arrondissement,Categorie 1,1.0
+2026-01-01,13208,Marseille 8e Arrondissement,Categorie 1,1.0
+2026-01-01,13209,Marseille 9e Arrondissement,Categorie 1,1.0
+2026-01-01,13210,Marseille 10e Arrondissement,Categorie 1,1.0
+2026-01-01,13211,Marseille 11e Arrondissement,Categorie 2,1.0
+2026-01-01,13212,Marseille 12e Arrondissement,Categorie 2,1.0
+2026-01-01,13213,Marseille 13e Arrondissement,Categorie 2,1.0
+2026-01-01,13214,Marseille 14e Arrondissement,Categorie 2,1.0
+2026-01-01,13215,Marseille 15e Arrondissement,Categorie 2,1.0
+2026-01-01,13216,Marseille 16e Arrondissement,Categorie 1,1.0
+2026-01-01,14001,Ablon,Categorie 1,1.0
+2026-01-01,14003,Agy,Categorie 3,1.0
+2026-01-01,15001,Allanche,Categorie 2,1.0
+2026-01-01,15002,Alleuze,Categorie 3,1.0
+2026-01-01,16001,Abzac,Categorie 3,1.0
+2026-01-01,16002,Les Adjots,Categorie 1,1.0
+2026-01-01,17002,Agudelle,Categorie 1,1.0
+2026-01-01,17003,Aigrefeuille-d'Aunis,Categorie 1,1.0
+2026-01-01,18001,Achères,Categorie 1,1.0
+2026-01-01,18002,Ainay-le-Vieil,Categorie 1,1.0
+2026-01-01,19001,Affieux,Categorie 3,1.0
+2026-01-01,19002,Aix,Categorie 3,1.0
+2026-01-01,21001,Agencourt,Categorie 1,1.0
+2026-01-01,21002,Agey,Categorie 1,1.0
+2026-01-01,22001,Allineuc,Categorie 1,1.0
+2026-01-01,22002,Andel,Categorie 2,1.0
+2026-01-01,23001,Ahun,Categorie 3,1.0
+2026-01-01,23002,Ajain,Categorie 3,1.0
+2026-01-01,24001,Abjat-sur-Bandiat,Categorie 3,1.0
+2026-01-01,24002,Agonac,Categorie 1,1.0
+2026-01-01,25001,Abbans-Dessous,Categorie 1,1.0
+2026-01-01,25002,Abbans-Dessus,Categorie 1,1.0
+2026-01-01,25056,Besançon,Categorie 1,1.0
+2026-01-01,26001,Solaure en Diois,Categorie 1,1.0
+2026-01-01,26002,Albon,Categorie 1,1.0
+2026-01-01,27001,Aclou,Categorie 1,1.0
+2026-01-01,27002,Acon,Categorie 1,1.0
+2026-01-01,28001,Abondant,Categorie 1,1.0
+2026-01-01,28003,Allainville,Categorie 1,1.0
+2026-01-01,29001,Argol,Categorie 3,1.0
+2026-01-01,29002,Arzano,Categorie 3,1.0
+2026-01-01,2A001,Afa,Categorie 3,1.0
+2026-01-01,2A004,Ajaccio,Categorie 3,1.0
+2026-01-01,2B002,Aghione,Categorie 1,1.0
+2026-01-01,2B003,Aiti,Categorie 1,1.0
+2026-01-01,30001,Aigaliers,Categorie 2,1.0
+2026-01-01,30002,Aigremont,Categorie 1,1.0
+2026-01-01,31001,Agassac,Categorie 1,1.0
+2026-01-01,31002,Aignes,Categorie 1,1.0
+2026-01-01,31555,Toulouse,Categorie 1,1.0
+2026-01-01,32001,Aignan,Categorie 1,1.0
+2026-01-01,32002,Ansan,Categorie 1,1.0
+2026-01-01,33001,Abzac,Categorie 1,1.0
+2026-01-01,33002,Aillas,Categorie 1,1.0
+2026-01-01,34001,Abeilhan,Categorie 1,1.0
+2026-01-01,34002,Adissan,Categorie 1,1.0
+2026-01-01,35001,Acigné,Categorie 1,1.0
+2026-01-01,35002,Amanlis,Categorie 1,1.0
+2026-01-01,36001,Aigurande,Categorie 3,1.0
+2026-01-01,36002,Aize,Categorie 1,1.0
+2026-01-01,37001,Abilly,Categorie 1,1.0
+2026-01-01,37002,Ambillou,Categorie 1,1.0
+2026-01-01,38001,Les Abrets en Dauphiné,Categorie 1,1.0
+2026-01-01,38002,Les Adrets,Categorie 3,1.0
+2026-01-01,39001,Abergement-la-Ronce,Categorie 1,1.0
+2026-01-01,39002,Abergement-le-Grand,Categorie 1,1.0
+2026-01-01,40001,Aire-sur-l'Adour,Categorie 1,1.0
+2026-01-01,40002,Amou,Categorie 1,1.0
+2026-01-01,41001,Ambloy,Categorie 1,1.0
+2026-01-01,41002,Angé,Categorie 1,1.0
+2026-01-01,42001,Aboën,Categorie 3,1.0
+2026-01-01,42002,Ailleux,Categorie 3,1.0
+2026-01-01,42218,Saint-Étienne,Categorie 3,1.0
+2026-01-01,43001,Agnat,Categorie 1,1.0
+2026-01-01,43002,Aiguilhe,Categorie 1,1.0
+2026-01-01,44001,Abbaretz,Categorie 3,1.0
+2026-01-01,44002,Aigrefeuille-sur-Maine,Categorie 3,1.0
+2026-01-01,45001,Adon,Categorie 1,1.0
+2026-01-01,45002,Aillant-sur-Milleron,Categorie 1,1.0
+2026-01-01,46001,Albas,Categorie 1,1.0
+2026-01-01,46002,Albiac,Categorie 1,1.0
+2026-01-01,47001,Agen,Categorie 1,1.0
+2026-01-01,47002,Agmé,Categorie 1,1.0
+2026-01-01,48001,Albaret-le-Comtal,Categorie 3,1.0
+2026-01-01,48002,Albaret-Sainte-Marie,Categorie 3,1.0
+2026-01-01,49002,Allonnes,Categorie 1,1.0
+2026-01-01,49003,Tuffalun,Categorie 1,1.0
+2026-01-01,50002,Agneaux,Categorie 1,1.0
+2026-01-01,50003,Agon-Coutainville,Categorie 3,1.0
+2026-01-01,51001,Ablancourt,Categorie 1,1.0
+2026-01-01,51002,Saint-Martin-d'Ablois,Categorie 1,1.0
+2026-01-01,52001,Ageville,Categorie 1,1.0
+2026-01-01,52002,Aigremont,Categorie 1,1.0
+2026-01-01,53001,Ahuillé,Categorie 2,1.0
+2026-01-01,53002,Alexain,Categorie 3,1.0
+2026-01-01,54001,Abaucourt,Categorie 1,1.0
+2026-01-01,54002,Abbéville-lès-Conflans,Categorie 1,1.0
+2026-01-01,55001,Abainville,Categorie 1,1.0
+2026-01-01,55002,Abaucourt-Hautecourt,Categorie 1,1.0
+2026-01-01,56001,Allaire,Categorie 3,1.0
+2026-01-01,56002,Ambon,Categorie 3,1.0
+2026-01-01,57001,Aboncourt,Categorie 1,1.0
+2026-01-01,57002,Aboncourt-sur-Seille,Categorie 1,1.0
+2026-01-01,58001,Achun,Categorie 3,1.0
+2026-01-01,58002,Alligny-Cosne,Categorie 1,1.0
+2026-01-01,59001,Abancourt,Categorie 1,1.0
+2026-01-01,59002,Abscon,Categorie 2,1.0
+2026-01-01,60001,Abancourt,Categorie 1,1.0
+2026-01-01,60002,Abbecourt,Categorie 1,1.0
+2026-01-01,61001,Alençon,Categorie 3,1.0
+2026-01-01,61002,Almenêches,Categorie 1,1.0
+2026-01-01,62001,Ablain-Saint-Nazaire,Categorie 1,1.0
+2026-01-01,62002,Ablainzevelle,Categorie 1,1.0
+2026-01-01,62041,Arras,Categorie 1,1.0
+2026-01-01,63001,Aigueperse,Categorie 1,1.0
+2026-01-01,63002,Aix-la-Fayette,Categorie 3,1.0
+2026-01-01,64001,Aast,Categorie 1,1.0
+2026-01-01,64002,Abère,Categorie 1,1.0
+2026-01-01,65001,Adast,Categorie 2,1.0
+2026-01-01,65002,Adé,Categorie 1,1.0
+2026-01-01,66001,L'Albère,Categorie 3,1.0
+2026-01-01,66002,Alénya,Categorie 1,1.0
+2026-01-01,67001,Achenheim,Categorie 1,1.0
+2026-01-01,67002,Adamswiller,Categorie 1,1.0
+2026-01-01,68001,Algolsheim,Categorie 1,1.0
+2026-01-01,68002,Altenach,Categorie 1,1.0
+2026-01-01,69001,Affoux,Categorie 3,1.0
+2026-01-01,69002,Aigueperse,Categorie 3,1.0
+2026-01-01,69381,Lyon 1er Arrondissement,Categorie 1,1.0
+2026-01-01,69382,Lyon 2e Arrondissement,Categorie 1,1.0
+2026-01-01,69383,Lyon 3e Arrondissement,Categorie 1,1.0
+2026-01-01,69384,Lyon 4e Arrondissement,Categorie 1,1.0
+2026-01-01,69385,Lyon 5e Arrondissement,Categorie 1,1.0
+2026-01-01,69386,Lyon 6e Arrondissement,Categorie 1,1.0
+2026-01-01,69387,Lyon 7e Arrondissement,Categorie 1,1.0
+2026-01-01,69388,Lyon 8e Arrondissement,Categorie 1,1.0
+2026-01-01,69389,Lyon 9e Arrondissement,Categorie 3,1.0
+2026-01-01,70001,Abelcourt,Categorie 1,1.0
+2026-01-01,70002,Aboncourt-Gesincourt,Categorie 1,1.0
+2026-01-01,71001,L'Abergement-de-Cuisery,Categorie 1,1.0
+2026-01-01,71002,L'Abergement-Sainte-Colombe,Categorie 1,1.0
+2026-01-01,72001,Aigné,Categorie 1,1.0
+2026-01-01,72002,Aillières-Beauvoir,Categorie 3,1.0
+2026-01-01,73001,Aiguebelette-le-Lac,Categorie 1,1.0
+2026-01-01,73003,Grand-Aigueblanche,Categorie 3,1.0
+2026-01-01,73296,Tignes,Categorie 2,1.0
+2026-01-01,74001,Abondance,Categorie 1,1.0
+2026-01-01,74002,Alby-sur-Chéran,Categorie 1,1.0
+2026-01-01,74056,Chamonix-Mont-Blanc,Categorie 3,1.0
+2026-01-01,75101,Paris 1er Arrondissement,Categorie 1,1.0
+2026-01-01,75102,Paris 2e Arrondissement,Categorie 1,1.0
+2026-01-01,75103,Paris 3e Arrondissement,Categorie 1,1.0
+2026-01-01,75104,Paris 4e Arrondissement,Categorie 1,1.0
+2026-01-01,75105,Paris 5e Arrondissement,Categorie 1,1.0
+2026-01-01,75106,Paris 6e Arrondissement,Categorie 1,1.0
+2026-01-01,75107,Paris 7e Arrondissement,Categorie 1,1.0
+2026-01-01,75108,Paris 8e Arrondissement,Categorie 1,1.0
+2026-01-01,75109,Paris 9e Arrondissement,Categorie 1,1.0
+2026-01-01,75110,Paris 10e Arrondissement,Categorie 1,1.0
+2026-01-01,75111,Paris 11e Arrondissement,Categorie 1,1.0
+2026-01-01,75112,Paris 12e Arrondissement,Categorie 1,1.0
+2026-01-01,75113,Paris 13e Arrondissement,Categorie 1,1.0
+2026-01-01,75114,Paris 14e Arrondissement,Categorie 1,1.0
+2026-01-01,75115,Paris 15e Arrondissement,Categorie 1,1.0
+2026-01-01,75116,Paris 16e Arrondissement,Categorie 1,1.0
+2026-01-01,75117,Paris 17e Arrondissement,Categorie 1,1.0
+2026-01-01,75118,Paris 18e Arrondissement,Categorie 1,1.0
+2026-01-01,75119,Paris 19e Arrondissement,Categorie 1,1.0
+2026-01-01,75120,Paris 20e Arrondissement,Categorie 1,1.0
+2026-01-01,76001,Allouville-Bellefosse,Categorie 1,1.0
+2026-01-01,76002,Alvimare,Categorie 1,1.0
+2026-01-01,76351,Le Havre,Categorie 1,1.0
+2026-01-01,76600,Saint-Léonard,Categorie 1,1.0
+2026-01-01,77001,Achères-la-Forêt,Categorie 1,1.0
+2026-01-01,77002,Amillis,Categorie 1,1.0
+2026-01-01,78003,Ablis,Categorie 1,1.0
+2026-01-01,78005,Achères,Categorie 1,1.0
+2026-01-01,79001,L'Absie,Categorie 3,1.0
+2026-01-01,79002,Adilly,Categorie 3,1.0
+2026-01-01,80001,Abbeville,Categorie 1,1.0
+2026-01-01,80002,Ablaincourt-Pressoir,Categorie 1,1.0
+2026-01-01,81001,Aguts,Categorie 1,1.0
+2026-01-01,81002,Aiguefonde,Categorie 3,1.0
+2026-01-01,82001,Albefeuille-Lagarde,Categorie 1,1.0
+2026-01-01,82002,Albias,Categorie 1,1.0
+2026-01-01,83001,Les Adrets-de-l'Estérel,Categorie 3,1.0
+2026-01-01,83002,Aiguines,Categorie 1,1.0
+2026-01-01,84001,Althen-des-Paluds,Categorie 1,1.0
+2026-01-01,84002,Ansouis,Categorie 1,1.0
+2026-01-01,85001,L'Aiguillon-la-Presqu'île,Categorie 1,1.0
+2026-01-01,85002,L'Aiguillon-sur-Vie,Categorie 3,1.0
+2026-01-01,86001,Adriers,Categorie 3,1.0
+2026-01-01,86002,Amberre,Categorie 1,1.0
+2026-01-01,87001,Aixe-sur-Vienne,Categorie 2,1.0
+2026-01-01,87002,Ambazac,Categorie 3,1.0
+2026-01-01,88001,Les Ableuvenettes,Categorie 1,1.0
+2026-01-01,88002,Ahéville,Categorie 1,1.0
+2026-01-01,89002,Aigremont,Categorie 1,1.0
+2026-01-01,89003,Montholon,Categorie 1,1.0
+2026-01-01,90001,Andelnans,Categorie 2,1.0
+2026-01-01,90002,Angeot,Categorie 1,1.0
+2026-01-01,91001,Abbéville-la-Rivière,Categorie 1,1.0
+2026-01-01,91016,Angerville,Categorie 1,1.0
+2026-01-01,92002,Antony,Categorie 1,1.0
+2026-01-01,92004,Asnières-sur-Seine,Categorie 1,1.0
+2026-01-01,93001,Aubervilliers,Categorie 1,1.0
+2026-01-01,93005,Aulnay-sous-Bois,Categorie 1,1.0
+2026-01-01,94001,Ablon-sur-Seine,Categorie 1,1.0
+2026-01-01,94002,Alfortville,Categorie 1,1.0
+2026-01-01,95002,Ableiges,Categorie 1,1.0
+2026-01-01,95008,Aincourt,Categorie 1,1.0
+2026-01-01,97101,Les Abymes,Categorie 1,1.0
+2026-01-01,97102,Anse-Bertrand,Categorie 1,1.0
+2026-01-01,97201,L'Ajoupa-Bouillon,Categorie 2,1.0
+2026-01-01,97202,Les Anses-d'Arlet,Categorie 2,1.0
+2026-01-01,97301,Régina,Categorie 3,1.0
+2026-01-01,97302,Cayenne,Categorie 1,1.0
+2026-01-01,97401,Les Avirons,Categorie 1,1.0
+2026-01-01,97402,Bras-Panon,Categorie 1,1.0
+2026-01-01,97601,Acoua,Categorie 3,1.0
+2026-01-01,97602,Bandraboua,Categorie 3,1.0
+2026-01-01,97611,Mamoudzou,Categorie 3,1.0

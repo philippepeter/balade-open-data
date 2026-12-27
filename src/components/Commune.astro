@@ -1,0 +1,39 @@
+---
+import { DEPARTEMENTS } from '../donnees.ts'
+import { lien } from '../liens.ts'
+---
+<section class="commune" data-commune={lien('donnees/communes/')} aria-labelledby="titre-commune">
+  <h2 id="titre-commune">Et chez vous ?</h2>
+  <form>
+    <label for="departement">Votre département</label>
+    <select id="departement">
+      <option value="">Choisir</option>
+      {DEPARTEMENTS.map((d) => <option value={d.code}>{d.code} {d.communes.departement}</option>)}
+    </select>
+    <label for="commune">Votre commune</label>
+    <input id="commune" type="text" list="communes-connues" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" />
+    <datalist id="communes-connues"></datalist>
+    <button class="bouton plein">Voir ma commune</button>
+  </form>
+  <div role="status">
+    <h3 data-commune-nom hidden></h3>
+    <p class="resultat" data-commune-resultat></p>
+  </div>
+  <figure class="graphique" data-commune-figure hidden>
+    <p class="mesure">Reconnaissances en catastrophe naturelle depuis 1982</p>
+    <div class="toile" data-commune-toile></div>
+  </figure>
+  <p class="discret">Le nom que vous écrivez reste dans votre navigateur : seule la liste des communes du département est chargée. Potentiel radon : <a href="https://www.data.gouv.fr/datasets/6adffb69047a1040af6990ee">ministère de la Transition écologique</a> (Licence Ouverte 2.0). Pour les risques d'une adresse précise, voir <a href="https://www.georisques.gouv.fr/">Géorisques</a>.</p>
+</section>
+<script src="../scripts/commune.ts"></script>
+<style>
+  .commune { margin-top: 3rem; }
+  form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 0.9rem; }
+  select, input { width: 14rem; max-width: 100%; }
+  h3 { margin-top: 1.4rem; font-size: 1.3rem; }
+  .resultat { margin-top: 0.5rem; font-size: 1.12rem; max-width: 44em; }
+  .resultat:empty { margin: 0; }
+  figure { margin-top: 1.2rem; }
+  .graphique .toile { min-height: 0; }
+  .discret { margin-top: 0.9rem; max-width: 46em; }
+</style>

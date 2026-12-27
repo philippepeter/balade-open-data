@@ -1,6 +1,7 @@
 ---
 import Balise from '../../components/Balise.astro'
 import Bifurcation from '../../components/Bifurcation.astro'
+import Commune from '../../components/Commune.astro'
 import Graphique from '../../components/Graphique.astro'
 import Prenom from '../../components/Prenom.astro'
 import { QUESTIONS } from '../../donnees.ts'
@@ -21,6 +22,7 @@ const autres = QUESTIONS.filter((x) => x.theme === q.theme && x.id !== q.id)
     <p class="retenir">{typo(q.retenir)}</p>
     <Graphique q={q} />
     {q.id === 'population-prenoms' && <Prenom />}
+    {q.id === 'risques-catastrophes' && <Commune />}
     <p class="partage"><button class="bouton" type="button" data-copier>Copier le lien</button></p>
     <h2>Sur le même sentier</h2>
     <ul>{autres.map((a) => <li><a href={lien(`question/${a.id}/`)}>{typo(a.titre)}</a></li>)}</ul>

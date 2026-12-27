@@ -1,6 +1,7 @@
 import { lirePeriode, nombre } from '../../src/format.ts'
 import type { Question } from '../../src/modele.ts'
 import { CATNAT, telechargerCatastrophes, TEMPETE_1999, type Reconnaissances } from '../catastrophes.ts'
+import { fichiersCommunes } from '../communes.ts'
 import { ecolab, jeuDatagouv, jeuEcolab } from '../datagouv.ts'
 import { eurostat, texte, valeur, type Ligne, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
@@ -9,6 +10,7 @@ import { arrondir, direEcart, liste, maximum } from '../phrases.ts'
 
 const AIR = '6af2797dd30fe9ddb6cbd68c'
 const CHALEUR = '6b22b0b8aadc54c8ad722d7c'
+const RADON = '6adffb69047a1040af6990ee'
 const OUTRE_MER = ['971', '972', '973', '974', '976']
 
 const POLLUANTS = [['NO2', "Dioxyde d'azote"], ['PM10', 'Particules PM10'], ['PM2.5', 'Particules fines PM2,5'], ['O3', 'Ozone']] as const
@@ -153,13 +155,14 @@ export function construireRisques({ communes, jusqua }: Reconnaissances, air: Li
 export const risques: Collecteur = {
   nom: 'risques',
   async collecter() {
-    const [reconnaissances, air, chaleur, gaz, dechets] = await Promise.all([
+    const [reconnaissances, air, chaleur, gaz, dechets, radon] = await Promise.all([
       telechargerCatastrophes(),
       ecolab(AIR, 'departement', ['polluant', 'valeur'], "qualité de l'air"),
       ecolab(CHALEUR, 'departement', ['classe_age_deces_chaleur', 'type_periode', 'valeur'], 'décès dus à la chaleur'),
       eurostat('statistics', 'env_air_gge', { geo: 'FR', unit: 'MIO_T', airpol: 'GHG', src_crf: [TOTAL_GAZ, DECHETS_GAZ, ...Object.values(SECTEURS).flat()] }),
       eurostat('statistics', 'env_wasmun', { geo: 'FR', unit: 'KG_HAB', wst_oper: ['GEN', ...DESTINATIONS.map(([code]) => code)] }),
+      ecolab(RADON, 'commune', ['classe_potentiel_radon'], 'radon'),
     ])
-    return { questions: construireRisques(reconnaissances, air, chaleur, gaz, dechets) }
+    return { questions: construireRisques(reconnaissances, air, chaleur, gaz, dechets), documents: fichiersCommunes(reconnaissances, radon) }
   },
 }
