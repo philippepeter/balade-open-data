@@ -471,5 +471,20 @@
       "questions/territoires-travail.json",
       "questions/territoires-outre-mer.json"
     ]
+  },
+  "elections": {
+    "collecteLe": "2026-12-27T18:27:43.339Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/elections-participation.json",
+      "questions/elections-departements.json",
+      "questions/elections-blancs.json",
+      "questions/elections-listes.json",
+      "questions/elections-une-voix.json",
+      "questions/elections-femmes.json",
+      "questions/elections-maires.json",
+      "questions/elections-metiers.json",
+      "questions/elections-partis.json"
+    ]
   }
 }

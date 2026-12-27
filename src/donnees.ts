@@ -28,6 +28,7 @@ const ORDRE = [
   'transports-heures', 'transports-morts', 'transports-victimes', 'transports-covoiturage', 'transports-voitures', 'transports-carburants', 'transports-train', 'transports-avion',
   'numerique-fibre', 'numerique-fibre-departements', 'numerique-cuivre', 'numerique-mobile', 'numerique-trains', 'numerique-usages', 'numerique-sms', 'numerique-arnaques',
   'territoires-communes', 'territoires-permis', 'territoires-construction', 'territoires-secondaires', 'territoires-friches', 'territoires-travail', 'territoires-outre-mer',
+  'elections-participation', 'elections-departements', 'elections-blancs', 'elections-listes', 'elections-une-voix', 'elections-femmes', 'elections-maires', 'elections-metiers', 'elections-partis',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

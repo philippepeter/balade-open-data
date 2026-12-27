@@ -209,6 +209,14 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(haut.y, '%', 1), nom: `des actifs vont travailler en voiture, le record des départements : ${haut.x}`, detail: `en ${voiture.periode.fin}` },
     ]
   },
+  elections: (q) => {
+    const [vote, listes, femmes] = [dernier(q('elections-participation'), 'Présidentielle'), q('elections-listes'), q('elections-femmes')]
+    return [
+      { valeur: nombre(vote.y, '%', 1), nom: 'des inscrits ont voté au premier tour de la présidentielle', detail: `en ${vote.x}` },
+      { valeur: nombre(premier(listes).y, '%', 1), nom: "des communes n'avaient qu'une liste aux municipales", detail: `en ${listes.periode.fin}` },
+      { valeur: nombre(femmes.points.find((p) => p.x === 'Maires')!.y, '%', 1), nom: 'des maires sont des femmes', detail: `en ${lirePeriode(femmes.periode.fin)}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {
