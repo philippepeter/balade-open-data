@@ -171,5 +171,15 @@
       "questions/education-milieu.json",
       "questions/education-public-prive.json"
     ]
+  },
+  "superieur": {
+    "collecteLe": "2026-12-27T13:43:56.703Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/superieur-etudiants.json",
+      "questions/superieur-villes.json",
+      "questions/superieur-pays.json",
+      "questions/superieur-theses.json"
+    ]
   }
 }

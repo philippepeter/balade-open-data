@@ -139,6 +139,15 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(milieu.points.find((p) => p.x === 'Ouvriers')!.y, '%', 1), nom: `de bacs généraux chez les bacheliers enfants d'ouvriers, ${nombre(premier(milieu).y, '%', 1)} chez les enfants de cadres`, detail: `en ${milieu.periode.fin}` },
     ]
   },
+  superieur: (q) => {
+    const [etudiants, villes, theses] = [q('superieur-etudiants'), premier(q('superieur-villes')), q('superieur-theses')]
+    const soutenues = (serie?: string) => theses.points.reduce((s, p) => s + (!serie || p.serie === serie ? p.y! : 0), 0)
+    return [
+      { valeur: nombre(dernier(etudiants).y! / 1e6, 'millions', 2), nom: "d'étudiants, sans les apprentis en BTS", detail: `à la rentrée ${etudiants.periode.fin}` },
+      { valeur: nombre(villes.y), nom: `étudiants dans l'agglomération de ${villes.x}`, detail: `à la rentrée ${q('superieur-villes').periode.fin}` },
+      { valeur: nombre(soutenues()), nom: `thèses soutenues, dont ${nombre((100 * soutenues('Femmes')) / soutenues(), '%')} par des femmes`, detail: `en ${theses.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

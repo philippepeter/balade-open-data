@@ -18,6 +18,7 @@ const ORDRE = [
   'sante-esperance', 'sante-medecins', 'sante-medicaments', 'sante-deces',
   'solidarite-pauvrete', 'solidarite-ecart', 'solidarite-privations', 'solidarite-retraites', 'solidarite-accessibilite',
   'education-bac', 'education-generation', 'education-milieu', 'education-public-prive',
+  'superieur-etudiants', 'superieur-villes', 'superieur-pays', 'superieur-theses',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',
