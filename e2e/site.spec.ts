@@ -141,6 +141,22 @@ test('chaque graphique a son tableau', async ({ page }) => {
 })
 
 for (const largeur of [360, 1200])
+  test(`les pages de Circuler et se connecter tiennent dans ${largeur} px, sans erreur`, async ({ page }) => {
+    const erreurs: string[] = []
+    page.on('pageerror', (e) => erreurs.push(e.message))
+    await page.setViewportSize({ width: largeur, height: 800 })
+    for (const theme of ['transports', 'numerique', 'territoires']) {
+      await page.goto(`theme/${theme}/`)
+      await expect(page.locator('[data-graphique] svg'), theme).toHaveCount(PAR_THEME.get(theme)!)
+      await sansDebordement(page)
+    }
+    await page.goto('question/numerique-cuivre/#commune=75056')
+    await expect(page.locator('[data-commune-resultat]')).toContainText('par étapes')
+    await sansDebordement(page)
+    expect(erreurs).toEqual([])
+  })
+
+for (const largeur of [360, 1200])
   test(`les pages de La planète tiennent dans ${largeur} px`, async ({ page }) => {
     await page.setViewportSize({ width: largeur, height: 800 })
     for (const theme of ['eau', 'nature', 'risques', 'agriculture']) {
@@ -164,13 +180,15 @@ test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
   await page.goto('./')
   const ouverts = page.locator('#themes')
   await expect(ouverts.getByRole('link')).toHaveCount(PAR_THEME.size)
-  await expect(ouverts.getByRole('heading', { level: 3 })).toHaveText(['Vivre et apprendre', "L'économie", 'La planète'])
+  await expect(ouverts.getByRole('heading', { level: 3 })).toHaveText(['Vivre et apprendre', "L'économie", 'La planète', 'Circuler et se connecter'])
   const vivre = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'Vivre et apprendre' }) })
   await expect(vivre.getByRole('link')).toHaveCount(6)
   // Une petite courbe ne relie que des dates, jamais des catégories.
   for (const titre of await ouverts.locator('.question').allTextContents()) expect(DATEES).toContain(titre.replace(/\u2060/g, '').replace(/\u00a0/g, ' '))
   const planete = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'La planète' }) })
   await expect(planete.getByRole('link')).toHaveCount(6)
+  const circuler = ouverts.locator(':has(> h3)').filter({ has: page.getByRole('heading', { name: 'Circuler et se connecter' }) })
+  await expect(circuler.getByRole('link')).toHaveCount(3)
   // Le chiffre d'une carte répond à la question posée au-dessus.
   await expect(vivre.locator('li').filter({ hasText: 'Combien de jeunes ont le bac' })).toContainText("d'une génération a le bac")
   await expect(vivre.locator('li').filter({ hasText: 'la même retraite' })).toContainText('de retraite brute moyenne pour les femmes')

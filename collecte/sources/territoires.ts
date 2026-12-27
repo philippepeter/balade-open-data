@@ -14,9 +14,9 @@ const [AUTORISATIONS, TRAJETS, FRICHES] = ['6866a57b3f9f17477b229569', '67f988ea
 const LOGEMENTS_COMPTES = ['Collectif', 'Individuel purs']
 const [SECONDAIRES, TOUS] = ['DW_SEC_DW_OCC', '_T']
 
-const TAILLES: [min: number, nom: string][] = [
-  [0, 'Moins de 200 habitants'], [200, 'De 200 à 499'], [500, 'De 500 à 1 999'], [2000, 'De 2 000 à 9 999'], [10_000, 'De 10 000 à 49 999'], [50_000, '50 000 et plus'],
-]
+const SEUILS = [0, 200, 500, 2000, 10_000, 50_000]
+const nomDeTaille = (min: number, max?: number) =>
+  !min ? `Moins de ${nombre(max!)} habitants` : max ? `De ${nombre(min)} à ${nombre(max - 1)}` : `${nombre(min)} et plus`
 /** En dessous, une « petite commune ». */
 const PETITE = 500
 /** Mayotte a longtemps gardé la population de son recensement de 2017. */
@@ -49,10 +49,10 @@ export function compterCommunes(liste: CommuneGeo[], paris: Observation[]): Comm
   // Des communes n'ont aucun habitant : villages détruits en 1916, terres australes.
   const habitees = liste.flatMap((c) => (c.population && nomDepartement(c.codeDepartement) ? [{ ...c, population: c.population }] : []))
   const somme = (communes: { population: number }[]) => communes.reduce((s, c) => s + c.population, 0)
-  const tailles = TAILLES.map(([min, nom], i) => {
-    const max = TAILLES[i + 1]?.[0] ?? Infinity
-    const dedans = habitees.filter((c) => c.population >= min && c.population < max)
-    return { nom, min, communes: dedans.length, habitants: somme(dedans) }
+  const tailles = SEUILS.map((min, i) => {
+    const max = SEUILS[i + 1]
+    const dedans = habitees.filter((c) => c.population >= min && c.population < (max ?? Infinity))
+    return { nom: nomDeTaille(min, max), min, communes: dedans.length, habitants: somme(dedans) }
   })
   return { annee, communes: habitees.length, habitants: somme(habitees), tailles, mayotte2017: somme(habitees.filter((c) => c.codeDepartement === '976')) === MAYOTTE_2017 }
 }

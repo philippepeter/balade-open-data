@@ -68,7 +68,7 @@ test('les morts sur la route, par type de route', () => {
 })
 test('qui meurt sur la route', () => {
   const q = question('transports-victimes')
-  expect(q.points.map((p) => p.x)).toEqual(['Occupants d’une voiture', 'Motards', 'Piétons', 'Cyclistes', 'Occupants d’une camionnette', 'En trottinette ou semblable', 'Occupants d’un camion', 'Autres'].map((x) => x.replace('’', "'")))
+  expect(q.points.map((p) => p.x)).toEqual(['En voiture', 'À moto ou scooter', 'À pied', 'À vélo', 'En camionnette', 'À trottinette', 'En camion', 'Autres'])
   expect(q.points.map((p) => p.y)).toEqual([1631, 788, 545, 249, 122, 81, expect.any(Number), expect.any(Number)])
   expect(somme(q.points.map((p) => p.y!))).toBe(3515)
   expect(lisible(q.retenir)).toContain('En 2025, 3 515 personnes')

@@ -19,13 +19,13 @@ const [GAZOLE, SANS_PLOMB] = ['000442588', '000849411']
 const ROUTES: [code: string, nom: string][] = [['RD_RUR', 'Hors des villes'], ['RD_URB', 'En ville'], ['MWAY', 'Autoroutes']]
 /** Type d'usager : nom sur le graphique, puis suite de « 46 % étaient… ». */
 const USAGERS: Record<string, [nom: string, suite: string]> = {
-  Voiture: ["Occupants d'une voiture", 'en voiture'],
-  Moto: ['Motards', 'à moto ou à scooter'],
-  Piétons: ['Piétons', 'à pied'],
-  Vélo: ['Cyclistes', 'à vélo'],
-  Camionnette: ["Occupants d'une camionnette", 'en camionnette'],
-  Trottinette: ['En trottinette ou semblable', 'à trottinette'],
-  Camion: ["Occupants d'un camion", 'en camion'],
+  Voiture: ['En voiture', 'en voiture'],
+  Moto: ['À moto ou scooter', 'à moto ou à scooter'],
+  Piétons: ['À pied', 'à pied'],
+  Vélo: ['À vélo', 'à vélo'],
+  Camionnette: ['En camionnette', 'en camionnette'],
+  Trottinette: ['À trottinette', 'à trottinette'],
+  Camion: ['En camion', 'en camion'],
 }
 const MOTEURS: [code: string, nom: string][] = [['ELC', 'Électriques'], ['PET_X_HYB', 'Essence'], ['ELC_PET_HYB', 'Hybrides sans prise'], ['ELC_PET_PI', 'Hybrides rechargeables'], ['DIE_X_HYB', 'Diesel']]
 /** Le fichier de l'Aviation civile écrit certaines capitales sans accent. */
@@ -54,7 +54,7 @@ export function construireTransports({ accidents: a, morts, covoiturages, habita
     const somme = (n: number[]) => n.reduce((s, y, h) => s + (estNuit(h) === nuit ? y : 0), 0)
     return (100 * somme(a.morts)) / somme(a.accidents)
   }
-  const tranche = (h: number) => `entre ${h} h et ${h === 23 ? 'minuit' : `${h + 1} h`}`
+  const tranche = (h: number) => `entre ${nombre(h, 'h')} et ${h === 23 ? 'minuit' : nombre(h + 1, 'h')}`
 
   const total = parPeriode(choisir(morts, { tra_infr: 'TOTAL', unit: 'NR' }), 'morts sur la route')
   const parRoute = ROUTES.map(([code, nom]) => ({ nom, points: parPeriode(choisir(morts, { tra_infr: code, unit: 'NR' }), `morts sur la route, ${nom}`) }))
@@ -108,7 +108,7 @@ export function construireTransports({ accidents: a, morts, covoiturages, habita
       ...commun,
       id: 'transports-heures',
       titre: 'À quelle heure ont lieu les accidents de la route ?',
-      retenir: `C'est ${tranche(pointe.h)} qu'il y a le plus d'accidents avec au moins un blessé ou un mort (${nombre(pointe.y)} en ${a.annee}), et ${tranche(creux.h)} qu'il y en a le moins (${nombre(creux.y)}). Entre 22 h et 6 h, on compte ${nombre(gravite(true), undefined, 1)} morts pour 100 accidents, contre ${nombre(gravite(false), undefined, 1)} le reste du temps.`,
+      retenir: `C'est ${tranche(pointe.h)} qu'il y a le plus d'accidents avec au moins un blessé ou un mort (${nombre(pointe.y)} en ${a.annee}), et ${tranche(creux.h)} qu'il y en a le moins (${nombre(creux.y)}). Entre ${nombre(22, 'h')} et ${nombre(6, 'h')}, on compte ${nombre(gravite(true), undefined, 1)} morts pour 100 accidents, contre ${nombre(gravite(false), undefined, 1)} le reste du temps.`,
       graphique: { type: 'courbe', unite: '', mesure: "Accidents dans l'année, par heure", axeX: 'Heure', decimales: 0 },
       points: heures.map(({ x, y }) => ({ x, y })),
       source: ACCIDENTS,
@@ -135,7 +135,7 @@ export function construireTransports({ accidents: a, morts, covoiturages, habita
       points: [...victimes.map(({ x, y }) => ({ x, y })), { x: 'Autres', y: a.victimes.Autres ?? 0 }],
       source: ACCIDENTS,
       periode: { debut: a.annee, fin: a.annee },
-      limite: "Outre-mer compris, y compris la Nouvelle-Calédonie et la Polynésie. « Motards » : motos, scooters, cyclomoteurs et trois-roues. « Autres » : quads, voiturettes, tracteurs, autocars, et les cas où le véhicule n'est pas précisé. Ces nombres ne disent pas quel moyen de transport est le plus dangereux : on roule bien plus en voiture qu'à moto.",
+      limite: "Outre-mer compris, y compris la Nouvelle-Calédonie et la Polynésie. « À moto ou scooter » : cyclomoteurs et trois-roues compris. « À trottinette » : engins semblables compris. « Autres » : quads, voiturettes, tracteurs, autocars, et les cas où le véhicule n'est pas précisé. Ces nombres ne disent pas quel moyen de transport est le plus dangereux : on roule bien plus en voiture qu'à moto.",
     },
     {
       ...commun,

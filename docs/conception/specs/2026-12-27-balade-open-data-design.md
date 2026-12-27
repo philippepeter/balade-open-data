@@ -71,9 +71,9 @@ Inventaire du 27/12/2026 sur data.gouv.fr (78 320 jeux, 1 655 API) : les 200 jeu
 |  | Nature, forêt et biodiversité | Comment nos sols sont-ils occupés ? Où observe-t-on quelles espèces ? | Eurostat, ministère de la Transition écologique, GBIF |
 |  | Pollution, déchets et risques | Quelles catastrophes touchent nos communes ? Que deviennent nos poubelles ? | Base Gaspar, Eurostat, Ineris et Santé publique France (via le ministère) |
 |  | Agriculture et alimentation | Où cultive-t-on bio ? Quels aliments réchauffent le climat ? | Ministère de la Transition écologique, Eurostat, Ademe (Agribalyse) |
-| **Circuler et se connecter** | Transports et routes | Quand ont lieu les accidents ? Où covoiture-t-on ? | Ministère de l'Intérieur, Registre de covoiturage |
-|  | Numérique et télécoms | Où en est la fibre ? Où capte-t-on mal ? | Arcep |
-|  | Territoires et urbanisme (cadastre, outre-mer) | Où construit-on ? Quelles friches attendent une nouvelle vie ? | SDES, Cartofriches |
+| **Circuler et se connecter** | Transports et routes | Quand ont lieu les accidents ? Où covoiture-t-on ? | Ministère de l'Intérieur, Registre de covoiturage, Aviation civile, Insee, Eurostat |
+|  | Numérique et télécoms | Où en est la fibre ? Où capte-t-on mal ? | Arcep, ANCT, Eurostat |
+|  | Territoires et urbanisme (outre-mer) | Où construit-on ? Quelles friches attendent une nouvelle vie ? | API Géo, Insee, SDES, Eurostat, Cartofriches (Cerema) |
 | **La vie publique** | Élections et politique (Parlement, élus) | Où vote-t-on le plus ? Qui sont nos élus ? | Ministère de l'Intérieur |
 |  | Justice et droit | Combien de lois changent chaque année ? Que jugent les tribunaux ? | LEGI, Ministère de la Justice |
 |  | Sécurité, secours et défense | Comment évolue la délinquance enregistrée ? Pour quoi appelle-t-on les pompiers ? | Ministère de l'Intérieur |

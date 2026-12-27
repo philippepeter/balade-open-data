@@ -105,6 +105,16 @@ function ancrage(position: number, bande: number): { textAnchor: 'start' | 'midd
 /** Rappel sous le doigt ou la souris : le nom, puis chaque valeur. */
 const rappel = (p: Plein, g: Mesure) => [lirePeriode(p.x), `${lireValeur(p, g, g.unite)}${p.serie ? `  ${p.serie}` : ''}`].join('\n')
 
+/** Nombre de lignes qu'un nom occupera, coupé entre ses mots. */
+function lignesDe(nom: string, place: number): number {
+  let [lignes, reste] = [1, 0]
+  for (const mot of nom.split(/ |(?<=-)/)) {
+    if (reste && reste + 1 + mot.length > place) [lignes, reste] = [lignes + 1, 0]
+    reste += (reste ? 1 : 0) + mot.length
+  }
+  return lignes
+}
+
 function barresHorizontales(points: Plein[], q: Question['graphique'], series: string[], largeur: number, description: string) {
   const groupe = series.length > 1
   const noms = [...new Set(points.map((p) => p.x))]
@@ -118,14 +128,15 @@ function barresHorizontales(points: Plein[], q: Question['graphique'], series: s
     const part = (Math.max(0, p.y) - min) / (max - min || 1)
     return part ? (largeur - marge - place(p)) / part : Infinity
   }), largeur - marge)
-  // Un nom trop long passe sur deux lignes.
+  // Un nom trop long passe sur plusieurs lignes, et les barres s'écartent pour lui faire place.
+  const hauteur = groupe ? HAUTEUR_GROUPE : Math.max(HAUTEUR_LIGNE, 4 + 14 * Math.max(...noms.map((n) => lignesDe(n, Math.floor((marge - 14) / 7.6)))))
   const axe = { anchor: 'left' as const, label: null, tickSize: 0, lineWidth: (marge - 14) / 14, fontSize: 14, lineHeight: 1, className: 'noms' }
   const position = groupe ? { x: 'y', y: 'serie', fy: 'x' } : { x: 'y', y: 'x' }
   const barre = { ...position, fill: (p: Plein) => couleur(groupe ? series.indexOf(p.serie!) : 0) }
   const texte = { ...position, text: (p: Plein) => etiquette(p, q), fill: 'var(--encre)', fontSize: 14 }
   return Plot.plot({
     width: largeur,
-    height: 24 + noms.length * (groupe ? HAUTEUR_GROUPE : HAUTEUR_LIGNE),
+    height: 24 + noms.length * hauteur,
     marginLeft: marge,
     marginRight: largeur - marge - largeurUtile,
     marginTop: 4,
