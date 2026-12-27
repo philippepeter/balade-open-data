@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { decimalesPour, lireIntervalle, lireNombre, nombre, typo } from '../src/format.ts'
+import { graduation, decimalesPour, lireIntervalle, lireNombre, nombre, typo } from '../src/format.ts'
 
 const lisible = (s: string) => s.replace(/[\u00a0\u202f]/g, ' ')
 
@@ -53,4 +53,9 @@ test('une somme et une inversion ne se coupent pas en fin de ligne', () => {
 test('le pluriel de million commence à deux', () => {
   expect([1.8, 1.96, 2.4, 0.5].map((v) => nombre(v, 'millions', 1).replace('\u00a0', ' '))).toEqual(['1,8 million', '2,0 millions', '2,4 millions', '0,5 million'])
   expect(nombre(1.2, 'milliards', 1)).toBe('1,2\u00a0milliard')
+})
+
+test('les graduations voisines ne se confondent jamais', () => {
+  expect([0.3, 0.35, 0.4, 1, 1200].map(graduation).map((s) => s.replace(/\s/g, ' '))).toEqual(['0,3', '0,35', '0,4', '1', '1 200'])
+  expect(graduation(0.1 + 0.2)).toBe('0,3')
 })

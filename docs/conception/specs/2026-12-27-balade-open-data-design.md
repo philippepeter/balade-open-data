@@ -77,10 +77,10 @@ Inventaire du 27/12/2026 sur data.gouv.fr (78 320 jeux, 1 655 API) : les 200 jeu
 | **La vie publique** | Élections et politique (Parlement, élus) | Vote-t-on moins qu'avant ? Où vote-t-on le plus ? | Ministère de l'Intérieur (résultats réunis sur data.gouv.fr, Répertoire national des élus), Commission des comptes de campagne |
 |  | Justice et droit | Les prisons sont-elles pleines ? Pourquoi est-on en prison ? | Ministère de la Justice, Eurostat. Le nombre de lois (LEGI) est reporté : son hébergement n'est pas ouvert à la collecte |
 |  | Sécurité, secours et défense | Quelles infractions augmentent ? Pourquoi appelle-t-on les pompiers ? | Ministère de l'Intérieur, Ministère des Armées, Eurostat |
-| **Sortir et découvrir** | Culture, médias et patrimoine | Où sont les monuments historiques ? Que regarde-t-on à la télévision ? | Ministère de la Culture, CNC |
-|  | Sport et associations | Quels sports pratique-t-on, et où ? Combien d'associations naissent chaque année ? | Ministère des Sports, INJEP, JOAFE |
-|  | Tourisme et loisirs | Que visite-t-on près de chez soi ? Où sont les lieux touristiques ? | DATAtourisme |
-|  | La France et le monde (immigration, Europe) | D'où viennent les nouveaux arrivants ? Où se situe la France en Europe ? | Insee, Eurostat (chiffres de la France comparés) |
+| **Sortir et découvrir** | Culture, médias et patrimoine | Où sont les monuments historiques ? De quoi parlent les journaux télévisés ? | Ministère de la Culture, INA, Eurostat |
+|  | Sport et associations | Quels sports pratique-t-on, et où ? Combien d'associations naissent chaque année ? | Ministère des Sports, Eurostat, Journal officiel des associations |
+|  | Tourisme et loisirs | Que peut-on faire près de chez soi ? La France est-elle le pays qui attire le plus ? | Insee (équipements, hébergements), Eurostat. DATAtourisme est écarté : sa liste est remplie très inégalement selon les régions |
+|  | La France et le monde (immigration, Europe) | D'où viennent les immigrés qui vivent en France ? Que pèse la France dans l'Union européenne ? | Insee, Eurostat, ministère des Affaires étrangères |
 
 Les questions et sources des 26 thèmes non pilotes sont des hypothèses : chacune est vérifiée avant sa construction.
 
@@ -103,12 +103,12 @@ Le visiteur choisit un indicateur, puis jusqu'à 6 pays. La France est préséle
 
 **Globe 3D** : une vue animée du monde, en relief selon l'indicateur, que l'on fait tourner. La carte plate la remplace sur les appareils qui ne la supportent pas.
 
-### 21 indicateurs
+### 23 indicateurs
 
 | Domaine | Indicateurs |
 |---|---|
-| Économie | PIB par habitant (pouvoir d'achat), croissance, inflation, chômage, dette publique (FMI) |
-| Population et santé | Population, part des 65 ans et plus, fécondité, espérance de vie, dépenses de santé |
+| Économie | PIB par habitant (pouvoir d'achat), croissance, inflation, chômage, dette publique (FMI), argent reçu de l'étranger |
+| Population et santé | Population, part des 65 ans et plus, habitants nés dans un autre pays, fécondité, espérance de vie, dépenses de santé |
 | Société | Inégalités (indice de Gini), dépenses d'éducation, femmes au Parlement, recherche, homicides, dépenses militaires |
 | Planète et numérique | CO₂ par habitant, part des renouvelables, forêts, CO₂ de l'électricité (Our World in Data), accès à internet |
 

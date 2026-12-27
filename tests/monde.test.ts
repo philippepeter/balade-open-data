@@ -31,7 +31,7 @@ test('aucun mot ne juge ni n’alarme', () => {
 })
 test('les origines : les pays d’abord, les groupes de pays ensuite', () => {
   const { points, retenir, limite } = q('origines')
-  expect(points.map((p) => p.x)).toEqual(['Algérie', 'Maroc', 'Portugal', 'Tunisie', 'Italie', 'Turquie', 'Espagne', "Autres pays d'Afrique", "Autres pays de l'Union européenne", "Autres pays d'Europe", 'Reste du monde'])
+  expect(points.map((p) => p.x)).toEqual(['Algérie', 'Maroc', 'Portugal', 'Tunisie', 'Italie', 'Turquie', 'Espagne', "Reste de l'Afrique", "Reste de l'Union européenne", "Reste de l'Europe", 'Reste du monde'])
   expect(somme(points)).toBeCloseTo(100, 0)
   expect(lisible(retenir)).toMatch(/7,3 millions.*2023.*Algérie \(13 %\)/)
   expect(limite).toMatch(/née étrangère à l'étranger.*devenue française/)

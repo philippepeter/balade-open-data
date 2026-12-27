@@ -20,7 +20,7 @@ const OBJECTIF_ONU = 0.7
 
 /** Pays détaillés par le recensement, puis groupes de pays : un groupe n'est pas le premier pays d'origine. */
 const ORIGINES: [code: string, nom: string][] = [['12', 'Algérie'], ['504', 'Maroc'], ['620', 'Portugal'], ['788', 'Tunisie'], ['380', 'Italie'], ['792', 'Turquie'], ['724', 'Espagne']]
-const GROUPES: [code: string, nom: string][] = [['AFR_OTH', "Autres pays d'Afrique"], ['UE27_OTH', "Autres pays de l'Union européenne"], ['EUR_OTH', "Autres pays d'Europe"], ['ROW', 'Reste du monde']]
+const GROUPES: [code: string, nom: string][] = [['AFR_OTH', "Reste de l'Afrique"], ['UE27_OTH', "Reste de l'Union européenne"], ['EUR_OTH', "Reste de l'Europe"], ['ROW', 'Reste du monde']]
 const MOTIFS: [code: string, serie: string][] = [['EDUC', 'Études'], ['FAM', 'Famille'], ['EMP', 'Travail'], ['OTH', 'Autres motifs']]
 
 export interface Registre {

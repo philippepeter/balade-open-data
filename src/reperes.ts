@@ -64,3 +64,7 @@ export function hauteurBarres(g: Question['graphique'], points: Point[], largeur
   const noms = [...new Set(points.map((p) => p.x))]
   return 24 + (noms.length + (g.coupure ? 1 : 0)) * tailleBarres(noms, largeur, seriesDe(points).length > 1).hauteur
 }
+
+const MOIS_COURTS: Record<string, string> = { Janvier: 'Janv.', Février: 'Févr.', Avril: 'Avr.', Juillet: 'Juil.', Septembre: 'Sept.', Octobre: 'Oct.', Novembre: 'Nov.', Décembre: 'Déc.' }
+/** Le nom sous une barre ; douze mois tiennent côte à côte une fois abrégés. */
+export const nommerBarre = (nom: string, largeur: number, barres: number) => (barres !== 12 ? nom : largeur < 500 ? nom.slice(0, 1) : (MOIS_COURTS[nom] ?? nom))

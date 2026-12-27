@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { nommerRepere, reperesAnnees, reperesTemps } from '../src/reperes.ts'
+import { nommerBarre, nommerRepere, reperesAnnees, reperesTemps } from '../src/reperes.ts'
 
 const mois = Array.from({ length: 322 }, (_, i) => `${2000 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`)
 const trimestres = Array.from({ length: 124 }, (_, i) => `${1995 + Math.floor((i + 3) / 4)}-T${((i + 3) % 4) + 1}`)
@@ -42,4 +42,10 @@ test('les barres d’une série courte gardent des années lisibles', () => {
   expect(reperesAnnees(de(2014, 2025), 330)).toEqual(['2015', '2020', '2025'])
   expect(reperesAnnees(de(1950, 2025), 900)).toEqual(de(1950, 2025).filter((a) => Number(a) % 10 === 0))
   expect(reperesAnnees(de(1950, 2025), 330)).toEqual(['1960', '1980', '2000', '2020'])
+})
+
+test('les mois s’abrègent, jusqu’à l’initiale sur téléphone', () => {
+  expect(['Septembre', 'Mai', 'Décembre'].map((m) => nommerBarre(m, 700, 12))).toEqual(['Sept.', 'Mai', 'Déc.'])
+  expect(nommerBarre('Septembre', 360, 12)).toBe('S')
+  expect(nommerBarre('Paris', 700, 4)).toBe('Paris')
 })

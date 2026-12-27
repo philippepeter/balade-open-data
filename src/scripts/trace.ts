@@ -1,7 +1,7 @@
 import * as Plot from '@observablehq/plot'
-import { lirePeriode, lireValeur, nombre, precision } from '../format.ts'
+import { graduation, lirePeriode, lireValeur, nombre, precision } from '../format.ts'
 import type { Point, Question } from '../modele.ts'
-import { estHorizontal, nommerRepere, reperesAnnees, reperesTemps, seriesDe, tailleBarres } from '../reperes.ts'
+import { estHorizontal, nommerBarre, nommerRepere, reperesAnnees, reperesTemps, seriesDe, tailleBarres } from '../reperes.ts'
 
 const CALME = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -10,7 +10,6 @@ const valeur = (v: number, g: Mesure) => nombre(v, g.unite, precision(g, v))
 /** Au bout d'une barre, « €/m² » se lit « € ». */
 const etiquette = (p: Plein, g: Mesure) => lireValeur(p, g, g.unite.replace('/m²', ''))
 const couleur = (rang: number) => `var(--serie-${rang + 1})`
-const graduation = (v: number) => nombre(v, undefined, Number.isInteger(v) ? 0 : 1)
 const style = { fontSize: '14px', color: 'var(--encre-2)', background: 'transparent' }
 const bulle = { fill: 'var(--surface)', stroke: 'var(--trait)', fontSize: 14, textPadding: 9 }
 
@@ -170,7 +169,7 @@ function barres(points: Plein[], q: Question['graphique'], series: string[], lar
     marginTop: 28,
     style,
     ariaLabel: description,
-    x: { domain: noms, label: null, tickSize: 0, padding: 0, ticks: annees ? reperesAnnees(noms, largeur) : noms, tickFormat: (d: string) => (largeur < 500 && noms.length === 12 ? d.slice(0, 1) : d) },
+    x: { domain: noms, label: null, tickSize: 0, padding: 0, ticks: annees ? reperesAnnees(noms, largeur) : noms, tickFormat: (d: string) => nommerBarre(d, largeur, noms.length) },
     y: { label: q.unite, labelArrow: 'none', tickFormat: graduation, ticks: 5, nice: true, zero: true, insetBottom: baisses.length ? 18 : 0 },
     marks: [
       Plot.gridY({ stroke: 'var(--grille)', strokeOpacity: 1, ticks: 5 }),

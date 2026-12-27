@@ -13,6 +13,8 @@ const COUPURE = 5
 const AFFICHES = 10
 /** Les territoires d'outre-mer : l'Insee n'y recense aucun camping. */
 const OUTRE_MER = ['971', '972', '973', '974', '976']
+/** L'année 2012 manque pour les habitants : la courbe commence juste après. */
+const DEBUT = '2013'
 /** Avant les fermetures de 2020 et 2021. */
 const REPERE = '2019'
 const [HABITANTS, ETRANGERS] = ['Habitants de la France', "Venus de l'étranger"]
@@ -25,7 +27,7 @@ const MENAGES: [serie: string, dims: Record<string, string>][] = [
 ]
 /** Types de la base des équipements : du sport, de la culture, des lieux où l'on va seul ou en famille. */
 const AUTOUR: [type: string, nom: string][] = [
-  ['F113', 'Terrain de football, rugby…'], ['F102', 'Terrain de boules'], ['F307', 'Bibliothèque'], ['F103', 'Court de tennis'], ['F121', 'Gymnase'], ['F130', 'Skatepark'], ['F101', 'Piscine'], ['F303', 'Cinéma'],
+  ['F113', 'Grand terrain (football…)'], ['F102', 'Terrain de boules'], ['F307', 'Bibliothèque'], ['F103', 'Court de tennis'], ['F121', 'Gymnase'], ['F130', 'Skatepark'], ['F101', 'Piscine'], ['F303', 'Cinéma'],
 ]
 
 export interface SourcesTourisme {
@@ -60,7 +62,7 @@ export function construireTourisme({ nuits, nuitsEurope, hebergements, destinati
   const NUITS = jeuEurostat('tour_occ_ninat', 'nuits passées dans les hébergements touristiques')
   const enMillions = (n: number) => nombre(n / 1e6, 'millions', 1)
 
-  const [habitants, etrangers] = ['DOM', 'FOR'].map((c_resid) => parPeriode(choisir(nuits, { c_resid, geo: 'FR' }), `nuits (${c_resid})`))
+  const [habitants, etrangers] = ['DOM', 'FOR'].map((c_resid) => parPeriode(choisir(nuits, { c_resid, geo: 'FR' }), `nuits (${c_resid})`).filter((p) => p.x >= DEBUT))
   const [debut, fin] = [habitants![0]!.x, etrangers!.at(-1)!.x]
   const annees = Array.from({ length: Number(fin) - Number(debut) + 1 }, (_, i) => String(Number(debut) + i))
   const courbe = (serie: string, points: { x: string; y: number }[]): Point[] => annees.map((x) => {
@@ -160,7 +162,7 @@ export function construireTourisme({ nuits, nuitsEurope, hebergements, destinati
     {
       ...commun,
       id: 'tourisme-destinations',
-      titre: 'Dans quels pays partent les Français ?',
+      titre: 'Où part-on quand on quitte la France ?',
       retenir: `En ${anneeVoyages}, les habitants de la France ont fait ${nombre(ailleurs / 1e6, 'millions')} de voyages à l'étranger, et ${nombre(enFrance / 1e6, 'millions')} en France. Premier pays de destination : ${premierPays.x}, avec ${enMillions(premierPays.y)} de voyages.`,
       graphique: { type: 'barres', unite: '', mesure: 'Millions de voyages dans l’année', axeX: 'Destination', decimales: 1 },
       points: pays.map((p) => ({ x: p.x, y: arrondir(p.y / 1e6, 1) })),
@@ -243,7 +245,7 @@ export const tourisme: Collecteur = {
     const recentes = { sinceTimePeriod: String(cetteAnnee - 3) }
     const nuitsDe = { unit: 'NR', nace_r2: 'I551-I553' }
     const [nuits, nuitsEurope, destinations, vacances, territoire, monuments, equipements] = await Promise.all([
-      eurostat('statistics', 'tour_occ_ninat', { ...nuitsDe, geo: 'FR', c_resid: ['DOM', 'FOR'], sinceTimePeriod: '2005' }),
+      eurostat('statistics', 'tour_occ_ninat', { ...nuitsDe, geo: 'FR', c_resid: ['DOM', 'FOR'], sinceTimePeriod: DEBUT }),
       eurostat('statistics', 'tour_occ_ninat', { ...nuitsDe, c_resid: 'FOR', ...recentes }),
       eurostat('statistics', 'tour_dem_ttw', { geo: 'FR', purpose: 'TOTAL', duration: 'N_GE1', unit: 'NR', ...recentes }),
       eurostat('statistics', 'ilc_mdes02', { hhcomp: 'TOTAL', geo: ['FR', 'EU27_2020'], sinceTimePeriod: '2003' }),

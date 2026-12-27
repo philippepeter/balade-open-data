@@ -235,27 +235,27 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
     ]
   },
   culture: (q) => {
-    const [cinema, musee, particuliers] = [q('culture-sorties'), q('culture-musees'), q('culture-proprietaires')]
+    const [visites, cinema, particuliers] = [dernier(q('culture-visites')), q('culture-sorties'), q('culture-proprietaires')]
     return [
+      { valeur: nombre(visites.y, 'millions', 1), nom: 'de visites dans les musées qui donnent leur chiffre chaque année', detail: `en ${visites.x}` },
       { valeur: nombre(cinema.points.find((p) => p.x === 'Cinéma')!.y, '%'), nom: "des 16 ans et plus sont allés au cinéma dans l'année", detail: `en ${cinema.periode.fin}` },
-      { valeur: nombre(premier(musee).y! / 1e6, 'millions', 1), nom: `d'entrées au musée le plus visité : ${premier(musee).x}`, detail: `en ${musee.periode.fin}` },
       { valeur: nombre(particuliers.points.find((p) => p.x === 'Particuliers et sociétés')!.y, '%'), nom: 'des monuments historiques appartiennent à des particuliers ou à des sociétés', detail: `en ${particuliers.periode.fin}` },
     ]
   },
   sport: (q) => {
     const [licences, associations, europe] = [q('sport-licences'), dernier(q('sport-associations')), q('sport-europe')]
     return [
-      { valeur: nombre(premier(licences).y! / 1e6, 'millions', 1), nom: `de licences pour le premier sport : ${premier(licences).x.toLowerCase()}`, detail: `en ${licences.periode.fin}` },
       { valeur: nombre(associations.y), nom: "associations créées dans l'année", detail: `en ${associations.x}` },
+      { valeur: nombre(premier(licences).y! / 1e6, 'millions', 1), nom: `de licences pour le premier sport : ${premier(licences).x.toLowerCase()}`, detail: `en ${licences.periode.fin}` },
       { valeur: nombre(europe.points.find((p) => p.x === 'France')!.y, '%'), nom: "des habitants font au moins 150 minutes d'activité physique par semaine", detail: `en ${europe.periode.fin}` },
     ]
   },
   monde: (q) => {
     const [arrivees, expatries, aide] = [dernier(q('monde-arrivees'), 'Arrivées'), q('monde-expatries'), dernier(q('monde-aide'), 'France')]
     return [
+      { valeur: nombre(aide.y, '%', 2), nom: "de la richesse nationale va à l'aide au développement", detail: `en ${aide.x}` },
       { valeur: nombre(1000 * Math.round(arrivees.y!)), nom: "personnes venues s'installer en France, Français de retour compris", detail: `en ${arrivees.x}, environ` },
       { valeur: nombre(premier(expatries).y), nom: `Français inscrits dans le premier pays d'accueil : ${premier(expatries).x}`, detail: `en ${expatries.periode.fin}` },
-      { valeur: nombre(aide.y, '%', 2), nom: "de la richesse nationale va à l'aide au développement", detail: `en ${aide.x}` },
     ]
   },
   tourisme: (q) => {

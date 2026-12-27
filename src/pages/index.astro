@@ -38,10 +38,10 @@ const VITRINE: Record<ThemePret, { question: string; ecart?: [plus: string, moin
   elections: { question: 'elections-participation', serie: 'Présidentielle' },
   justice: { question: 'justice-prisons', serie: 'Détenus' },
   securite: { question: 'securite-incendies' },
-  culture: { question: 'culture-musees' },
+  culture: { question: 'culture-visites' },
   sport: { question: 'sport-associations' },
-  tourisme: { question: 'tourisme-europe' },
-  monde: { question: 'monde-poids' },
+  tourisme: { question: 'tourisme-nuits', serie: "Venus de l'étranger" },
+  monde: { question: 'monde-aide', serie: 'France' },
 }
 const ouverts = UNIVERS.map((univers) => ({
   univers,
@@ -100,7 +100,7 @@ const ouverts = UNIVERS.map((univers) => ({
 
   <section class="cadre">
     <h2>La carte des sentiers</h2>
-    <p class="discret">{THEMES.length} thèmes sont prévus. Les noms soulignés sont ouverts, les autres arrivent.</p>
+    <p class="discret">{THEMES.length} thèmes, répartis en {UNIVERS.length} univers.</p>
     <div class="univers">
       {UNIVERS.map((u) => (
         <div>

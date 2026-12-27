@@ -60,3 +60,6 @@ export function lireIntervalle(debut: string, fin: string): string {
 export function typo(texte: string): string {
   return texte.replace(/ ([?!:;»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/-(?=(t-)?(ils?|elles?|on)\b)/g, '-\u2060').replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0')
 }
+
+/** Valeur écrite sur l'axe, avec juste assez de décimales pour la distinguer de sa voisine. */
+export const graduation = (v: number) => nombre(v, undefined, [0, 1].find((d) => Math.abs(Number(v.toFixed(d)) - v) < 1e-9) ?? 2)

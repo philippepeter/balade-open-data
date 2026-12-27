@@ -26,9 +26,11 @@ const somme = (points: { y: number | null }[]) => points.reduce((s, p) => s + p.
 test('les huit questions sont valides', () => {
   verifier(questions, ['nuits', 'europe', 'logement', 'destinations', 'saison', 'campings', 'vacances', 'autour'].map((i) => `tourisme-${i}`))
 })
-test('les nuits : l’année qui manque reste vide', () => {
+test('les nuits commencent après l’année qui manque ; un trou plus tard resterait vide', () => {
   const { points, retenir } = q('nuits')
-  expect(points.find((p) => p.x === '2012' && p.serie === 'Habitants de la France')!.y).toBeNull()
+  expect(points[0]!.x).toBe('2013')
+  const trou = sources.nuits.filter((o) => !(o.dims.c_resid === 'DOM' && o.dims.time === '2016'))
+  expect(q('nuits', construireTourisme({ ...sources, nuits: trou })).points.find((p) => p.x === '2016' && p.serie === 'Habitants de la France')!.y).toBeNull()
   expect(points.find((p) => p.x === '2025' && p.serie === "Venus de l'étranger")!.y).toBe(150.8)
   expect(new Set(points.map((p) => p.serie)).size).toBe(2)
   expect(lisible(retenir)).toMatch(/2025.*150,8 millions.*11 % de plus qu'en 2019.*320,9 millions/)
