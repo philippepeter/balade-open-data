@@ -196,3 +196,18 @@ test('deux jeux de données donnent deux liens', async ({ page }) => {
   await page.goto('sources/')
   await expect(page.locator(`.sources a[href="${deux}"]`)).toHaveCount(1)
 })
+
+test('sur téléphone, le nom du site et « Surprends-moi » tiennent sur une ligne', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('./')
+  const [site, bouton] = await Promise.all([page.locator('.site').boundingBox(), page.getByRole('button', { name: 'Surprends-moi' }).boundingBox()])
+  expect(bouton!.y).toBeLessThan(site!.y + site!.height)
+})
+test('chaque univers a son propre dessin, présent aussi sur ses thèmes', async ({ page }) => {
+  await page.goto('./')
+  const dessins = await page.locator('.univers h3 svg.balise').evaluateAll((els) => els.map((e) => e.innerHTML))
+  expect(dessins).toHaveLength(6)
+  expect(new Set(dessins).size).toBe(6)
+  await page.goto('theme/energie/')
+  expect(await page.locator('h1 svg.balise').innerHTML()).toBe(dessins[2])
+})

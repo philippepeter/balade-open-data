@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import Balise from '../components/Balise.astro'
 import { QUESTIONS } from '../donnees.ts'
 import { lien } from '../liens.ts'
 
@@ -28,7 +29,7 @@ const menu = [
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
     <header class="cadre entete">
-      <a class="site" href={lien('')}><span class="balise" aria-hidden="true"></span>{nom}</a>
+      <a class="site" href={lien('')}><Balise />{nom}</a>
       <nav aria-label="Menu principal">
         <ul>{menu.map((m) => <li><a href={m.url} aria-current={section === m.id ? 'page' : undefined}>{m.nom}</a></li>)}</ul>
       </nav>

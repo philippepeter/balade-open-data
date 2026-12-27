@@ -1,4 +1,5 @@
 ---
+import Balise from '../components/Balise.astro'
 import Etincelle from '../components/Etincelle.astro'
 import Relief from '../components/Relief.astro'
 import { chiffresCles } from '../chiffres.ts'
@@ -57,7 +58,7 @@ const ouverts = UNIVERS.map((univers) => ({
     <h2>Les sentiers ouverts</h2>
     {ouverts.map(({ univers, themes }) => (
       <div class="groupe">
-        <h3><span class:list={['balise', univers.id]} aria-hidden="true"></span>{univers.nom}</h3>
+        <h3><Balise nom={univers.id} />{univers.nom}</h3>
         <ul class="ouverts">
           {themes.map(({ theme, vedette, chiffre, valeurs }) => (
             <li>
@@ -90,7 +91,7 @@ const ouverts = UNIVERS.map((univers) => ({
     <div class="univers">
       {UNIVERS.map((u) => (
         <div>
-          <h3><span class:list={['balise', u.id]} aria-hidden="true"></span>{u.nom}</h3>
+          <h3><Balise nom={u.id} />{u.nom}</h3>
           <ul>
             {THEMES.filter((t) => t.univers === u.id).map((t) => (
               <li>{t.pret ? <a href={lien(`theme/${t.id}/`)}>{t.nom}</a> : <span>{t.nom} <small>Bientôt</small></span>}</li>
