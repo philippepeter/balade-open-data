@@ -250,6 +250,14 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(europe.points.find((p) => p.x === 'France')!.y, '%'), nom: "des habitants font au moins 150 minutes d'activité physique par semaine", detail: `en ${europe.periode.fin}` },
     ]
   },
+  tourisme: (q) => {
+    const [visites, vacances, destinations] = [dernier(q('tourisme-nuits'), "Venus de l'étranger"), dernier(q('tourisme-vacances'), 'Tous les ménages, France'), q('tourisme-destinations')]
+    return [
+      { valeur: nombre(visites.y, 'millions', 0), nom: "de nuits passées en France par des visiteurs venus de l'étranger", detail: `en ${visites.x}` },
+      { valeur: nombre(vacances.y, '%'), nom: "des habitants n'ont pas les moyens d'une semaine de vacances", detail: `en ${vacances.x}` },
+      { valeur: nombre(premier(destinations).y, 'millions', 1), nom: `de voyages vers la première destination à l'étranger : ${premier(destinations).x}`, detail: `en ${destinations.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

@@ -9,7 +9,7 @@ test('29 thèmes distincts dans 6 univers', () => {
   for (const t of THEMES) expect(UNIVERS.some((u) => u.id === t.univers)).toBe(true)
 })
 test('les thèmes prêts sont annoncés ouverts', () => {
-  expect(THEMES.filter((t) => t.pret).map((t) => t.id).sort()).toEqual(['agriculture', 'argent-public', 'climat', 'commerce', 'croissance', 'culture', 'eau', 'education', 'elections', 'emploi', 'energie', 'entreprises', 'epargne', 'immobilier', 'justice', 'nature', 'numerique', 'population', 'prix', 'risques', 'sante', 'securite', 'solidarite', 'sport', 'superieur', 'territoires', 'transports'])
+  expect(THEMES.filter((t) => t.pret).map((t) => t.id).sort()).toEqual(['agriculture', 'argent-public', 'climat', 'commerce', 'croissance', 'culture', 'eau', 'education', 'elections', 'emploi', 'energie', 'entreprises', 'epargne', 'immobilier', 'justice', 'nature', 'numerique', 'population', 'prix', 'risques', 'sante', 'securite', 'solidarite', 'sport', 'superieur', 'territoires', 'tourisme', 'transports'])
 })
 test('les passerelles mènent à d’autres thèmes existants', () => {
   for (const t of THEMES) {

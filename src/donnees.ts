@@ -34,6 +34,7 @@ const ORDRE = [
   'securite-delits', 'securite-cambriolages', 'securite-homicides', 'securite-quartier', 'securite-pompiers', 'securite-incendies', 'securite-defense', 'securite-femmes',
   'culture-sorties', 'culture-musees', 'culture-visites', 'culture-monuments', 'culture-siecles', 'culture-proprietaires', 'culture-livres', 'culture-journaux', 'culture-festivals',
   'sport-licences', 'sport-femmes', 'sport-ages', 'sport-equipements', 'sport-piscines', 'sport-europe', 'sport-associations', 'sport-projets',
+  'tourisme-europe', 'tourisme-nuits', 'tourisme-saison', 'tourisme-logement', 'tourisme-destinations', 'tourisme-campings', 'tourisme-vacances', 'tourisme-autour',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

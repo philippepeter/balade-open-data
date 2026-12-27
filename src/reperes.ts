@@ -30,7 +30,7 @@ export function reperesAnnees(annees: string[], largeur: number): string[] {
 export const nommerRepere = (x: string) => (/^\d\d:\d\d$/.test(x) ? `${Number(x.slice(0, 2))} h` : /^\d{4}-/.test(x) ? x.slice(0, 4) : x)
 
 /** Axes dont les noms sont trop longs pour tenir sous des colonnes. */
-const HORIZONTALES = new Set(['Filière', 'Département', 'Ville', 'Type de logement', 'Secteur', 'Catégorie', 'Statut', 'Domaine', 'Pays', 'Famille de produits', 'Décennie', 'Cause', 'Famille de médicaments', 'Privation', 'Lieu', 'Milieu', 'Discipline', 'Usage', 'Embarcation', 'Occupation', 'Espèce', 'Catastrophe', 'Culture', 'Aliment', 'Usager', 'Destination', 'Ligne', 'Activité', 'Taille', 'Type de friche', 'Mandat', 'Métier', 'Ressource', "Tranche d'âge", 'Nombre de listes', "Voix d'avance", 'Prison', 'Motif', "Motif d'appel", 'Famille', 'Sortie', 'Musée', 'Période', 'Propriétaire', 'Sport', 'Équipement'])
+const HORIZONTALES = new Set(['Filière', 'Département', 'Ville', 'Type de logement', 'Secteur', 'Catégorie', 'Statut', 'Domaine', 'Pays', 'Famille de produits', 'Décennie', 'Cause', 'Famille de médicaments', 'Privation', 'Lieu', 'Milieu', 'Discipline', 'Usage', 'Embarcation', 'Occupation', 'Espèce', 'Catastrophe', 'Culture', 'Aliment', 'Usager', 'Destination', 'Ligne', 'Activité', 'Taille', 'Type de friche', 'Mandat', 'Métier', 'Ressource', "Tranche d'âge", 'Nombre de listes', "Voix d'avance", 'Prison', 'Motif', "Motif d'appel", 'Famille', 'Sortie', 'Musée', 'Période', 'Propriétaire', 'Sport', 'Équipement', 'Logement'])
 export const estHorizontal = (g: Question['graphique']) => g.type === 'barres' && HORIZONTALES.has(g.axeX)
 
 export const seriesDe = (points: Point[]) => [...new Set(points.map((p) => p.serie).filter((s) => s !== undefined))]

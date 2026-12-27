@@ -646,5 +646,19 @@
       "questions/sport-associations.json",
       "questions/sport-projets.json"
     ]
+  },
+  "tourisme": {
+    "collecteLe": "2026-12-27T21:07:04.071Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/tourisme-nuits.json",
+      "questions/tourisme-europe.json",
+      "questions/tourisme-logement.json",
+      "questions/tourisme-destinations.json",
+      "questions/tourisme-saison.json",
+      "questions/tourisme-campings.json",
+      "questions/tourisme-vacances.json",
+      "questions/tourisme-autour.json"
+    ]
   }
 }

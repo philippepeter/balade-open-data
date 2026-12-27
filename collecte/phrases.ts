@@ -32,3 +32,5 @@ export function direEcart(avant: number, apres: number, annee: string): string {
   if (rapport >= 2) return `${nombre(rapport, 'fois', 1)} plus qu'en ${annee}`
   return `${nombre(100 * Math.abs(rapport - 1), '%')} de ${rapport > 1 ? 'plus' : 'moins'} qu'en ${annee}`
 }
+
+export const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre']

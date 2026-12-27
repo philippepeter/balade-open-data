@@ -1,7 +1,7 @@
 {
   "observations" : [ {
     "attributes" : {
-      "OBS_STATUS" : "O",
+      "OBS_STATUS" : "A",
       "DECIMALS" : "0",
       "UNIT_MULT" : "3",
       "OBS_STATUS_FR" : "D",
@@ -13,24 +13,57 @@
       "COASTAL_AREA" : "_Z",
       "TOUR_RESID" : "_T",
       "UNIT_LOC_RANKING" : "_T",
-      "GEO" : "2026-FRANCE-FM",
+      "GEO" : "2026-FRANCE-F",
       "SEASONALITY" : "_Z",
       "MOUNTAIN_MASSIF" : "_Z",
       "HOTEL_STA" : "_T",
       "FREQ" : "M",
       "MOUNTAIN_AREA" : "_Z",
-      "TIME_PERIOD" : "2025-01",
+      "TIME_PERIOD" : "2025-02",
       "UNIT_MEASURE" : "NR",
       "COASTAL_FACADE" : "_Z",
       "DEG_URBA" : "_Z",
-      "ACTIVITY" : "I553"
+      "ACTIVITY" : "I551"
     },
     "measures" : {
-      "OBS_VALUE_NIVEAU" : { }
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 13601.0
+      }
     }
   }, {
     "attributes" : {
-      "OBS_STATUS" : "O",
+      "OBS_STATUS" : "P",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "PROV",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-12",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 15785.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
       "DECIMALS" : "0",
       "UNIT_MULT" : "3",
       "OBS_STATUS_FR" : "D",
@@ -42,20 +75,53 @@
       "COASTAL_AREA" : "_Z",
       "TOUR_RESID" : "_T",
       "UNIT_LOC_RANKING" : "_T",
-      "GEO" : "2026-FRANCE-FM",
+      "GEO" : "2026-FRANCE-F",
       "SEASONALITY" : "_Z",
       "MOUNTAIN_MASSIF" : "_Z",
       "HOTEL_STA" : "_T",
       "FREQ" : "M",
       "MOUNTAIN_AREA" : "_Z",
-      "TIME_PERIOD" : "2024-01",
+      "TIME_PERIOD" : "2025-04",
       "UNIT_MEASURE" : "NR",
       "COASTAL_FACADE" : "_Z",
       "DEG_URBA" : "_Z",
-      "ACTIVITY" : "I553"
+      "ACTIVITY" : "I551"
     },
     "measures" : {
-      "OBS_VALUE_NIVEAU" : { }
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 18494.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-07",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 21892.0
+      }
     }
   }, {
     "attributes" : {
@@ -102,6 +168,37 @@
       "COASTAL_AREA" : "_Z",
       "TOUR_RESID" : "_T",
       "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-03",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 15378.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
       "GEO" : "2026-FRANCE-FM",
       "SEASONALITY" : "_Z",
       "MOUNTAIN_MASSIF" : "_Z",
@@ -117,6 +214,440 @@
     "measures" : {
       "OBS_VALUE_NIVEAU" : {
         "value" : 12659.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-08",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 24770.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-08",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 23891.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-09",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 19914.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-10",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 17927.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-03",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 16071.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-08",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 25177.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-04",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 16891.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-05",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 20136.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-05",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 19892.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-06",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 21484.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-10",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 18281.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-07",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 21515.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-03",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 14961.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-09",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 20445.0
       }
     }
   }, {
@@ -170,6 +701,130 @@
       "HOTEL_STA" : "_T",
       "FREQ" : "M",
       "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-07",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 23163.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-10",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 18492.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-05",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 19760.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-11",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 13728.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
       "TIME_PERIOD" : "2024-01",
       "UNIT_MEASURE" : "NR",
       "COASTAL_FACADE" : "_Z",
@@ -181,10 +836,661 @@
         "value" : 12393.0
       }
     }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-08",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 24314.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-12",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 14639.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-09",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 20208.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-04",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 18106.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-06",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 19993.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-11",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 14411.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-11",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 14007.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-02",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 13651.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-02",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 13191.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-03",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 16524.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-12",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 15059.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-10",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 18828.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-09",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 20161.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-11",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 14131.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-06",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 21215.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-05",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 20246.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-02",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 13222.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-06",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 20285.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "P",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "PROV",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-12",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 15350.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-F",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2025-07",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 23537.0
+      }
+    }
+  }, {
+    "attributes" : {
+      "OBS_STATUS" : "A",
+      "DECIMALS" : "0",
+      "UNIT_MULT" : "3",
+      "OBS_STATUS_FR" : "D",
+      "CONF_STATUS" : "F"
+    },
+    "dimensions" : {
+      "EQUIP" : "_Z",
+      "TOUR_MEASURE" : "NIGHT_SPENT",
+      "COASTAL_AREA" : "_Z",
+      "TOUR_RESID" : "_T",
+      "UNIT_LOC_RANKING" : "_T",
+      "GEO" : "2026-FRANCE-FM",
+      "SEASONALITY" : "_Z",
+      "MOUNTAIN_MASSIF" : "_Z",
+      "HOTEL_STA" : "_T",
+      "FREQ" : "M",
+      "MOUNTAIN_AREA" : "_Z",
+      "TIME_PERIOD" : "2024-04",
+      "UNIT_MEASURE" : "NR",
+      "COASTAL_FACADE" : "_Z",
+      "DEG_URBA" : "_Z",
+      "ACTIVITY" : "I551"
+    },
+    "measures" : {
+      "OBS_VALUE_NIVEAU" : {
+        "value" : 16509.0
+      }
+    }
   } ],
   "identifier" : "DS_TOUR_FREQ",
   "paging" : {
-    "first" : "https://api.insee.fr/melodi/data/DS_TOUR_FREQ?TOUR_MEASURE=NIGHT_SPENT&ACTIVITY=I551&ACTIVITY=I553&FREQ=M&HOTEL_STA=_T&UNIT_LOC_RANKING=_T&TOUR_RESID=_T&GEO=FRANCE-FM&GEO=FRANCE-F&TIME_PERIOD=2025&TIME_PERIOD=2024&maxResult=5000&page=1"
+    "first" : "https://api.insee.fr/melodi/data/DS_TOUR_FREQ?TOUR_MEASURE=NIGHT_SPENT&ACTIVITY=I551&FREQ=M&HOTEL_STA=_T&UNIT_LOC_RANKING=_T&TOUR_RESID=_T&GEO=FRANCE-FM&GEO=FRANCE-F&maxResult=5000&TIME_PERIOD=2024-01&TIME_PERIOD=2024-02&TIME_PERIOD=2024-03&TIME_PERIOD=2024-04&TIME_PERIOD=2024-05&TIME_PERIOD=2024-06&TIME_PERIOD=2024-07&TIME_PERIOD=2024-08&TIME_PERIOD=2024-09&TIME_PERIOD=2024-10&TIME_PERIOD=2024-11&TIME_PERIOD=2024-12&TIME_PERIOD=2025-01&TIME_PERIOD=2025-02&TIME_PERIOD=2025-03&TIME_PERIOD=2025-04&TIME_PERIOD=2025-05&TIME_PERIOD=2025-06&TIME_PERIOD=2025-07&TIME_PERIOD=2025-08&TIME_PERIOD=2025-09&TIME_PERIOD=2025-10&TIME_PERIOD=2025-11&TIME_PERIOD=2025-12&page=1"
   },
   "publisher" : {
     "id" : "INSEE",

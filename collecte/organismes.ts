@@ -102,6 +102,8 @@ export function provisoires(observations: Observation[]): string[] {
 /** Codes d'Eurostat qui ne suivent pas la norme. */
 const CODES_EUROSTAT: Record<string, string> = { EL: 'GR', UK: 'GB', XK: 'XKX' }
 const UNION = 'EU27_2020'
+/** Nom français d'un pays ou de l'Union, par son code chez Eurostat. */
+export const nommerGeo = (geo: string) => (geo === UNION ? 'Union européenne' : (nomPays(CODES_EUROSTAT[geo] ?? geo) ?? geo))
 /** Avec 40 000 habitants, un seul cas change tout. */
 const TROP_PETIT = 'LI'
 const VOISINS = ['FR', 'DE', 'ES', 'IT', UNION]
@@ -130,10 +132,9 @@ export function palmares(observations: Observation[], quoi: string): Palmares {
   const complet = Math.max(...[...parAnnee.values()].map((l) => l.length))
   const annee = [...parAnnee].filter(([, l]) => l.some((o) => o.geo === 'FR') && l.length >= REPONSES_MIN * complet).map(([a]) => a).sort().at(-1)
   if (!annee) throw new Error(`${quoi} : la France est absente`)
-  const nommer = (geo: string) => (geo === UNION ? 'Union européenne' : (nomPays(CODES_EUROSTAT[geo] ?? geo) ?? geo))
   const tous = pleines
     .filter((o) => o.annee === annee && (o.geo === UNION || (o.geo.length === 2 && o.geo !== TROP_PETIT)))
-    .map((o) => ({ geo: o.geo, x: nommer(o.geo), y: o.y, provisoire: o.provisoire }))
+    .map((o) => ({ geo: o.geo, x: nommerGeo(o.geo), y: o.y, provisoire: o.provisoire }))
     .sort((a, b) => b.y - a.y)
   if (new Set(tous.map((p) => p.geo)).size !== tous.length) throw new Error(`${quoi} : plusieurs valeurs pour un même pays`)
   const classes = tous.filter((p) => p.geo !== UNION)

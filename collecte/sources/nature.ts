@@ -5,7 +5,7 @@ import { GBIF, telechargerObservations, type Observations } from '../gbif.ts'
 import { eurostat, texte, valeur, type Ligne, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
 import { choisir, exigerDepartements, jeuEurostat, nomDepartement } from '../organismes.ts'
-import { arrondir, direEcart, evolution, extremes, liste, maximum, minimum } from '../phrases.ts'
+import { arrondir, direEcart, evolution, extremes, liste, maximum, minimum, MOIS } from '../phrases.ts'
 
 const COUPURE = 5
 const TERRES = '67cad6e56dd353d1b242b1b1'
@@ -22,7 +22,6 @@ const SANS_FORET = ['75', '78', '91', '92', '93', '94', '95', '971', '972', '973
 
 const GROUPES = [['CO_ALL', 'Toutes les espèces communes'], ['CO_FARM', 'Espèces des champs'], ['CO_FOR', 'Espèces des forêts']] as const
 
-const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre']
 
 /** Clés du GBIF. Quelques espèces de plus que les dix premières : le classement peut bouger. */
 const OISEAUX: Record<string, string> = {
