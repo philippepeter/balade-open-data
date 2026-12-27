@@ -76,11 +76,12 @@ interface ReponseEurostat {
   size?: number[]
   dimension?: Record<string, { category: { index: Record<string, number> } }>
   value?: Record<string, number>
+  status?: Record<string, string>
 }
 
 /** Format JSON-stat : une case par combinaison, la dernière dimension variant le plus vite. */
 export function lireEurostat(reponse: unknown): Observation[] {
-  const { label = 'Eurostat', error, id = [], size = [], dimension = {}, value = {} } = (reponse ?? {}) as ReponseEurostat
+  const { label = 'Eurostat', error, id = [], size = [], dimension = {}, value = {}, status = {} } = (reponse ?? {}) as ReponseEurostat
   if (error) throw new Error(`Eurostat : ${error.map((e) => e.label).join(' ; ')}`)
   const codes = id.map((d) => Object.entries(dimension[d]!.category.index).sort((a, b) => a[1] - b[1]).map(([code]) => code))
   const total = id.length ? size.reduce((a, b) => a * b, 1) : 0
@@ -90,6 +91,7 @@ export function lireEurostat(reponse: unknown): Observation[] {
       dims[id[d]!] = codes[d]![reste % size[d]!]!
       reste = Math.floor(reste / size[d]!)
     }
+    if (status[i]) dims.OBS_FLAG = status[i]
     return { dims, y: chiffre(value[i]) }
   })
 }

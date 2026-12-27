@@ -15,7 +15,7 @@ export interface Source {
   licence: string
 }
 
-export type ThemePret = 'energie' | 'immobilier' | 'climat' | 'croissance' | 'prix' | 'emploi' | 'entreprises' | 'epargne' | 'argent-public' | 'commerce' | 'population' | 'sante' | 'solidarite' | 'education' | 'superieur' | 'eau' | 'nature' | 'risques' | 'agriculture' | 'transports' | 'numerique'
+export type ThemePret = 'energie' | 'immobilier' | 'climat' | 'croissance' | 'prix' | 'emploi' | 'entreprises' | 'epargne' | 'argent-public' | 'commerce' | 'population' | 'sante' | 'solidarite' | 'education' | 'superieur' | 'eau' | 'nature' | 'risques' | 'agriculture' | 'transports' | 'numerique' | 'territoires'
 
 export interface Question {
   id: string

@@ -4,9 +4,9 @@ import { telechargerAccidents, type Accidents } from '../accidents.ts'
 import { telechargerAvions, type Avions } from '../avions.ts'
 import { telechargerCovoiturages, type Covoiturages } from '../covoiturage.ts'
 import { jeuDatagouv } from '../datagouv.ts'
-import { bdm, eurostat, melodi, serie, type Observation, type SerieBdm } from '../lecteurs.ts'
+import { bdm, eurostat, serie, type Observation, type SerieBdm } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
-import { choisir, habitantsParDepartement, jeuEurostat, nomDepartement, parPeriode, POPULATION, serieInsee } from '../organismes.ts'
+import { choisir, habitantsParDepartement, jeuEurostat, nomDepartement, parPeriode, POPULATION, populationDesDepartements, serieInsee } from '../organismes.ts'
 import { arrondir, direEcart, evolution, extremes, liste, maximum, minimum } from '../phrases.ts'
 
 const RANGS = 10
@@ -202,12 +202,11 @@ export const transports: Collecteur = {
   nom: 'transports',
   async collecter() {
     // Quatre serveurs différents : le gros fichier des covoiturages se lit pendant les autres.
-    const annee = new Date().getFullYear()
     const [covoiturages, accidents, avions, population, carburants, morts, voitures, train, modes] = await Promise.all([
       telechargerCovoiturages(),
       telechargerAccidents(),
       telechargerAvions(),
-      melodi('DS_ESTIMATION_POPULATION', { EP_MEASURE: 'POP_JAN_1ST', SEX: '_T', AGE: '_T', TIME_PERIOD: [String(annee - 1), String(annee)] }),
+      populationDesDepartements(),
       Promise.all([GAZOLE, SANS_PLOMB].map((id) => bdm(`SERIES_BDM/${id}`))).then((s) => new Map(s.flatMap((m) => [...m]))),
       eurostat('statistics', 'sdg_11_40', { geo: 'FR', unit: 'NR' }),
       eurostat('statistics', 'road_eqr_carpda', { geo: 'FR', unit: 'NR', mot_nrg: ['TOTAL', ...MOTEURS.map(([code]) => code)] }),

@@ -200,6 +200,15 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(sms.y, 'milliards', 1), nom: 'de SMS envoyés', detail: `en ${sms.x}` },
     ]
   },
+  territoires: (q) => {
+    const [permis, communes, voiture] = [dernier(q('territoires-permis')), q('territoires-communes'), q('territoires-travail')]
+    const haut = voiture.points[0]!
+    return [
+      { valeur: nombre(permis.y), nom: 'logements autorisés', detail: `en ${permis.x}` },
+      { valeur: nombre(communes.points.at(-1)!.y, '%', 1), nom: 'des habitants vivent dans une commune de 50 000 habitants ou plus', detail: `en ${communes.periode.fin}` },
+      { valeur: nombre(haut.y, '%', 1), nom: `des actifs vont travailler en voiture, le record des départements : ${haut.x}`, detail: `en ${voiture.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

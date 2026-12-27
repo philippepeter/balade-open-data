@@ -1,6 +1,6 @@
 import type { Source } from '../src/modele.ts'
 import departements from './departements.json' with { type: 'json' }
-import type { Observation } from './lecteurs.ts'
+import { melodi, type Observation } from './lecteurs.ts'
 import { liste } from './phrases.ts'
 
 const LICENCE_INSEE = 'Licence Ouverte 2.0'
@@ -47,6 +47,12 @@ export function derniereAnnee(observations: Observation[], quoi: string): string
   const annees = observations.filter((o) => o.y !== null).map((o) => o.dims.TIME_PERIOD!)
   if (!annees.length) throw new Error(`${quoi} : aucune valeur`)
   return annees.reduce((a, b) => (b > a ? b : a))
+}
+
+/** Les deux dernières années : la nouvelle paraît en janvier. */
+export function populationDesDepartements(): Promise<Observation[]> {
+  const annee = new Date().getFullYear()
+  return melodi('DS_ESTIMATION_POPULATION', { EP_MEASURE: 'POP_JAN_1ST', SEX: '_T', AGE: '_T', TIME_PERIOD: [String(annee - 1), String(annee)] })
 }
 
 /** Habitants de chaque département, par code, la dernière année connue. */

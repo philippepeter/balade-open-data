@@ -1,0 +1,604 @@
+site_id;site_type;site_statut
+0;friche carrière ou mine;friche potentielle
+1;inconnu;friche sans projet
+2;inconnu;friche potentielle
+3;inconnu;friche potentielle
+4;inconnu;friche potentielle
+5;friche d'habitat;friche sans projet
+6;friche d'habitat;friche potentielle
+7;friche ferroviaire;friche avec projet
+8;autre;friche sans projet
+9;friche d'habitat;friche sans projet
+10;friche industrielle;friche sans projet
+11;inconnu;friche potentielle
+12;inconnu;friche potentielle
+13;friche industrielle;friche avec projet
+14;friche d'habitat;friche potentielle
+15;friche d'habitat;friche potentielle
+16;inconnu;friche potentielle
+17;friche d'habitat;friche potentielle
+18;inconnu;friche avec projet
+19;friche loisir tourisme hôtellerie;friche avec projet
+20;friche d'habitat;friche sans projet
+21;inconnu;friche potentielle
+22;friche d'habitat;friche potentielle
+23;inconnu;friche potentielle
+24;friche d'habitat;friche sans projet
+25;friche d'habitat;friche sans projet
+26;friche loisir tourisme hôtellerie;friche avec projet
+27;inconnu;friche potentielle
+28;inconnu;friche potentielle
+29;inconnu;friche potentielle
+30;friche d'habitat;friche avec projet
+31;friche d'habitat;friche potentielle
+32;inconnu;friche sans projet
+33;friche industrielle;friche avec projet
+34;friche commerciale;friche sans projet
+35;friche hospitalière;friche avec projet
+36;friche d'habitat;friche sans projet
+37;inconnu;friche potentielle
+38;inconnu;friche sans projet
+39;friche d'habitat;friche sans projet
+40;friche logistique;friche sans projet
+41;friche d'habitat;friche sans projet
+42;friche d'habitat;friche sans projet
+43;autre;friche avec projet
+44;friche d'habitat;friche sans projet
+45;friche d'habitat;friche sans projet
+46;friche d'habitat;friche potentielle
+47;friche d'habitat;friche sans projet
+48;inconnu;friche potentielle
+49;friche d'équipement public;friche potentielle
+50;inconnu;friche avec projet
+51;friche d'habitat;friche potentielle
+52;inconnu;friche potentielle
+53;inconnu;friche sans projet
+54;inconnu;friche avec projet
+55;friche agro-industrielle;friche sans projet
+56;inconnu;friche sans projet
+57;inconnu;friche potentielle
+58;friche d'habitat;friche sans projet
+59;friche d'habitat;friche avec projet
+60;friche d'habitat;friche avec projet
+61;friche d'équipement public;friche sans projet
+62;inconnu;friche potentielle
+63;friche commerciale;friche sans projet
+64;inconnu;friche potentielle
+65;mixte - autre;friche sans projet
+66;inconnu;friche potentielle
+67;inconnu;friche potentielle
+68;friche industrielle;friche sans projet
+69;inconnu;friche potentielle
+70;friche d'habitat;friche sans projet
+71;inconnu;friche avec projet
+72;friche d'habitat;friche sans projet
+73;friche d'habitat;friche avec projet
+74;friche industrielle;friche avec projet
+75;friche d'habitat;friche sans projet
+76;friche industrielle;friche reconvertie
+77;friche d'habitat;friche avec projet
+78;friche industrielle;friche sans projet
+79;friche d'habitat;friche sans projet
+80;inconnu;friche potentielle
+81;inconnu;friche potentielle
+82;friche agro-industrielle;friche sans projet
+83;friche d'habitat;friche sans projet
+84;inconnu;friche potentielle
+85;friche loisir tourisme hôtellerie;friche sans projet
+86;friche industrielle;friche avec projet
+87;inconnu;friche potentielle
+88;inconnu;friche potentielle
+89;inconnu;friche potentielle
+90;inconnu;friche avec projet
+91;friche d'habitat;friche avec projet
+92;friche industrielle;friche sans projet
+93;friche d'habitat;friche sans projet
+94;friche d'habitat;friche sans projet
+95;friche commerciale;friche sans projet
+96;friche d'habitat;friche avec projet
+97;friche d'habitat;friche sans projet
+98;friche d'habitat;friche sans projet
+99;friche d'habitat;friche sans projet
+100;friche d'habitat;friche avec projet
+101;inconnu;friche potentielle
+102;inconnu;friche potentielle
+103;friche industrielle;friche reconvertie
+104;friche d'habitat;friche potentielle
+105;friche d'habitat;friche potentielle
+106;inconnu;friche potentielle
+107;inconnu;friche potentielle
+108;friche d'habitat;friche sans projet
+109;inconnu;friche potentielle
+110;autre;friche sans projet
+111;autre;friche sans projet
+112;autre;friche avec projet
+113;inconnu;friche potentielle
+114;inconnu;friche potentielle
+115;inconnu;friche potentielle
+116;friche commerciale;friche avec projet
+117;inconnu;friche potentielle
+118;friche militaire;friche avec projet
+119;friche d'habitat;friche avec projet
+120;inconnu;friche sans projet
+121;friche d'habitat;friche sans projet
+122;inconnu;friche avec projet
+123;friche commerciale;friche sans projet
+124;friche d'habitat;friche sans projet
+125;friche ferroviaire;friche avec projet
+126;friche industrielle;friche avec projet
+127;mixte;friche avec projet
+128;friche industrielle;friche sans projet
+129;inconnu;friche potentielle
+130;inconnu;friche potentielle
+131;inconnu;friche potentielle
+132;friche d'habitat;friche sans projet
+133;inconnu;friche potentielle
+134;inconnu;friche potentielle
+135;inconnu;friche potentielle
+136;inconnu;friche potentielle
+137;inconnu;friche sans projet
+138;friche industrielle;friche sans projet
+139;inconnu;friche potentielle
+140;friche d'habitat;friche sans projet
+141;friche d'habitat;friche avec projet
+142;friche d'habitat;friche sans projet
+143;friche industrielle;friche avec projet
+144;inconnu;friche potentielle
+145;friche d'habitat;friche sans projet
+146;autre;friche avec projet
+147;inconnu;friche potentielle
+148;inconnu;friche potentielle
+149;inconnu;friche potentielle
+150;inconnu;friche potentielle
+151;inconnu;friche potentielle
+152;inconnu;friche potentielle
+153;friche industrielle;friche sans projet
+154;inconnu;friche potentielle
+155;inconnu;friche potentielle
+156;friche d'habitat;friche sans projet
+157;inconnu;friche potentielle
+158;friche d'équipement public;friche sans projet
+159;friche d'habitat;friche reconvertie
+160;inconnu;friche potentielle
+161;friche d'habitat;friche sans projet
+162;inconnu;friche potentielle
+163;inconnu;friche potentielle
+164;autre;friche sans projet
+165;friche industrielle;friche reconvertie
+166;inconnu;friche avec projet
+167;inconnu;friche avec projet
+168;friche industrielle;friche sans projet
+169;inconnu;friche potentielle
+170;friche d'habitat;friche avec projet
+171;inconnu;friche potentielle
+172;inconnu;friche sans projet
+173;friche commerciale;friche reconvertie
+174;friche d'habitat;friche sans projet
+175;friche d'habitat;friche avec projet
+176;inconnu;friche potentielle
+177;inconnu;friche sans projet
+178;inconnu;friche potentielle
+179;inconnu;friche potentielle
+180;friche d'habitat;friche sans projet
+181;friche industrielle;friche avec projet
+182;friche agro-industrielle;friche avec projet
+183;friche d'habitat;friche sans projet
+184;friche d'habitat;friche sans projet
+185;friche d'habitat;friche reconvertie
+186;friche d'habitat;friche sans projet
+187;autre;friche sans projet
+188;friche d'habitat;friche sans projet
+189;friche d'équipement public;friche potentielle
+190;friche industrielle;friche avec projet
+191;inconnu;friche potentielle
+192;inconnu;friche potentielle
+193;friche industrielle;friche avec projet
+194;friche commerciale;friche sans projet
+195;friche ferroviaire;friche sans projet
+196;inconnu;friche potentielle
+197;inconnu;friche sans projet
+198;friche industrielle;friche potentielle
+199;inconnu;friche potentielle
+200;friche ferroviaire;friche avec projet
+201;friche d'habitat;friche sans projet
+202;inconnu;friche potentielle
+203;inconnu;friche sans projet
+204;friche d'habitat;friche sans projet
+205;friche d'équipement public;friche avec projet
+206;friche logistique;friche avec projet
+207;friche industrielle;friche avec projet
+208;friche industrielle;friche sans projet
+209;inconnu;friche potentielle
+210;friche commerciale;friche sans projet
+211;friche d'habitat;friche avec projet
+212;friche d'équipement public;friche avec projet
+213;friche industrielle;friche sans projet
+214;inconnu;friche potentielle
+215;friche d'habitat;friche sans projet
+216;inconnu;friche potentielle
+217;inconnu;friche potentielle
+218;autre;friche reconvertie
+219;inconnu;friche potentielle
+220;autre;friche sans projet
+221;friche d'habitat;friche sans projet
+222;friche commerciale;friche sans projet
+223;inconnu;friche potentielle
+224;inconnu;friche avec projet
+225;inconnu;friche potentielle
+226;friche industrielle;friche avec projet
+227;friche commerciale;friche reconvertie
+228;inconnu;friche sans projet
+229;inconnu;friche potentielle
+230;friche industrielle;friche sans projet
+231;inconnu;friche potentielle
+232;friche d'équipement public;friche sans projet
+233;inconnu;friche potentielle
+234;inconnu;friche potentielle
+235;friche carrière ou mine;friche sans projet
+236;friche d'habitat;friche avec projet
+237;friche industrielle;friche sans projet
+238;friche d'habitat;friche sans projet
+239;inconnu;friche potentielle
+240;friche industrielle;friche sans projet
+241;friche agro-industrielle;friche sans projet
+242;friche d'habitat;friche sans projet
+243;autre;friche avec projet
+244;inconnu;friche potentielle
+245;friche d'habitat;friche sans projet
+246;inconnu;friche potentielle
+247;inconnu;friche avec projet
+248;inconnu;friche potentielle
+249;friche d'habitat;friche sans projet
+250;friche d'habitat;friche sans projet
+251;friche d'habitat;friche sans projet
+252;inconnu;friche potentielle
+253;friche d'habitat;friche sans projet
+254;friche industrielle;friche reconvertie
+255;friche d'habitat;friche sans projet
+256;friche d'habitat;friche sans projet
+257;friche d'habitat;friche sans projet
+258;friche loisir tourisme hôtellerie;friche sans projet
+259;friche d'habitat;friche sans projet
+260;friche d'habitat;friche sans projet
+261;friche d'habitat;friche sans projet
+262;inconnu;friche potentielle
+263;mixte - autre;friche sans projet
+264;friche industrielle;friche avec projet
+265;friche d'habitat;friche sans projet
+266;friche d'habitat;friche avec projet
+267;autre;friche sans projet
+268;autre;friche sans projet
+269;inconnu;friche potentielle
+270;inconnu;friche potentielle
+271;mixte;friche avec projet
+272;friche d'habitat;friche sans projet
+273;friche ferroviaire;friche sans projet
+274;inconnu;friche potentielle
+275;inconnu;friche potentielle
+276;inconnu;friche potentielle
+277;autre;friche avec projet
+278;inconnu;friche potentielle
+279;mixte;friche sans projet
+280;inconnu;friche potentielle
+281;friche ferroviaire;friche sans projet
+282;inconnu;friche sans projet
+283;inconnu;friche potentielle
+284;autre;friche avec projet
+285;inconnu;friche sans projet
+286;inconnu;friche potentielle
+287;inconnu;friche sans projet
+288;inconnu;friche sans projet
+289;friche d'habitat;friche avec projet
+290;inconnu;friche potentielle
+291;inconnu;friche potentielle
+292;autre;friche avec projet
+293;inconnu;friche potentielle
+294;inconnu;friche potentielle
+295;friche d'habitat;friche potentielle
+296;mixte;friche sans projet
+297;friche d'habitat;friche sans projet
+298;friche industrielle;friche sans projet
+299;mixte;friche potentielle
+300;inconnu;friche potentielle
+301;friche d'habitat;friche reconvertie
+302;friche d'habitat;friche potentielle
+303;inconnu;friche potentielle
+304;friche d'habitat;friche avec projet
+305;inconnu;friche potentielle
+306;inconnu;friche sans projet
+307;inconnu;friche potentielle
+308;friche d'habitat;friche sans projet
+309;friche industrielle;friche avec projet
+310;friche industrielle;friche avec projet
+311;friche d'habitat;friche sans projet
+312;inconnu;friche potentielle
+313;friche industrielle;friche sans projet
+314;friche d'habitat;friche sans projet
+315;friche industrielle;friche sans projet
+316;friche industrielle;friche sans projet
+317;inconnu;friche potentielle
+318;inconnu;friche avec projet
+319;inconnu;friche sans projet
+320;friche enseignement;friche avec projet
+321;inconnu;friche avec projet
+322;friche d'habitat;friche sans projet
+323;inconnu;friche reconvertie
+324;inconnu;friche potentielle
+325;inconnu;friche potentielle
+326;friche commerciale;friche avec projet
+327;inconnu;friche potentielle
+328;inconnu;friche potentielle
+329;inconnu;friche sans projet
+330;inconnu;friche potentielle
+331;inconnu;friche potentielle
+332;friche d'habitat;friche sans projet
+333;friche hospitalière;friche sans projet
+334;autre;friche sans projet
+335;friche logistique;friche avec projet
+336;friche agro-industrielle;friche sans projet
+337;friche commerciale;friche potentielle
+338;friche commerciale;friche sans projet
+339;friche loisir tourisme hôtellerie;friche avec projet
+340;friche d'équipement public;friche reconvertie
+341;inconnu;friche potentielle
+342;friche commerciale;friche sans projet
+343;inconnu;friche potentielle
+344;mixte;friche potentielle
+345;inconnu;friche sans projet
+346;inconnu;friche potentielle
+347;inconnu;friche avec projet
+348;friche commerciale;friche potentielle
+349;inconnu;friche potentielle
+350;inconnu;friche sans projet
+351;inconnu;friche potentielle
+352;autre;friche sans projet
+353;friche d'habitat;friche sans projet
+354;autre;friche sans projet
+355;friche d'habitat;friche sans projet
+356;friche d'habitat;friche sans projet
+357;inconnu;friche potentielle
+358;friche d'habitat;friche sans projet
+359;friche d'habitat;friche avec projet
+360;autre;friche sans projet
+361;inconnu;friche potentielle
+362;autre;friche avec projet
+363;friche ferroviaire;friche sans projet
+364;inconnu;friche potentielle
+365;friche commerciale;friche reconvertie
+366;friche d'habitat;friche sans projet
+367;friche hospitalière;friche reconvertie
+368;friche d'habitat;friche sans projet
+369;inconnu;friche avec projet
+370;inconnu;friche potentielle
+371;inconnu;friche avec projet
+372;inconnu;friche avec projet
+373;inconnu;friche potentielle
+374;friche ferroviaire;friche avec projet
+375;friche commerciale;friche avec projet
+376;inconnu;friche potentielle
+377;inconnu;friche potentielle
+378;friche d'habitat;friche sans projet
+379;friche d'habitat;friche reconvertie
+380;inconnu;friche potentielle
+381;inconnu;friche avec projet
+382;friche industrielle;friche sans projet
+383;friche industrielle;friche sans projet
+384;autre;friche sans projet
+385;friche d'habitat;friche sans projet
+386;inconnu;friche potentielle
+387;friche d'habitat;friche sans projet
+388;friche d'habitat;friche sans projet
+389;inconnu;friche sans projet
+390;inconnu;friche potentielle
+391;inconnu;friche potentielle
+392;inconnu;friche sans projet
+393;friche d'habitat;friche sans projet
+394;inconnu;friche potentielle
+395;inconnu;friche potentielle
+396;friche d'habitat;friche reconvertie
+397;friche industrielle;friche potentielle
+398;inconnu;friche reconvertie
+399;inconnu;friche potentielle
+400;friche industrielle;friche sans projet
+401;inconnu;friche sans projet
+402;friche ferroviaire;friche potentielle
+403;mixte;friche avec projet
+404;friche d'habitat;friche avec projet
+405;friche d'habitat;friche sans projet
+406;friche d'équipement public;friche reconvertie
+407;friche commerciale;friche reconvertie
+408;friche d'habitat;friche sans projet
+409;friche industrielle;friche sans projet
+410;inconnu;friche potentielle
+411;friche ferroviaire;friche sans projet
+412;friche ferroviaire;friche sans projet
+413;friche industrielle;friche sans projet
+414;mixte;friche avec projet
+415;friche d'équipement public;friche avec projet
+416;friche industrielle;friche avec projet
+417;mixte;friche sans projet
+418;friche industrielle;friche potentielle
+419;friche d'habitat;friche avec projet
+420;friche d'habitat;friche potentielle
+421;friche industrielle;friche sans projet
+422;inconnu;friche potentielle
+423;friche d'équipement public;friche sans projet
+424;friche industrielle;friche avec projet
+425;friche industrielle;friche sans projet
+426;inconnu;friche potentielle
+427;friche d'habitat;friche sans projet
+428;inconnu;friche potentielle
+429;friche d'habitat;friche sans projet
+430;autre;friche avec projet
+431;inconnu;friche reconvertie
+432;friche logistique;friche sans projet
+433;mixte;friche avec projet
+434;friche d'habitat;friche avec projet
+435;inconnu;friche potentielle
+436;autre;friche sans projet
+437;inconnu;friche potentielle
+438;inconnu;friche potentielle
+439;inconnu;friche potentielle
+440;mixte;friche reconvertie
+441;inconnu;friche potentielle
+442;mixte - dominante habitat;friche reconvertie
+443;autre;friche sans projet
+444;friche d'équipement public;friche reconvertie
+445;inconnu;friche potentielle
+446;inconnu;friche sans projet
+447;friche militaire;friche avec projet
+448;mixte;friche potentielle
+449;autre;friche avec projet
+450;friche d'habitat;friche avec projet
+451;inconnu;friche potentielle
+452;friche agro-industrielle;friche sans projet
+453;friche industrielle;friche avec projet
+454;friche d'habitat;friche sans projet
+455;friche d'habitat;friche sans projet
+456;friche commerciale;friche sans projet
+457;inconnu;friche avec projet
+458;friche d'habitat;friche avec projet
+459;friche d'habitat;friche sans projet
+460;inconnu;friche potentielle
+461;inconnu;friche potentielle
+462;inconnu;friche avec projet
+463;inconnu;friche sans projet
+464;inconnu;friche potentielle
+465;inconnu;friche potentielle
+466;friche d'habitat;friche potentielle
+467;friche commerciale;friche avec projet
+468;friche carrière ou mine;friche reconvertie
+469;inconnu;friche potentielle
+470;friche industrielle;friche sans projet
+471;friche loisir tourisme hôtellerie;friche avec projet
+472;friche d'habitat;friche sans projet
+473;friche d'habitat;friche sans projet
+474;friche industrielle;friche sans projet
+475;autre;friche sans projet
+476;friche d'équipement public;friche avec projet
+477;friche agro-industrielle;friche sans projet
+478;autre;friche sans projet
+479;friche d'équipement public;friche avec projet
+480;friche ferroviaire;friche sans projet
+481;friche d'habitat;friche avec projet
+482;friche industrielle;friche potentielle
+483;friche industrielle;friche sans projet
+484;inconnu;friche potentielle
+485;inconnu;friche avec projet
+486;friche ferroviaire;friche sans projet
+487;friche loisir tourisme hôtellerie;friche potentielle
+488;inconnu;friche potentielle
+489;friche d'habitat;friche avec projet
+490;inconnu;friche avec projet
+491;friche d'habitat;friche avec projet
+492;friche commerciale;friche avec projet
+493;friche industrielle;friche sans projet
+494;friche d'habitat;friche avec projet
+495;friche commerciale;friche sans projet
+496;friche d'habitat;friche sans projet
+497;friche ferroviaire;friche avec projet
+498;inconnu;friche potentielle
+499;friche loisir tourisme hôtellerie;friche sans projet
+500;friche agro-industrielle;friche avec projet
+501;inconnu;friche potentielle
+502;friche militaire;friche reconvertie
+503;friche industrielle;friche avec projet
+504;friche d'habitat;friche avec projet
+505;friche ferroviaire;friche avec projet
+506;autre;friche sans projet
+507;friche agro-industrielle;friche sans projet
+508;friche commerciale;friche sans projet
+509;friche militaire;friche avec projet
+510;friche d'habitat;friche sans projet
+511;friche d'habitat;friche sans projet
+512;inconnu;friche potentielle
+513;inconnu;friche potentielle
+514;friche industrielle;friche potentielle
+515;inconnu;friche avec projet
+516;mixte;friche avec projet
+517;friche d'habitat;friche sans projet
+518;inconnu;friche potentielle
+519;friche industrielle;friche avec projet
+520;friche industrielle;friche avec projet
+521;inconnu;friche potentielle
+522;friche d'habitat;friche potentielle
+523;inconnu;friche potentielle
+524;inconnu;friche sans projet
+525;friche d'habitat;friche sans projet
+526;friche d'équipement public;friche potentielle
+527;inconnu;friche potentielle
+528;inconnu;friche potentielle
+529;inconnu;friche potentielle
+530;inconnu;friche sans projet
+531;inconnu;friche potentielle
+532;inconnu;friche sans projet
+533;inconnu;friche potentielle
+534;friche d'habitat;friche avec projet
+535;inconnu;friche potentielle
+536;autre;friche avec projet
+537;inconnu;friche sans projet
+538;friche d'habitat;friche avec projet
+539;inconnu;friche sans projet
+540;friche industrielle;friche reconvertie
+541;inconnu;friche potentielle
+542;inconnu;friche potentielle
+543;inconnu;friche potentielle
+544;inconnu;friche potentielle
+545;inconnu;friche potentielle
+546;inconnu;friche potentielle
+547;inconnu;friche potentielle
+548;friche d'habitat;friche sans projet
+549;friche d'équipement public;friche sans projet
+550;friche enseignement;friche avec projet
+551;friche d'habitat;friche sans projet
+552;friche agro-industrielle;friche sans projet
+553;autre;friche sans projet
+554;friche d'habitat;friche sans projet
+555;friche d'habitat;friche sans projet
+556;autre;friche avec projet
+557;friche ferroviaire;friche avec projet
+558;friche carrière ou mine;friche sans projet
+559;friche d'habitat;friche sans projet
+560;friche d'équipement public;friche sans projet
+561;friche d'habitat;friche sans projet
+562;mixte;friche potentielle
+563;friche ferroviaire;friche avec projet
+564;friche commerciale;friche sans projet
+565;autre;friche sans projet
+566;friche d'habitat;friche sans projet
+567;friche d'habitat;friche reconvertie
+568;friche d'habitat;friche sans projet
+569;autre;friche sans projet
+570;inconnu;friche potentielle
+571;mixte;friche avec projet
+572;friche d'habitat;friche sans projet
+573;friche d'habitat;friche sans projet
+574;friche d'habitat;friche sans projet
+575;friche d'habitat;friche avec projet
+576;friche commerciale;friche avec projet
+577;mixte;friche avec projet
+578;friche d'habitat;friche sans projet
+579;autre;friche avec projet
+580;inconnu;friche avec projet
+581;autre;friche avec projet
+582;friche industrielle;friche sans projet
+583;friche d'habitat;friche sans projet
+584;friche industrielle;friche potentielle
+585;inconnu;friche potentielle
+586;friche d'habitat;friche sans projet
+587;friche d'habitat;friche potentielle
+588;friche carrière ou mine;friche potentielle
+589;mixte;friche potentielle
+590;friche d'habitat;friche sans projet
+591;inconnu;friche sans projet
+592;friche agro-industrielle;friche avec projet
+593;inconnu;friche potentielle
+594;inconnu;friche potentielle
+595;friche d'habitat;friche reconvertie
+596;inconnu;friche potentielle
+597;inconnu;friche potentielle
+598;friche industrielle;friche avec projet
+599;inconnu;friche sans projet
+600;inconnu;friche potentielle
+601;inconnu;friche potentielle
+602;friche loisir tourisme hôtellerie;friche sans projet

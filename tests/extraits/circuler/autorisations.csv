@@ -1,0 +1,405 @@
+date_mesure,geocode_departement,libelle_departement,type_logement,valeur
+2024-01-01,01,Ain,Collectif,2045.0
+2024-01-01,01,Ain,Individuel purs,1044.0
+2024-01-01,02,Aisne,Collectif,489.0
+2024-01-01,02,Aisne,Individuel purs,267.0
+2024-01-01,03,Allier,Collectif,98.0
+2024-01-01,03,Allier,Individuel purs,327.0
+2024-01-01,04,Alpes-de-Haute-Provence,Collectif,243.0
+2024-01-01,04,Alpes-de-Haute-Provence,Individuel purs,314.0
+2024-01-01,05,Hautes-Alpes,Collectif,687.0
+2024-01-01,05,Hautes-Alpes,Individuel purs,349.0
+2024-01-01,06,Alpes-Maritimes,Collectif,3115.0
+2024-01-01,06,Alpes-Maritimes,Individuel purs,544.0
+2024-01-01,07,Ardèche,Collectif,288.0
+2024-01-01,07,Ardèche,Individuel purs,802.0
+2024-01-01,08,Ardennes,Collectif,75.0
+2024-01-01,08,Ardennes,Individuel purs,226.0
+2024-01-01,09,Ariège,Collectif,85.0
+2024-01-01,09,Ariège,Individuel purs,312.0
+2024-01-01,10,Aube,Collectif,281.0
+2024-01-01,10,Aube,Individuel purs,294.0
+2024-01-01,11,Aude,Collectif,703.0
+2024-01-01,11,Aude,Individuel purs,804.0
+2024-01-01,12,Aveyron,Collectif,411.0
+2024-01-01,12,Aveyron,Individuel purs,558.0
+2024-01-01,13,Bouches-du-Rhône,Collectif,6497.0
+2024-01-01,13,Bouches-du-Rhône,Individuel purs,1181.0
+2024-01-01,14,Calvados,Collectif,2278.0
+2024-01-01,14,Calvados,Individuel purs,1125.0
+2024-01-01,15,Cantal,Collectif,128.0
+2024-01-01,15,Cantal,Individuel purs,237.0
+2024-01-01,16,Charente,Collectif,407.0
+2024-01-01,16,Charente,Individuel purs,379.0
+2024-01-01,17,Charente-Maritime,Collectif,1448.0
+2024-01-01,17,Charente-Maritime,Individuel purs,1894.0
+2024-01-01,18,Cher,Collectif,289.0
+2024-01-01,18,Cher,Individuel purs,220.0
+2024-01-01,19,Corrèze,Collectif,272.0
+2024-01-01,19,Corrèze,Individuel purs,380.0
+2024-01-01,21,Côte-d'Or,Collectif,1025.0
+2024-01-01,21,Côte-d'Or,Individuel purs,427.0
+2024-01-01,22,Côtes-d'Armor,Collectif,1317.0
+2024-01-01,22,Côtes-d'Armor,Individuel purs,1467.0
+2024-01-01,23,Creuse,Collectif,39.0
+2024-01-01,23,Creuse,Individuel purs,126.0
+2024-01-01,24,Dordogne,Collectif,660.0
+2024-01-01,24,Dordogne,Individuel purs,1021.0
+2024-01-01,25,Doubs,Collectif,1010.0
+2024-01-01,25,Doubs,Individuel purs,607.0
+2024-01-01,26,Drôme,Collectif,977.0
+2024-01-01,26,Drôme,Individuel purs,675.0
+2024-01-01,27,Eure,Collectif,926.0
+2024-01-01,27,Eure,Individuel purs,688.0
+2024-01-01,28,Eure-et-Loir,Collectif,1158.0
+2024-01-01,28,Eure-et-Loir,Individuel purs,417.0
+2024-01-01,29,Finistère,Collectif,1872.0
+2024-01-01,29,Finistère,Individuel purs,2038.0
+2024-01-01,2A,Corse-du-Sud,Collectif,781.0
+2024-01-01,2A,Corse-du-Sud,Individuel purs,389.0
+2024-01-01,2B,Haute-Corse,Collectif,1280.0
+2024-01-01,2B,Haute-Corse,Individuel purs,454.0
+2024-01-01,30,Gard,Collectif,943.0
+2024-01-01,30,Gard,Individuel purs,1112.0
+2024-01-01,31,Haute-Garonne,Collectif,4100.0
+2024-01-01,31,Haute-Garonne,Individuel purs,1392.0
+2024-01-01,32,Gers,Collectif,155.0
+2024-01-01,32,Gers,Individuel purs,284.0
+2024-01-01,33,Gironde,Collectif,5597.0
+2024-01-01,33,Gironde,Individuel purs,2200.0
+2024-01-01,34,Hérault,Collectif,3802.0
+2024-01-01,34,Hérault,Individuel purs,1808.0
+2024-01-01,35,Ille-et-Vilaine,Collectif,3522.0
+2024-01-01,35,Ille-et-Vilaine,Individuel purs,1813.0
+2024-01-01,36,Indre,Collectif,74.0
+2024-01-01,36,Indre,Individuel purs,169.0
+2024-01-01,37,Indre-et-Loire,Collectif,1021.0
+2024-01-01,37,Indre-et-Loire,Individuel purs,588.0
+2024-01-01,38,Isère,Collectif,3258.0
+2024-01-01,38,Isère,Individuel purs,1429.0
+2024-01-01,39,Jura,Collectif,181.0
+2024-01-01,39,Jura,Individuel purs,396.0
+2024-01-01,40,Landes,Collectif,1845.0
+2024-01-01,40,Landes,Individuel purs,1138.0
+2024-01-01,41,Loir-et-Cher,Collectif,496.0
+2024-01-01,41,Loir-et-Cher,Individuel purs,426.0
+2024-01-01,42,Loire,Collectif,1299.0
+2024-01-01,42,Loire,Individuel purs,782.0
+2024-01-01,43,Haute-Loire,Collectif,202.0
+2024-01-01,43,Haute-Loire,Individuel purs,450.0
+2024-01-01,44,Loire-Atlantique,Collectif,3683.0
+2024-01-01,44,Loire-Atlantique,Individuel purs,2205.0
+2024-01-01,45,Loiret,Collectif,1259.0
+2024-01-01,45,Loiret,Individuel purs,621.0
+2024-01-01,46,Lot,Collectif,126.0
+2024-01-01,46,Lot,Individuel purs,524.0
+2024-01-01,47,Lot-et-Garonne,Collectif,224.0
+2024-01-01,47,Lot-et-Garonne,Individuel purs,391.0
+2024-01-01,48,Lozère,Collectif,48.0
+2024-01-01,48,Lozère,Individuel purs,262.0
+2024-01-01,49,Maine-et-Loire,Collectif,2128.0
+2024-01-01,49,Maine-et-Loire,Individuel purs,1056.0
+2024-01-01,50,Manche,Collectif,1010.0
+2024-01-01,50,Manche,Individuel purs,874.0
+2024-01-01,51,Marne,Collectif,394.0
+2024-01-01,51,Marne,Individuel purs,355.0
+2024-01-01,52,Haute-Marne,Collectif,54.0
+2024-01-01,52,Haute-Marne,Individuel purs,93.0
+2024-01-01,53,Mayenne,Collectif,610.0
+2024-01-01,53,Mayenne,Individuel purs,338.0
+2024-01-01,54,Meurthe-et-Moselle,Collectif,1768.0
+2024-01-01,54,Meurthe-et-Moselle,Individuel purs,468.0
+2024-01-01,55,Meuse,Collectif,108.0
+2024-01-01,55,Meuse,Individuel purs,172.0
+2024-01-01,56,Morbihan,Collectif,3217.0
+2024-01-01,56,Morbihan,Individuel purs,1947.0
+2024-01-01,57,Moselle,Collectif,2423.0
+2024-01-01,57,Moselle,Individuel purs,927.0
+2024-01-01,58,Nièvre,Collectif,26.0
+2024-01-01,58,Nièvre,Individuel purs,114.0
+2024-01-01,59,Nord,Collectif,5160.0
+2024-01-01,59,Nord,Individuel purs,1077.0
+2024-01-01,60,Oise,Collectif,970.0
+2024-01-01,60,Oise,Individuel purs,545.0
+2024-01-01,61,Orne,Collectif,319.0
+2024-01-01,61,Orne,Individuel purs,208.0
+2024-01-01,62,Pas-de-Calais,Collectif,3623.0
+2024-01-01,62,Pas-de-Calais,Individuel purs,1098.0
+2024-01-01,63,Puy-de-Dôme,Collectif,1045.0
+2024-01-01,63,Puy-de-Dôme,Individuel purs,878.0
+2024-01-01,64,Pyrénées-Atlantiques,Collectif,1388.0
+2024-01-01,64,Pyrénées-Atlantiques,Individuel purs,1232.0
+2024-01-01,65,Hautes-Pyrénées,Collectif,362.0
+2024-01-01,65,Hautes-Pyrénées,Individuel purs,419.0
+2024-01-01,66,Pyrénées-Orientales,Collectif,1166.0
+2024-01-01,66,Pyrénées-Orientales,Individuel purs,1008.0
+2024-01-01,67,Bas-Rhin,Collectif,3567.0
+2024-01-01,67,Bas-Rhin,Individuel purs,882.0
+2024-01-01,68,Haut-Rhin,Collectif,2126.0
+2024-01-01,68,Haut-Rhin,Individuel purs,740.0
+2024-01-01,69,Rhône,Collectif,5297.0
+2024-01-01,69,Rhône,Individuel purs,938.0
+2024-01-01,70,Haute-Saône,Collectif,30.0
+2024-01-01,70,Haute-Saône,Individuel purs,266.0
+2024-01-01,71,Saône-et-Loire,Collectif,388.0
+2024-01-01,71,Saône-et-Loire,Individuel purs,627.0
+2024-01-01,72,Sarthe,Collectif,362.0
+2024-01-01,72,Sarthe,Individuel purs,501.0
+2024-01-01,73,Savoie,Collectif,2426.0
+2024-01-01,73,Savoie,Individuel purs,766.0
+2024-01-01,74,Haute-Savoie,Collectif,3648.0
+2024-01-01,74,Haute-Savoie,Individuel purs,1253.0
+2024-01-01,75,Paris,Collectif,3796.0
+2024-01-01,75,Paris,Individuel purs,236.0
+2024-01-01,76,Seine-Maritime,Collectif,2566.0
+2024-01-01,76,Seine-Maritime,Individuel purs,954.0
+2024-01-01,77,Seine-et-Marne,Collectif,4340.0
+2024-01-01,77,Seine-et-Marne,Individuel purs,786.0
+2024-01-01,78,Yvelines,Collectif,2622.0
+2024-01-01,78,Yvelines,Individuel purs,657.0
+2024-01-01,79,Deux-Sèvres,Collectif,251.0
+2024-01-01,79,Deux-Sèvres,Individuel purs,477.0
+2024-01-01,80,Somme,Collectif,1333.0
+2024-01-01,80,Somme,Individuel purs,367.0
+2024-01-01,81,Tarn,Collectif,601.0
+2024-01-01,81,Tarn,Individuel purs,596.0
+2024-01-01,82,Tarn-et-Garonne,Collectif,287.0
+2024-01-01,82,Tarn-et-Garonne,Individuel purs,523.0
+2024-01-01,83,Var,Collectif,2564.0
+2024-01-01,83,Var,Individuel purs,1109.0
+2024-01-01,84,Vaucluse,Collectif,657.0
+2024-01-01,84,Vaucluse,Individuel purs,729.0
+2024-01-01,85,Vendée,Collectif,1812.0
+2024-01-01,85,Vendée,Individuel purs,2482.0
+2024-01-01,86,Vienne,Collectif,658.0
+2024-01-01,86,Vienne,Individuel purs,466.0
+2024-01-01,87,Haute-Vienne,Collectif,225.0
+2024-01-01,87,Haute-Vienne,Individuel purs,416.0
+2024-01-01,88,Vosges,Collectif,299.0
+2024-01-01,88,Vosges,Individuel purs,503.0
+2024-01-01,89,Yonne,Collectif,222.0
+2024-01-01,89,Yonne,Individuel purs,226.0
+2024-01-01,90,Territoire de Belfort,Collectif,87.0
+2024-01-01,90,Territoire de Belfort,Individuel purs,112.0
+2024-01-01,91,Essonne,Collectif,3044.0
+2024-01-01,91,Essonne,Individuel purs,550.0
+2024-01-01,92,Hauts-de-Seine,Collectif,7909.0
+2024-01-01,92,Hauts-de-Seine,Individuel purs,159.0
+2024-01-01,93,Seine-Saint-Denis,Collectif,4518.0
+2024-01-01,93,Seine-Saint-Denis,Individuel purs,324.0
+2024-01-01,94,Val-de-Marne,Collectif,6640.0
+2024-01-01,94,Val-de-Marne,Individuel purs,270.0
+2024-01-01,95,Val-d'Oise,Collectif,2773.0
+2024-01-01,95,Val-d'Oise,Individuel purs,443.0
+2024-01-01,971,Guadeloupe,Collectif,294.0
+2024-01-01,971,Guadeloupe,Individuel purs,1082.0
+2024-01-01,972,Martinique,Collectif,924.0
+2024-01-01,972,Martinique,Individuel purs,582.0
+2024-01-01,973,Guyane,Collectif,1564.0
+2024-01-01,973,Guyane,Individuel purs,177.0
+2024-01-01,974,La Réunion,Collectif,2334.0
+2024-01-01,974,La Réunion,Individuel purs,1545.0
+2024-01-01,976,Mayotte,Collectif,751.0
+2024-01-01,976,Mayotte,Individuel purs,145.0
+2025-01-01,01,Ain,Collectif,2097.0
+2025-01-01,01,Ain,Individuel purs,985.0
+2025-01-01,02,Aisne,Collectif,301.0
+2025-01-01,02,Aisne,Individuel purs,281.0
+2025-01-01,03,Allier,Collectif,355.0
+2025-01-01,03,Allier,Individuel purs,365.0
+2025-01-01,04,Alpes-de-Haute-Provence,Collectif,668.0
+2025-01-01,04,Alpes-de-Haute-Provence,Individuel purs,318.0
+2025-01-01,05,Hautes-Alpes,Collectif,290.0
+2025-01-01,05,Hautes-Alpes,Individuel purs,406.0
+2025-01-01,06,Alpes-Maritimes,Collectif,2320.0
+2025-01-01,06,Alpes-Maritimes,Individuel purs,513.0
+2025-01-01,07,Ardèche,Collectif,319.0
+2025-01-01,07,Ardèche,Individuel purs,825.0
+2025-01-01,08,Ardennes,Collectif,17.0
+2025-01-01,08,Ardennes,Individuel purs,216.0
+2025-01-01,09,Ariège,Collectif,167.0
+2025-01-01,09,Ariège,Individuel purs,357.0
+2025-01-01,10,Aube,Collectif,199.0
+2025-01-01,10,Aube,Individuel purs,265.0
+2025-01-01,11,Aude,Collectif,524.0
+2025-01-01,11,Aude,Individuel purs,730.0
+2025-01-01,12,Aveyron,Collectif,792.0
+2025-01-01,12,Aveyron,Individuel purs,527.0
+2025-01-01,13,Bouches-du-Rhône,Collectif,5735.0
+2025-01-01,13,Bouches-du-Rhône,Individuel purs,1281.0
+2025-01-01,14,Calvados,Collectif,2620.0
+2025-01-01,14,Calvados,Individuel purs,1356.0
+2025-01-01,15,Cantal,Collectif,18.0
+2025-01-01,15,Cantal,Individuel purs,229.0
+2025-01-01,16,Charente,Collectif,325.0
+2025-01-01,16,Charente,Individuel purs,484.0
+2025-01-01,17,Charente-Maritime,Collectif,2092.0
+2025-01-01,17,Charente-Maritime,Individuel purs,1962.0
+2025-01-01,18,Cher,Collectif,179.0
+2025-01-01,18,Cher,Individuel purs,262.0
+2025-01-01,19,Corrèze,Collectif,265.0
+2025-01-01,19,Corrèze,Individuel purs,404.0
+2025-01-01,21,Côte-d'Or,Collectif,557.0
+2025-01-01,21,Côte-d'Or,Individuel purs,547.0
+2025-01-01,22,Côtes-d'Armor,Collectif,1509.0
+2025-01-01,22,Côtes-d'Armor,Individuel purs,1730.0
+2025-01-01,23,Creuse,Collectif,28.0
+2025-01-01,23,Creuse,Individuel purs,144.0
+2025-01-01,24,Dordogne,Collectif,303.0
+2025-01-01,24,Dordogne,Individuel purs,1094.0
+2025-01-01,25,Doubs,Collectif,1555.0
+2025-01-01,25,Doubs,Individuel purs,659.0
+2025-01-01,26,Drôme,Collectif,1577.0
+2025-01-01,26,Drôme,Individuel purs,690.0
+2025-01-01,27,Eure,Collectif,385.0
+2025-01-01,27,Eure,Individuel purs,665.0
+2025-01-01,28,Eure-et-Loir,Collectif,687.0
+2025-01-01,28,Eure-et-Loir,Individuel purs,486.0
+2025-01-01,29,Finistère,Collectif,3099.0
+2025-01-01,29,Finistère,Individuel purs,2284.0
+2025-01-01,2A,Corse-du-Sud,Collectif,1053.0
+2025-01-01,2A,Corse-du-Sud,Individuel purs,382.0
+2025-01-01,2B,Haute-Corse,Collectif,1039.0
+2025-01-01,2B,Haute-Corse,Individuel purs,408.0
+2025-01-01,30,Gard,Collectif,1468.0
+2025-01-01,30,Gard,Individuel purs,1310.0
+2025-01-01,31,Haute-Garonne,Collectif,4460.0
+2025-01-01,31,Haute-Garonne,Individuel purs,1673.0
+2025-01-01,32,Gers,Collectif,320.0
+2025-01-01,32,Gers,Individuel purs,319.0
+2025-01-01,33,Gironde,Collectif,6113.0
+2025-01-01,33,Gironde,Individuel purs,2638.0
+2025-01-01,34,Hérault,Collectif,4714.0
+2025-01-01,34,Hérault,Individuel purs,1781.0
+2025-01-01,35,Ille-et-Vilaine,Collectif,4857.0
+2025-01-01,35,Ille-et-Vilaine,Individuel purs,2224.0
+2025-01-01,36,Indre,Collectif,139.0
+2025-01-01,36,Indre,Individuel purs,174.0
+2025-01-01,37,Indre-et-Loire,Collectif,1145.0
+2025-01-01,37,Indre-et-Loire,Individuel purs,666.0
+2025-01-01,38,Isère,Collectif,4607.0
+2025-01-01,38,Isère,Individuel purs,1567.0
+2025-01-01,39,Jura,Collectif,468.0
+2025-01-01,39,Jura,Individuel purs,415.0
+2025-01-01,40,Landes,Collectif,1784.0
+2025-01-01,40,Landes,Individuel purs,1353.0
+2025-01-01,41,Loir-et-Cher,Collectif,231.0
+2025-01-01,41,Loir-et-Cher,Individuel purs,467.0
+2025-01-01,42,Loire,Collectif,1289.0
+2025-01-01,42,Loire,Individuel purs,859.0
+2025-01-01,43,Haute-Loire,Collectif,77.0
+2025-01-01,43,Haute-Loire,Individuel purs,502.0
+2025-01-01,44,Loire-Atlantique,Collectif,5556.0
+2025-01-01,44,Loire-Atlantique,Individuel purs,2691.0
+2025-01-01,45,Loiret,Collectif,1366.0
+2025-01-01,45,Loiret,Individuel purs,630.0
+2025-01-01,46,Lot,Collectif,115.0
+2025-01-01,46,Lot,Individuel purs,491.0
+2025-01-01,47,Lot-et-Garonne,Collectif,434.0
+2025-01-01,47,Lot-et-Garonne,Individuel purs,441.0
+2025-01-01,48,Lozère,Collectif,15.0
+2025-01-01,48,Lozère,Individuel purs,241.0
+2025-01-01,49,Maine-et-Loire,Collectif,2696.0
+2025-01-01,49,Maine-et-Loire,Individuel purs,1176.0
+2025-01-01,50,Manche,Collectif,499.0
+2025-01-01,50,Manche,Individuel purs,1060.0
+2025-01-01,51,Marne,Collectif,612.0
+2025-01-01,51,Marne,Individuel purs,415.0
+2025-01-01,52,Haute-Marne,Collectif,12.0
+2025-01-01,52,Haute-Marne,Individuel purs,120.0
+2025-01-01,53,Mayenne,Collectif,774.0
+2025-01-01,53,Mayenne,Individuel purs,460.0
+2025-01-01,54,Meurthe-et-Moselle,Collectif,1386.0
+2025-01-01,54,Meurthe-et-Moselle,Individuel purs,489.0
+2025-01-01,55,Meuse,Collectif,118.0
+2025-01-01,55,Meuse,Individuel purs,140.0
+2025-01-01,56,Morbihan,Collectif,2697.0
+2025-01-01,56,Morbihan,Individuel purs,2269.0
+2025-01-01,57,Moselle,Collectif,2283.0
+2025-01-01,57,Moselle,Individuel purs,908.0
+2025-01-01,58,Nièvre,Collectif,20.0
+2025-01-01,58,Nièvre,Individuel purs,106.0
+2025-01-01,59,Nord,Collectif,6634.0
+2025-01-01,59,Nord,Individuel purs,1227.0
+2025-01-01,60,Oise,Collectif,1082.0
+2025-01-01,60,Oise,Individuel purs,548.0
+2025-01-01,61,Orne,Collectif,261.0
+2025-01-01,61,Orne,Individuel purs,203.0
+2025-01-01,62,Pas-de-Calais,Collectif,2892.0
+2025-01-01,62,Pas-de-Calais,Individuel purs,1421.0
+2025-01-01,63,Puy-de-Dôme,Collectif,1542.0
+2025-01-01,63,Puy-de-Dôme,Individuel purs,940.0
+2025-01-01,64,Pyrénées-Atlantiques,Collectif,1931.0
+2025-01-01,64,Pyrénées-Atlantiques,Individuel purs,1457.0
+2025-01-01,65,Hautes-Pyrénées,Collectif,308.0
+2025-01-01,65,Hautes-Pyrénées,Individuel purs,492.0
+2025-01-01,66,Pyrénées-Orientales,Collectif,841.0
+2025-01-01,66,Pyrénées-Orientales,Individuel purs,997.0
+2025-01-01,67,Bas-Rhin,Collectif,4228.0
+2025-01-01,67,Bas-Rhin,Individuel purs,1134.0
+2025-01-01,68,Haut-Rhin,Collectif,1849.0
+2025-01-01,68,Haut-Rhin,Individuel purs,869.0
+2025-01-01,69,Rhône,Collectif,7368.0
+2025-01-01,69,Rhône,Individuel purs,1037.0
+2025-01-01,70,Haute-Saône,Collectif,99.0
+2025-01-01,70,Haute-Saône,Individuel purs,307.0
+2025-01-01,71,Saône-et-Loire,Collectif,549.0
+2025-01-01,71,Saône-et-Loire,Individuel purs,661.0
+2025-01-01,72,Sarthe,Collectif,858.0
+2025-01-01,72,Sarthe,Individuel purs,568.0
+2025-01-01,73,Savoie,Collectif,2545.0
+2025-01-01,73,Savoie,Individuel purs,672.0
+2025-01-01,74,Haute-Savoie,Collectif,6083.0
+2025-01-01,74,Haute-Savoie,Individuel purs,1289.0
+2025-01-01,75,Paris,Collectif,2636.0
+2025-01-01,75,Paris,Individuel purs,96.0
+2025-01-01,76,Seine-Maritime,Collectif,2318.0
+2025-01-01,76,Seine-Maritime,Individuel purs,1075.0
+2025-01-01,77,Seine-et-Marne,Collectif,4375.0
+2025-01-01,77,Seine-et-Marne,Individuel purs,860.0
+2025-01-01,78,Yvelines,Collectif,3805.0
+2025-01-01,78,Yvelines,Individuel purs,604.0
+2025-01-01,79,Deux-Sèvres,Collectif,465.0
+2025-01-01,79,Deux-Sèvres,Individuel purs,545.0
+2025-01-01,80,Somme,Collectif,969.0
+2025-01-01,80,Somme,Individuel purs,444.0
+2025-01-01,81,Tarn,Collectif,723.0
+2025-01-01,81,Tarn,Individuel purs,726.0
+2025-01-01,82,Tarn-et-Garonne,Collectif,203.0
+2025-01-01,82,Tarn-et-Garonne,Individuel purs,474.0
+2025-01-01,83,Var,Collectif,3286.0
+2025-01-01,83,Var,Individuel purs,1215.0
+2025-01-01,84,Vaucluse,Collectif,1584.0
+2025-01-01,84,Vaucluse,Individuel purs,892.0
+2025-01-01,85,Vendée,Collectif,2074.0
+2025-01-01,85,Vendée,Individuel purs,2963.0
+2025-01-01,86,Vienne,Collectif,310.0
+2025-01-01,86,Vienne,Individuel purs,619.0
+2025-01-01,87,Haute-Vienne,Collectif,420.0
+2025-01-01,87,Haute-Vienne,Individuel purs,464.0
+2025-01-01,88,Vosges,Collectif,206.0
+2025-01-01,88,Vosges,Individuel purs,529.0
+2025-01-01,89,Yonne,Collectif,246.0
+2025-01-01,89,Yonne,Individuel purs,235.0
+2025-01-01,90,Territoire de Belfort,Collectif,166.0
+2025-01-01,90,Territoire de Belfort,Individuel purs,98.0
+2025-01-01,91,Essonne,Collectif,4010.0
+2025-01-01,91,Essonne,Individuel purs,564.0
+2025-01-01,92,Hauts-de-Seine,Collectif,8213.0
+2025-01-01,92,Hauts-de-Seine,Individuel purs,197.0
+2025-01-01,93,Seine-Saint-Denis,Collectif,6595.0
+2025-01-01,93,Seine-Saint-Denis,Individuel purs,273.0
+2025-01-01,94,Val-de-Marne,Collectif,9753.0
+2025-01-01,94,Val-de-Marne,Individuel purs,243.0
+2025-01-01,95,Val-d'Oise,Collectif,3513.0
+2025-01-01,95,Val-d'Oise,Individuel purs,447.0
+2025-01-01,971,Guadeloupe,Collectif,233.0
+2025-01-01,971,Guadeloupe,Individuel purs,1048.0
+2025-01-01,972,Martinique,Collectif,779.0
+2025-01-01,972,Martinique,Individuel purs,555.0
+2025-01-01,973,Guyane,Collectif,839.0
+2025-01-01,973,Guyane,Individuel purs,179.0
+2025-01-01,974,La Réunion,Collectif,2056.0
+2025-01-01,974,La Réunion,Individuel purs,1681.0
+2025-01-01,976,Mayotte,Collectif,960.0
+2025-01-01,976,Mayotte,Individuel purs,120.0

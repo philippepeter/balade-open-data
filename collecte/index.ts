@@ -22,8 +22,9 @@ import { risques } from './sources/risques.ts'
 import { agriculture } from './sources/agriculture.ts'
 import { transports } from './sources/transports.ts'
 import { numerique } from './sources/numerique.ts'
+import { territoires } from './sources/territoires.ts'
 
-const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, population, sante, solidarite, education, superieur, eau, nature, risques, agriculture, transports, numerique, ...COLLECTEURS_PAYS]
+const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, population, sante, solidarite, education, superieur, eau, nature, risques, agriculture, transports, numerique, territoires, ...COLLECTEURS_PAYS]
 
 const { values, positionals: demandes } = parseArgs({ allowPositionals: true, options: { forcer: { type: 'string' } } })
 const forcer = values.forcer || undefined
