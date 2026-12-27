@@ -617,5 +617,20 @@
       "questions/securite-defense.json",
       "questions/securite-femmes.json"
     ]
+  },
+  "culture": {
+    "collecteLe": "2026-12-27T20:55:29.056Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/culture-sorties.json",
+      "questions/culture-musees.json",
+      "questions/culture-visites.json",
+      "questions/culture-siecles.json",
+      "questions/culture-monuments.json",
+      "questions/culture-proprietaires.json",
+      "questions/culture-livres.json",
+      "questions/culture-journaux.json",
+      "questions/culture-festivals.json"
+    ]
   }
 }

@@ -70,7 +70,7 @@ interface OptionsCsv {
   /** Seules ces colonnes sont rendues. */
   colonnes: string[]
   quoi: string
-  separateur?: ',' | ';'
+  separateur?: ',' | ';' | '|'
   /** Noms des colonnes d'un fichier qui commence directement par des données. */
   sansEntete?: string[]
   /** Un fichier où les guillemets font partie du texte, au lieu d'entourer une case. */

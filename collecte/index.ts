@@ -26,8 +26,9 @@ import { territoires } from './sources/territoires.ts'
 import { elections } from './sources/elections.ts'
 import { justice } from './sources/justice.ts'
 import { securite } from './sources/securite.ts'
+import { culture } from './sources/culture.ts'
 
-const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, population, sante, solidarite, education, superieur, eau, nature, risques, agriculture, transports, numerique, territoires, elections, justice, securite, ...COLLECTEURS_PAYS]
+const SOURCES: Collecteur[] = [energie, immobilier, climat, croissance, prix, emploi, entreprises, epargne, argentPublic, commerce, population, sante, solidarite, education, superieur, eau, nature, risques, agriculture, transports, numerique, territoires, elections, justice, securite, culture, ...COLLECTEURS_PAYS]
 
 const { values, positionals: demandes } = parseArgs({ allowPositionals: true, options: { forcer: { type: 'string' } } })
 const forcer = values.forcer || undefined

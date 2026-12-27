@@ -234,6 +234,14 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(armee.y, '%', 1), nom: 'de la richesse produite consacrés à la défense', detail: `en ${armee.x}` },
     ]
   },
+  culture: (q) => {
+    const [cinema, musee, particuliers] = [q('culture-sorties'), q('culture-musees'), q('culture-proprietaires')]
+    return [
+      { valeur: nombre(cinema.points.find((p) => p.x === 'Cinéma')!.y, '%'), nom: "des 16 ans et plus sont allés au cinéma dans l'année", detail: `en ${cinema.periode.fin}` },
+      { valeur: nombre(premier(musee).y! / 1e6, 'millions', 1), nom: `d'entrées au musée le plus visité : ${premier(musee).x}`, detail: `en ${musee.periode.fin}` },
+      { valeur: nombre(particuliers.points.find((p) => p.x === 'Particuliers et sociétés')!.y, '%'), nom: 'des monuments historiques appartiennent à des particuliers ou à des sociétés', detail: `en ${particuliers.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

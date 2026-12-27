@@ -32,6 +32,7 @@ const ORDRE = [
   'elections-participation', 'elections-departements', 'elections-blancs', 'elections-listes', 'elections-une-voix', 'elections-femmes', 'elections-maires', 'elections-metiers', 'elections-partis',
   'justice-prisons', 'justice-etablissements', 'justice-motifs', 'justice-ages', 'justice-dehors', 'justice-depenses', 'justice-confiance', 'justice-infractions',
   'securite-delits', 'securite-cambriolages', 'securite-homicides', 'securite-quartier', 'securite-pompiers', 'securite-incendies', 'securite-defense', 'securite-femmes',
+  'culture-sorties', 'culture-musees', 'culture-visites', 'culture-monuments', 'culture-siecles', 'culture-proprietaires', 'culture-livres', 'culture-journaux', 'culture-festivals',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',
