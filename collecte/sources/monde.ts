@@ -66,6 +66,14 @@ export function lireRegistre([entete = [], ...lignes]: Tableau): Registre {
   return { annee: derniere.annee, total, pays: pays.sort((a, b) => b.y - a.y) }
 }
 
+type Annuel = { x: string; y: number }[]
+/** Deux séries paraissent rarement le même jour : la plus avancée attend l'autre. */
+function jusquaLaMemeAnnee(a: Annuel, b: Annuel): [Annuel, Annuel] {
+  const fin = a.findLast((p) => b.some((q) => q.x === p.x))?.x
+  if (!fin) throw new Error('séries sans année commune')
+  return [a.filter((p) => p.x <= fin), b.filter((p) => p.x <= fin)]
+}
+
 /** La part de la France dans l'Union, la dernière année où les deux sont connues. */
 function partFrance(observations: Observation[], quoi: string): { annee: string; y: number } {
   const [france, union] = ['FR', UNION].map((geo) => new Map(parPeriode(choisir(observations, { geo }), `${quoi} (${geo})`).map((p) => [p.x, p.y])))
@@ -105,11 +113,10 @@ export function construireMonde({ immigres, habitants, arrivees, departs, titres
   const moyenne = (100 * immigresFrance) / departements.reduce((s, d) => s + d.h, 0)
   const partsDepartements = departements.map(({ x, y }) => ({ x, y }))
 
-  const [entrees, sorties] = [parPeriode(arrivees, 'arrivées'), parPeriode(departs, 'départs')]
+  const [entrees, sorties] = jusquaLaMemeAnnee(parPeriode(arrivees, 'arrivées'), parPeriode(departs, 'départs'))
   const [arrivee, depart] = [entrees.at(-1)!, sorties.at(-1)!]
-  if (arrivee.x !== depart.x) throw new Error('arrivées et départs : dernières années différentes')
   const flux = [['Arrivées', entrees], ['Départs', sorties]] as const
-  const provisoiresFlux = arrivees.filter((o) => o.dims.OBS_FLAG?.includes('p')).map((o) => o.dims.time!)
+  const provisoiresFlux = arrivees.filter((o) => o.dims.OBS_FLAG?.includes('p') && o.dims.time! <= arrivee.x).map((o) => o.dims.time!)
 
   const parMotif = MOTIFS.map(([reason, serie]) => ({ serie, points: parPeriode(choisir(titres, { reason }), serie) }))
   const totaux = parPeriode(choisir(titres, { reason: 'TOTAL' }), 'titres de séjour')
@@ -145,9 +152,9 @@ export function construireMonde({ immigres, habitants, arrivees, departs, titres
   const direPart = (p: { x: string; y: number }) => `${nombre(p.y, '%')} (${p.x.toLowerCase()})`
   const annees = parts.map((p) => p.annee).sort()
 
-  const aides = [['France', 'FR'], ['Union européenne', UNION]].map(([serie, geo]) => parPeriode(choisir(aide, { geo: geo! }), `aide (${geo})`).map((p) => ({ ...p, serie: serie! })))
+  const aideDe = (geo: string) => parPeriode(choisir(aide, { geo }), `aide (${geo})`)
+  const aides = jusquaLaMemeAnnee(aideDe('FR'), aideDe(UNION)).map((points, i) => points.map((p) => ({ ...p, serie: ['France', 'Union européenne'][i]! })))
   const [aideFrance, aideUnion] = aides.map((s) => s.at(-1)!)
-  if (aideFrance!.x !== aideUnion!.x) throw new Error('aide au développement : dernières années différentes')
   const atteint = aideFrance!.y >= OBJECTIF_ONU
   const pour = (n: number) => nombre(n, '%', 2)
 

@@ -34,7 +34,7 @@ const { sujet } = Astro.props
   <p class="discret">
     Le nom que vous écrivez reste dans votre navigateur : seule la liste des communes du département est chargée.{' '}
     {sujet === 'elections' && <>Une commune qui a fusionné ou s'est divisée après la présidentielle n'a pas de chiffre pour cette élection. Les noms des listes et des candidats ne sont pas affichés.</>}
-    {sujet === 'sorties' && <>Équipements de sport, de loisirs et de culture recensés par l'Insee, publics ou privés. Monuments historiques : <a href="https://www.data.gouv.fr/datasets/5af120e5b595087cfabcde81">ministère de la Culture</a> (Licence Ouverte 2.0). Quelques-uns, rattachés à un ancien code de commune, ne sont comptés nulle part.</>}
+    {sujet === 'sorties' && <>Équipements de sport, de loisirs et de culture recensés par l'Insee, publics ou privés. Une commune créée depuis, ou dont le code a changé, peut y paraître sans équipement. Monuments historiques : <a href="https://www.data.gouv.fr/datasets/5af120e5b595087cfabcde81">ministère de la Culture</a> (Licence Ouverte 2.0). Quelques-uns, rattachés à un ancien code de commune, ne sont comptés nulle part.</>}
     {sujet === 'fibre' && <>Les nombres de logements et de locaux sont des estimations, et le calendrier de fermeture peut changer. Pour une adresse précise, voir <a href="https://cartefibre.arcep.fr/">la carte de l'Arcep</a>.</>}
     {sujet === 'risques' && <>Potentiel radon : <a href="https://www.data.gouv.fr/datasets/6adffb69047a1040af6990ee">ministère de la Transition écologique</a> (Licence Ouverte 2.0), qui indique que cet indicateur est en cours de revue. Pour les risques d'une adresse précise, voir <a href="https://www.georisques.gouv.fr/">Géorisques</a>.</>}
   </p>

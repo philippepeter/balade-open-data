@@ -81,6 +81,7 @@ export interface SourcesSport {
   naissances: Map<string, number>
   projets: Map<string, number>
   anneeProjets: string
+  /** La liste des équipements est à jour du jour de la collecte. */
   anneeEnCours: string
   /** Plus petit nombre de licences pour comparer la part des femmes. */
   seuil?: number
@@ -124,6 +125,13 @@ function parDomaine(projets: Map<string, number>): { x: string; y: number }[] {
   return [...nommes.slice(0, AFFICHES - 1), [AUTRES, reste] as const].map(([x, n]) => ({ x, y: (100 * n) / total }))
 }
 
+/** Les annonces de décembre paraissent parfois début janvier : une année est close quand la suivante a commencé dans les données. */
+export function derniereAnneeClose(naissances: Map<string, number>): string {
+  const annees = [...naissances.keys()].filter((a) => /^\d{4}$/.test(a)).sort()
+  if (!annees.length) throw new Error('associations : aucune année')
+  return String(Number(annees.at(-1)) - 1)
+}
+
 export function construireSport({ annee, licences, ages, equipements, bassins, activite, naissances, projets, anneeProjets, anneeEnCours, seuil = SEUIL }: SourcesSport): Question[] {
   const commun = { theme: 'sport' as const }
   const CLUBS = jeuDatagouv(LICENCES, 'Injep, recensement des licences et clubs sportifs')
@@ -145,7 +153,7 @@ export function construireSport({ annee, licences, ages, equipements, bassins, a
   const dates = somme(decennies.map((d) => d.y))
   const europe = palmares(activite, 'activité physique')
 
-  const [debut, fin] = [String(PREMIERE_ANNEE), String(Number(anneeEnCours) - 1)]
+  const [debut, fin] = [String(PREMIERE_ANNEE), derniereAnneeClose(naissances)]
   const creations = Array.from({ length: Number(fin) - PREMIERE_ANNEE + 1 }, (_, i) => {
     const x = String(PREMIERE_ANNEE + i)
     const y = naissances.get(x)
@@ -255,18 +263,19 @@ export const sport: Collecteur = {
   async collecter() {
     const jeu = await (await telecharger(`https://www.data.gouv.fr/api/1/datasets/${LICENCES}/`)).json()
     const { annee, url } = choisirParAnnee(jeu, /^lic-data-(\d{4})\.csv$/, 'licences').at(-1)!
-    const anneeEnCours = String(new Date().getFullYear())
-    const anneeProjets = String(Number(anneeEnCours) - 1)
     const associations = (par: string, ou = '', plusieurs = false) => compter(HOTE_JO, ASSOCIATIONS, { par, ou: CREATIONS + ou, plusieurs })
-    const [licences, ages, equipements, bassins, activite, naissances, projets] = await Promise.all([
+    const [licences, ages, equipements, bassins, activite, { naissances, anneeProjets, projets }] = await Promise.all([
       telecharger(url, { delai: 300_000 }).then((r) => compterLicences(lignesCsv(corps(r, 'licences'), { colonnes: COLONNES_LICENCES, quoi: 'licences', separateur: ';' }))),
       eurostat('statistics', 'demo_pjangroup', { geo: 'FR', sex: 'T', time: annee }),
       compter(HOTE_ES, DATA_ES, { par: 'equip_type_famille' }),
       compter(HOTE_ES, DATA_ES, { par: 'equip_service_date', ou: 'equip_type_famille="Bassin de natation"' }),
       eurostat('statistics', 'hlth_ehis_pe9e', { physact: 'MV_AERO', isced11: 'TOTAL', sex: 'T', age: 'TOTAL' }),
-      associations('year(dateparution)'),
-      associations('domaine_activite_libelle_categorise', ` and dateparution>=date'${anneeProjets}-01-01' and dateparution<date'${anneeEnCours}-01-01'`, true),
+      associations('year(dateparution)').then(async (naissances) => {
+        const anneeProjets = derniereAnneeClose(naissances)
+        const projets = await associations('domaine_activite_libelle_categorise', ` and dateparution>=date'${anneeProjets}-01-01' and dateparution<date'${Number(anneeProjets) + 1}-01-01'`, true)
+        return { naissances, anneeProjets, projets }
+      }),
     ])
-    return { questions: construireSport({ annee, licences, ages, equipements, bassins, activite, naissances, projets, anneeProjets, anneeEnCours }) }
+    return { questions: construireSport({ annee, licences, ages, equipements, bassins, activite, naissances, projets, anneeProjets, anneeEnCours: String(new Date().getFullYear()) }) }
   },
 }

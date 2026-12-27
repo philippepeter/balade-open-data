@@ -103,3 +103,12 @@ test('trois chiffres clés datés', () => {
   expect(cles).toHaveLength(3)
   for (const c of cles) expect(`${c.valeur} ${c.detail}`).toMatch(/\d.*20\d\d/s)
 })
+
+test('une année publiée d’un seul côté attend l’autre', () => {
+  const [departs, aide] = [sources.departs.filter((o) => o.dims.time !== '2024'), sources.aide.filter((o) => !(o.dims.geo === 'EU27_2020' && o.dims.time === '2024'))]
+  const liste = construireMonde({ ...sources, departs, aide })
+  expect(q('arrivees', liste).periode.fin).toBe('2023')
+  expect(q('arrivees', liste).points.some((p) => p.x === '2024')).toBe(false)
+  expect(q('arrivees', liste).limite).toMatch(/2022 et 2023 provisoires/)
+  expect(lisible(q('aide', liste).retenir)).toMatch(/en 2023/)
+})

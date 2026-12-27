@@ -636,7 +636,7 @@
     ]
   },
   "sport": {
-    "collecteLe": "2026-12-27T21:14:23.586Z",
+    "collecteLe": "2026-12-27T21:34:35.429Z",
     "statut": "ok",
     "fichiers": [
       "questions/sport-licences.json",
@@ -765,7 +765,7 @@
     ]
   },
   "monde": {
-    "collecteLe": "2026-12-27T21:20:57.801Z",
+    "collecteLe": "2026-12-27T21:34:35.429Z",
     "statut": "ok",
     "fichiers": [
       "questions/monde-origines.json",

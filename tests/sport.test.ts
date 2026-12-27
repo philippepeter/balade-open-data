@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { COLONNES_LICENCES, compterLicences, nommerFederation } from '../collecte/licences.ts'
 import { lireComptes } from '../collecte/opendatasoft.ts'
-import { construireSport, type SourcesSport } from '../collecte/sources/sport.ts'
+import { derniereAnneeClose, construireSport, type SourcesSport } from '../collecte/sources/sport.ts'
 import { chiffresCles } from '../src/chiffres.ts'
 import { lisible, verifier } from './outils/economie.ts'
 import { europe, extrait, json, lignes } from './outils/sortir.ts'
@@ -18,8 +18,8 @@ const sources: SourcesSport = {
   activite: europe('activite.json'),
   naissances: comptes('naissances.json', 'year(dateparution)'),
   projets: comptes('projets.json', 'domaine_activite_libelle_categorise'),
-  anneeProjets: '2025',
   anneeEnCours: '2026',
+  anneeProjets: '2025',
 }
 const seuil = 20
 const questions = construireSport({ ...sources, seuil })
@@ -113,4 +113,13 @@ test('trois chiffres clés datés', () => {
   const cles = chiffresCles('sport', questions)
   expect(cles).toHaveLength(3)
   for (const c of cles) expect(`${c.valeur} ${c.detail}`).toMatch(/\d.*20\d\d/s)
+})
+
+test('une année n’est close que lorsque des annonces de la suivante ont paru', () => {
+  const [avant, apres] = [new Map([...sources.naissances].filter(([a]) => a !== '2026')), new Map([...sources.naissances, ['2027', 12]])]
+  expect(derniereAnneeClose(avant)).toBe('2024')
+  expect(derniereAnneeClose(sources.naissances)).toBe('2025')
+  expect(derniereAnneeClose(apres)).toBe('2026')
+  const associations = construireSport({ ...sources, seuil, naissances: avant }).find((x) => x.id === 'sport-associations')!
+  expect(associations.periode.fin).toBe('2024')
 })
