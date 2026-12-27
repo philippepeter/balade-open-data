@@ -115,13 +115,13 @@ export function creerGlobe(element: HTMLElement, formes: Forme[], auClic: (pays:
 
   function habiller() {
     matiere.color = new Color(couleur('--mer'))
-    globe.atmosphereColor(couleur('--foret-trait'))
+    globe.atmosphereColor(couleur('--relief'))
     const teintes = ['--sans-donnee', '--seq-1', '--seq-2', '--seq-3', '--seq-4', '--seq-5'].map(couleur)
-    const [rouge, bord] = [couleur('--rouge'), couleur('--surface')]
+    const [accent, bord] = [couleur('--accent'), couleur('--surface')]
     globe
       .polygonCapColor((f) => teintes[aspect(f as Forme).classe]!)
-      .polygonSideColor((f) => (aspect(f as Forme).choisi ? rouge : teintes[aspect(f as Forme).classe]!))
-      .polygonStrokeColor((f) => (aspect(f as Forme).choisi ? rouge : bord))
+      .polygonSideColor((f) => (aspect(f as Forme).choisi ? accent : teintes[aspect(f as Forme).classe]!))
+      .polygonStrokeColor((f) => (aspect(f as Forme).choisi ? accent : bord))
       .polygonAltitude((f) => 0.006 + 0.016 * aspect(f as Forme).classe)
   }
   const sombre = matchMedia('(prefers-color-scheme: dark)')

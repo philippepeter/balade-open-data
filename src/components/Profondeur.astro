@@ -37,7 +37,7 @@ const silhouettes = rangees.map(({ code, nom, valeurs }, l) => {
       <div><label for="relief-pays">Pays</label><select id="relief-pays" data-pays>{rangees.map((r, k) => <option value={k} selected={k === france}>{r.nom}</option>)}</select></div>
       <div class="annee"><label for="relief-annee">Année</label><input id="relief-annee" type="range" min="0" max={annees.length - 1} value={annees.length - 1} data-annee /></div>
     </div>
-    <p class="discret">Le CO₂ émis par habitant, {periode} : une rangée par pays, la France en rouge. Source : {i.source.nom}. <a href={comparer}>Comparer ces pays</a></p>
+    <p class="discret">Le CO₂ émis par habitant, {periode} : une rangée par pays, la France en orange. Source : {i.source.nom}. <a href={comparer}>Comparer ces pays</a></p>
     <button class="bouton" type="button" data-mouvement hidden>Arrêter le mouvement</button>
   </div>
   <script type="application/json" data-relief set:html={JSON.stringify({ annees, rangees, reperes })} />
@@ -50,21 +50,21 @@ const silhouettes = rangees.map(({ code, nom, valeurs }, l) => {
   .titre > :global(p) { margin-top: 0.9rem; font-size: 1.2rem; max-width: 34em; }
   .zone { position: relative; height: 18rem; user-select: none; -webkit-user-select: none; }
   .zone svg { display: block; overflow: visible; width: 100%; height: 100%; }
-  .zone path { fill: color-mix(in srgb, var(--foret-trait) 65%, var(--plan)); stroke: var(--plan); stroke-width: 2; }
-  .zone path:global(.choisi) { fill: var(--eau); }
-  .zone path.france { fill: var(--rouge); }
+  .zone path { fill: color-mix(in srgb, var(--relief) 65%, var(--plan)); stroke: var(--plan); stroke-width: 2; }
+  .zone path:global(.choisi) { fill: var(--lien); }
+  .zone path.france { fill: var(--accent); }
   .zone text { font-size: 46px; fill: var(--encre-2); }
   .zone :global(canvas) { position: absolute; inset: 0; display: block; cursor: grab; touch-action: pan-y; }
   .zone :global(canvas:active) { cursor: grabbing; }
   .zone :global(.nom) { position: absolute; inset: 0 auto auto 0; font-size: 0.85rem; line-height: 1; color: var(--encre-2); white-space: nowrap; pointer-events: none; }
-  .zone :global(.nom.france) { color: var(--rouge); font-weight: 650; }
+  .zone :global(.nom.france) { color: var(--accent); font-weight: 650; }
   .lecture { display: grid; gap: 0.9rem; justify-items: start; }
   .lecture strong { display: block; font-size: 1.9rem; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .reglages { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; width: 100%; }
   .reglages label { display: block; font-weight: 600; }
   select { padding: 0.45rem 0.7rem; background: var(--surface); border: 2px solid var(--trait); border-radius: 2px; }
   .annee { flex: 1 1 11rem; max-width: 22rem; }
-  input { width: 100%; min-height: 2.6rem; accent-color: var(--rouge); cursor: ew-resize; }
+  input { width: 100%; min-height: 2.6rem; accent-color: var(--accent); cursor: ew-resize; }
   @media (max-width: 799px) { .zone :global(.nom.large) { display: none; } }
   @media (min-width: 800px) {
     .ouverture { grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); }

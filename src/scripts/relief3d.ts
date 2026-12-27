@@ -55,9 +55,9 @@ export function creerRelief(zone: HTMLElement, toile: HTMLCanvasElement, context
 
   let choisi: [number, number] = [france, colonnes - 1]
   function peindre() {
-    const [plan, vert, rouge, bleu, encre] = ['--plan', '--foret-trait', '--rouge', '--eau', '--encre'].map(couleur) as [Color, Color, Color, Color, Color]
+    const [plan, fond, accent, lien, encre] = ['--plan', '--relief', '--accent', '--lien', '--encre'].map(couleur) as [Color, Color, Color, Color, Color]
     for (let l = 0; l < lignes; l++) for (let c = 0; c < colonnes; c++) {
-      const teinte = l === choisi[0] && c === choisi[1] ? encre : l === france ? rouge : l === choisi[0] ? bleu : plan.clone().lerp(vert, 0.45 + (0.45 * c) / colonnes)
+      const teinte = l === choisi[0] && c === choisi[1] ? encre : l === france ? accent : l === choisi[0] ? lien : plan.clone().lerp(fond, 0.45 + (0.45 * c) / colonnes)
       barres.setColorAt(l * colonnes + c, teinte)
     }
     barres.instanceColor!.needsUpdate = true

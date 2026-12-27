@@ -2,42 +2,38 @@
 
 :root {
   color-scheme: light;
-  --plan: #edf3e8;
+  --plan: #f1edf8;
   --surface: #ffffff;
-  --encre: #16302b;
-  --encre-2: #4d635d;
-  --trait: #c9d6c5;
-  --grille: #e3e9e0;
-  --eau: #1b64a8;
-  --rouge: #d2322d;
-  --foret: #2f7a4f;
-  --foret-trait: #7fb58e;
-  --sentier: #ffffff;
+  --encre: #291a42;
+  --encre-2: #5f5277;
+  --trait: #d3c9e3;
+  --grille: #e6e0f0;
+  --lien: #4c2a85;
+  --accent: #b93d0b;
+  --relief: #a88bd1;
   --serie-1: #257de0; --serie-2: #f47230; --serie-3: #00b894; --serie-4: #f2a600; --serie-5: #ee7fac; --serie-6: #008a17;
   --seq-1: #cce3fd; --seq-2: #84b9f3; --seq-3: #338ced; --seq-4: #1b64be; --seq-5: #0e3d7e;
-  --sans-donnee: #dfe3dd;
-  --mer: #d3e6ec;
+  --sans-donnee: #e2dde9;
+  --mer: #dbdff3;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --plan: #0f1a17;
-    --surface: #172823;
-    --encre: #e9f1ea;
-    --encre-2: #a5b8b0;
-    --trait: #34483f;
-    --grille: #273a33;
-    --eau: #7db7f0;
-    --rouge: #ec5a52;
-    --foret: #21573a;
-    --foret-trait: #44825b;
+    --plan: #171024;
+    --surface: #231a35;
+    --encre: #f1ecf9;
+    --encre-2: #b8abcd;
+    --trait: #443659;
+    --grille: #322745;
+    --lien: #d0b8fa;
+    --accent: #ff8a4c;
+    --relief: #77589f;
     --serie-1: #338ced; --serie-2: #e76624; --serie-3: #00a888; --serie-4: #d28e05; --serie-5: #e24d8b; --serie-6: #0aac23;
     --seq-1: #0e3d7e; --seq-2: #1b64be; --seq-3: #338ced; --seq-4: #84b9f3; --seq-5: #cce3fd;
-    --sans-donnee: #3a4a43;
-    --mer: #14303a;
+    --sans-donnee: #453b56;
+    --mer: #1d2444;
   }
 }
-
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -53,9 +49,9 @@ h1, h2, h3, h4 { line-height: 1.12; text-wrap: balance; letter-spacing: -0.01em;
 h1 { font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.9rem); font-weight: 650; }
 h2 { font-size: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 600; }
 h3 { font-size: 1.2rem; font-weight: 600; }
-a { color: inherit; text-decoration-color: var(--foret-trait); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-a:hover { text-decoration-color: var(--rouge); }
-:focus-visible { outline: 3px solid var(--eau); outline-offset: 3px; }
+a { color: inherit; text-decoration-color: var(--relief); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--lien); outline-offset: 3px; }
 button, select, input { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
@@ -71,9 +67,9 @@ button, select, input { font: inherit; color: inherit; }
   font-weight: 550; text-decoration: none; cursor: pointer;
 }
 .bouton:hover { background: var(--encre); color: var(--plan); }
-.bouton.plein { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.bouton.plein { background: var(--accent); border-color: var(--accent); color: #fff; }
 .bouton.plein:hover { background: var(--encre); border-color: var(--encre); color: var(--plan); }
-@media (prefers-color-scheme: dark) { .bouton.plein { background: #c2362f; border-color: #c2362f; } }
+@media (prefers-color-scheme: dark) { .bouton.plein { background: #c2470f; border-color: #c2470f; } }
 
 /* Un disque et un dessin par univers : voir Balise.astro. */
 .balise { width: 1.9rem; height: 1.9rem; flex: none; }
@@ -83,7 +79,7 @@ button, select, input { font: inherit; color: inherit; }
 .entete .site { display: flex; align-items: center; gap: 0.55rem; font-weight: 650; font-size: 1.15rem; text-decoration: none; }
 .entete ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
 .entete li a { display: inline-block; padding-block: 0.35rem; text-decoration: none; }
-.entete li a:hover, .entete li a[aria-current] { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; }
+.entete li a:hover, .entete li a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
 @media (max-width: 45rem) {
   .entete nav { order: 3; flex-basis: 100%; }
   .entete .bouton { min-height: 2.75rem; padding-inline: 0.9rem; }

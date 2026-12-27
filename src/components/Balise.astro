@@ -3,12 +3,12 @@ interface Props { nom?: string }
 /** Un dessin blanc sur un disque, lisible sans la couleur. Sans nom : le panneau du site. */
 const { nom = 'site' } = Astro.props
 const DESSINS: Record<string, { fond: string; pleins?: string; traits?: string; creux?: string }> = {
-  site: { fond: '#d2322d', traits: 'M16 7v19M16 9h7l3 3-3 3h-7M16 16.5H9.5l-3 2.8 3 2.7H16' },
+  site: { fond: '#b93d0b', traits: 'M16 7v19M16 9h7l3 3-3 3h-7M16 16.5H9.5l-3 2.8 3 2.7H16' },
   vivre: { fond: '#d2322d', traits: 'M16 11.5c-2.2-1.8-5-2.4-8.5-2.4v12.6c3.5 0 6.3.6 8.5 2.4 2.2-1.8 5-2.4 8.5-2.400V9.100c-3.5 0-6.3.6-8.5 2.400zM16 11.500v12' },
   economie: { fond: '#a86f00', traits: 'M22 10.200A7.3 7.3 0 1 0 22 21.800M7.5 14h10.500M7.5 18h9.5' },
   planete: { fond: '#2a7d4c', pleins: 'M24.5 7.500C13 7.5 8 12 8 17.500c0 4 3 6.5 6.5 6.5 6.5 0 10-6 10-16.500z', creux: 'M8 25.500c2-5 5.5-8.5 10-11' },
   circuler: { fond: '#1b64a8', pleins: 'M13 7h6l5 18H8z', creux: 'M16 9.500v2M16 15v2.500M16 21.500v3' },
-  public: { fond: '#7a4fa3', pleins: 'M16 6.5 25 12v1.800H7V12z', traits: 'M10.5 16.500v5M16 16.500v5M21.5 16.500v5M8 24.500h16' },
+  public: { fond: '#ad2f74', pleins: 'M16 6.5 25 12v1.800H7V12z', traits: 'M10.5 16.500v5M16 16.500v5M21.5 16.500v5M8 24.500h16' },
   sortir: { fond: '#c2521a', pleins: 'M16 8 26 24h-6l-4-8.500L12 24H6z' },
   pays: { fond: '#3d6373', traits: 'M24.5 16a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0zM7.5 16h17M16 7.500c4.5 5 4.5 12 0 17M16 7.500c-4.5 5-4.5 12 0 17' },
 }
