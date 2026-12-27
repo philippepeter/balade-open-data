@@ -22,12 +22,13 @@ const { id, titre, graphique, points } = q
   {series.length > 1 && (
     <ul class="legende">{series.map((s, i) => <li><i style={`--c:var(--serie-${i + 1})`}></i>{s}</li>)}</ul>
   )}
+  {graphique.mesure && <p class="mesure">{typo(graphique.mesure)}</p>}
   <div class="toile" data-toile style={hauteur && `min-height:${hauteur}px`}></div>
   <details>
     <summary>Voir les chiffres</summary>
     <div class="tableau" tabindex="0" role="region" aria-label={`Chiffres : ${titre}`}>
       <table>
-        <thead><tr><th scope="col">{graphique.axeX}</th>{series.length > 1 && <th scope="col">Série</th>}<th scope="col">{graphique.unite}</th></tr></thead>
+        <thead><tr><th scope="col">{graphique.axeX}</th>{series.length > 1 && <th scope="col">Série</th>}<th scope="col">{typo(graphique.mesure ?? graphique.unite)}</th></tr></thead>
         <tbody data-lignes>
           {visibles.map((p) => (
             <tr><td>{lirePeriode(p.x)}</td>{series.length > 1 && <td>{p.serie}</td>}<td>{p.y === null ? nombre(null) : nombre(p.y, undefined, precision(graphique, p.y))}</td></tr>

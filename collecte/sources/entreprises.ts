@@ -33,7 +33,7 @@ export function construireEntreprises(creations: Observation[], population: Obse
     const x = geo.startsWith('DEP-') ? nomDepartement(geo.slice(4)) : undefined
     return x ? [{ x, y }] : []
   })
-  exigerDepartements(departements.length, "créations d'entreprises")
+  exigerDepartements(departements.map((d) => d.x), "créations d'entreprises")
   const classement = extremes(departements, RANGS)
   const [haut, bas] = [classement[0]!, classement.at(-1)!]
 
@@ -61,11 +61,11 @@ export function construireEntreprises(creations: Observation[], population: Obse
       id: 'entreprises-creations',
       titre: 'Où crée-t-on des entreprises ?',
       retenir: `En ${annee}, ${nombre(france)} entreprises ont été créées pour 10 000 habitants en France. Cela va de ${nombre(bas.y)} (${bas.x}) à ${nombre(haut.y)} (${haut.x}).`,
-      graphique: { type: 'barres', unite: 'créations', axeX: 'Département', coupure: RANGS, decimales: 0 },
+      graphique: { type: 'barres', unite: '', mesure: 'Créations pour 10 000 habitants', axeX: 'Département', coupure: RANGS, decimales: 0 },
       points: classement,
       source: CREATIONS,
       periode: { debut: annee, fin: annee },
-      limite: 'Nombre de créations pour 10 000 habitants. Une entreprise est comptée là où est son siège, et beaucoup choisissent Paris. Les micro-entrepreneurs sont compris.',
+      limite: 'Une entreprise est comptée là où est son siège, et beaucoup choisissent Paris. Les micro-entrepreneurs sont compris.',
     },
     {
       ...commun,

@@ -7,6 +7,8 @@ import { arrondir, extremes, maximum, pleins } from '../phrases.ts'
 
 const CHOMAGE = '011818543'
 const RANGS = 5
+/** Pas de taux de chômage localisé à Mayotte. */
+const MAYOTTE = '976'
 const STATUTS: Record<string, string> = { 1: 'Public, État', 2: 'Public, collectivités', 3: 'Public, hôpitaux' }
 
 const LOCALISES: Source = { nom: 'Insee, taux de chômage localisés', url: 'https://www.insee.fr/fr/statistiques/2012804', licence: 'Licence Ouverte 2.0' }
@@ -20,24 +22,25 @@ export function construireEmploi(chomage: SerieBdm, zones: SerieBdm[], prive: Ob
   const unAnAvant = taux.find((p) => p.x === `${Number(dernier.x.slice(0, 4)) - 1}${dernier.x.slice(4)}`)
   const record = maximum(taux)
 
-  const trimestre = zones.flatMap((z) => z.points.map((p) => p.x)).reduce((a, b) => (b > a ? b : a), '')
-  const departements = zones.flatMap((z) => {
-    const x = z.zone.startsWith('D') ? nomDepartement(z.zone.slice(1)) : undefined
+  const locales = zones.filter((z) => z.zone.startsWith('D'))
+  const trimestre = locales.flatMap((z) => z.points.map((p) => p.x)).reduce((a, b) => (b > a ? b : a), '')
+  const departements = locales.flatMap((z) => {
+    const x = nomDepartement(z.zone.slice(1))
     const y = z.points.find((p) => p.x === trimestre)?.y ?? null
     return x && y !== null ? [{ x, y }] : []
   })
-  exigerDepartements(departements.length, 'chômage')
+  exigerDepartements(departements.map((d) => d.x), 'chômage', [MAYOTTE])
+  const avecMayotte = departements.some((d) => d.x === nomDepartement(MAYOTTE))
   const classement = extremes(departements, RANGS)
   const [haut, bas] = [classement[0]!, classement.at(-1)!]
 
   const ensemblePrive = parPeriode(choisir(prive, { SEX: '_T' }), 'salaires du privé')
   const parStatut = Object.entries(STATUTS).map(([code, x]) => ({ x, serie: parPeriode(choisir(publique, { PUBLIC_LEGAL_FORM: code }), x) }))
   const annee = [ensemblePrive, ...parStatut.map((s) => s.serie)].map((s) => s.at(-1)!.x).reduce((a, b) => (b < a ? b : a))
-  // Chaque jeu est en euros de sa dernière année : on les ramène à la plus récente.
-  const reference = [ensemblePrive, ...parStatut.map((s) => s.serie)].map((s) => s.at(-1)!.x).reduce((a, b) => (b > a ? b : a))
+  // Chaque jeu est en euros de sa dernière année : on les ramène à l'année citée.
   const pouvoir = new Map(parPeriode(coefficients, "pouvoir d'achat de l'euro").map((p) => [p.x, p.y]))
   const ramener = (s: { x: string; y: number }[], nom: string) => {
-    const [montant, de, vers] = [s.find((p) => p.x === annee)?.y, pouvoir.get(s.at(-1)!.x), pouvoir.get(reference)]
+    const [montant, de, vers] = [s.find((p) => p.x === annee)?.y, pouvoir.get(s.at(-1)!.x), pouvoir.get(annee)]
     if (!montant || !de || !vers) throw new Error(`${nom} : salaire ou prix absent en ${annee}`)
     return arrondir((montant * vers) / de)
   }
@@ -73,7 +76,7 @@ export function construireEmploi(chomage: SerieBdm, zones: SerieBdm[], prive: Ob
       points: classement,
       source: LOCALISES,
       periode: { debut: trimestre, fin: trimestre },
-      limite: `Les ${RANGS} taux les plus hauts et les ${RANGS} plus bas. Mayotte n'est pas couverte par cette source.`,
+      limite: `Les ${RANGS} taux les plus hauts et les ${RANGS} plus bas.${avecMayotte ? '' : " Mayotte n'est pas couverte par cette source."}`,
     },
     {
       ...commun,
@@ -84,7 +87,7 @@ export function construireEmploi(chomage: SerieBdm, zones: SerieBdm[], prive: Ob
       points: salaires,
       source: { ...PRIVE, nom: 'Insee, salaires dans le privé et la fonction publique' },
       periode: { debut: annee, fin: annee },
-      limite: `Salaires nets en équivalent temps plein, en euros de ${reference}. Les métiers, les âges et les diplômes diffèrent : ce n'est pas une comparaison à poste égal.`,
+      limite: `Salaires nets en équivalent temps plein, en euros de ${annee}. Les métiers, les âges et les diplômes diffèrent : ce n'est pas une comparaison à poste égal.`,
     },
     {
       ...commun,

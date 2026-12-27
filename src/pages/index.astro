@@ -10,8 +10,8 @@ import type { ThemePret } from '../modele.ts'
 import { THEMES, UNIVERS } from '../themes.ts'
 
 const q = (id: string) => QUESTIONS.find((x) => x.id === id)!
-/** La question mise en avant ; la série quand il y en a plusieurs. */
-const VITRINE: Record<ThemePret, { question: string; serie?: string }> = {
+/** La question mise en avant ; pour deux séries, on trace leur écart. */
+const VITRINE: Record<ThemePret, { question: string; ecart?: [plus: string, moins: string] }> = {
   climat: { question: 'climat-plus-chaud' },
   energie: { question: 'energie-hiver-ete' },
   immobilier: { question: 'immobilier-evolution' },
@@ -21,19 +21,22 @@ const VITRINE: Record<ThemePret, { question: string; serie?: string }> = {
   entreprises: { question: 'entreprises-faillites' },
   epargne: { question: 'epargne-taux-logement' },
   'argent-public': { question: 'argent-public-dette' },
-  commerce: { question: 'commerce-solde', serie: 'Exportations' },
+  commerce: { question: 'commerce-solde', ecart: ['Exportations', 'Importations'] },
 }
 const ouverts = UNIVERS.map((univers) => ({
   univers,
   themes: THEMES.filter((t) => t.pret && t.univers === univers.id).map((theme) => {
     const id = theme.id as ThemePret
-    const { question, serie } = VITRINE[id]
+    const { question, ecart } = VITRINE[id]
     const vedette = q(question)
+    const serie = (nom: string) => vedette.points.filter((p) => p.serie === nom).map((p) => p.y)
     return {
       theme,
       vedette,
       chiffre: chiffresCles(id, QUESTIONS)[0]!,
-      valeurs: vedette.points.filter((p) => (!p.territoire || p.territoire === 'France') && (!serie || p.serie === serie)).map((p) => p.y),
+      valeurs: ecart
+        ? serie(ecart[0]).map((y, i) => (y ?? 0) - (serie(ecart[1])[i] ?? 0))
+        : vedette.points.filter((p) => !p.territoire || p.territoire === 'France').map((p) => p.y),
     }
   }),
 })).filter((u) => u.themes.length)

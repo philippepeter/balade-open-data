@@ -30,14 +30,27 @@ test('seuls les départements sont classés', () => {
 test('trop de départements absents : la collecte échoue', () => {
   expect(() => construireEmploi(chomage, zones.slice(0, 60), prive, publique, coefficients)).toThrow('départements')
 })
-test('privé et public sont ramenés aux euros de la même année', () => {
+test('les salaires sont ceux de l’année citée, en euros de cette année', () => {
   const { points, limite, periode } = q('emploi-salaires')
   const y = (x: string) => points.find((p) => p.x === x)!.y!
   const c = (annee: string) => coefficients.find((o) => o.dims.TIME_PERIOD === annee)!.y!
   expect(periode).toEqual({ debut: '2024', fin: '2024' })
-  expect(y('Secteur privé')).toBe(2755)
-  expect(y('Public, État')).toBe(Math.round((3018 * c('2025')) / c('2024')))
-  expect(limite).toContain('euros de 2025')
+  expect(y('Public, État')).toBe(3018)
+  expect(y('Secteur privé')).toBe(Math.round((2755 * c('2024')) / c('2025')))
+  expect(limite).toContain('euros de 2024')
+})
+test('Mayotte n’est dite absente que si elle l’est', () => {
+  const modele = zones.find((z) => z.zone === 'D75')!
+  const { limite } = construireEmploi(chomage, [...zones, { ...modele, id: 'x', zone: 'D976' }], prive, publique, coefficients)[1]!
+  expect(q('emploi-departements').limite).toContain('Mayotte')
+  expect(limite).not.toContain('Mayotte')
+})
+test('une série nationale en avance ne bloque pas les départements', () => {
+  const avance = zones.map((z) => (z.zone.startsWith('D') ? z : { ...z, points: [{ x: '2026-T4', y: 8 }] }))
+  expect(construireEmploi(chomage, avance, prive, publique, coefficients)[1]!.periode.fin).toBe('2026-T3')
+})
+test('un seul département manquant fait échouer la collecte, en le nommant', () => {
+  expect(() => construireEmploi(chomage, zones.filter((z) => z.zone !== 'D75'), prive, publique, coefficients)).toThrow('Paris')
 })
 test('l’écart entre femmes et hommes est calculé aux deux bouts', () => {
   const { points, retenir } = q('emploi-femmes-hommes')

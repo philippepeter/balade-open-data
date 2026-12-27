@@ -12,6 +12,8 @@ const MONDE = 'WORLD'
 const TOTAL = 'TOTAL'
 const PAYS_MONTRES = 10
 const MILLIARD = 1e9
+/** Au-delà, un pays dont un sens manque fausserait le classement (en milliards d'euros). */
+const NEGLIGEABLE = 1
 
 const SOURCE: Source = {
   nom: 'Eurostat, commerce international de marchandises',
@@ -32,6 +34,12 @@ function rapprocher(observations: Observation[], dimension: string): Echange[] {
     return typeof imports === 'number' && typeof exports === 'number' ? [{ x, exports: exports / MILLIARD, imports: imports / MILLIARD }] : []
   })
 }
+/** Lignes où un seul des deux sens est connu, avec sa valeur en milliards d'euros. */
+const bancales = (observations: Observation[], dimension: string) =>
+  [...Map.groupBy(observations, (o) => o.dims[dimension]!)].flatMap(([x, lignes]) => {
+    const connus = lignes.filter((o) => o.y !== null)
+    return connus.length === 1 ? [{ x, y: connus[0]!.y! / MILLIARD }] : []
+  })
 const enPoints = (echanges: Echange[]): Point[] =>
   echanges.flatMap((e) => [
     { x: e.x, y: arrondir(e.exports, 1), serie: 'Exportations' },
@@ -57,7 +65,10 @@ export function construireCommerce(partenaires: Observation[], produits: Observa
   }
   const commun = { theme: 'commerce' as const, source: SOURCE, periode: { debut: annee, fin: annee } }
 
-  const pays = rapprocher(de(partenaires, 'partenaires'), 'partner')
+  const parPays = de(partenaires, 'partenaires')
+  const boiteux = bancales(parPays, 'partner').filter((p) => p.y > NEGLIGEABLE && nomPays(p.x))
+  if (boiteux.length) throw new Error(`commerce : un seul sens connu pour ${liste(boiteux.map((p) => nomPays(p.x)!))}`)
+  const pays = rapprocher(parPays, 'partner')
     .flatMap((e) => {
       const x = nomPays(e.x)
       return x ? [{ ...e, x }] : []
@@ -69,6 +80,8 @@ export function construireCommerce(partenaires: Observation[], produits: Observa
   const chapitres = rapprocher(de(produits, 'produits'), 'product')
   const ensemble = chapitres.find((e) => e.x === TOTAL)
   if (!ensemble) throw new Error('commerce : total des produits absent')
+  const manque = FAMILLES.flatMap((f) => f.chapitres).filter((c) => !chapitres.some((e) => e.x === c))
+  if (manque.length) throw new Error(`commerce : chapitres incomplets : ${manque.join(', ')}`)
   const somme = (lignes: Echange[], champ: 'exports' | 'imports') => lignes.reduce((s, e) => s + e[champ], 0)
   const familles = FAMILLES.map(({ nom, chapitres: codes }) => {
     const lignes = chapitres.filter((e) => codes.includes(e.x))

@@ -39,7 +39,7 @@ export function construireArgentPublic(dette: SerieBdm, depenses: Observation[],
     const x = nomDepartement(d.code)
     return x ? [{ x, y: arrondir((1000 * d.impot) / d.foyers) }] : []
   })
-  exigerDepartements(moyennes.length, 'impôt sur le revenu')
+  exigerDepartements(moyennes.map((d) => d.x), 'impôt sur le revenu')
   const classement = extremes(moyennes, RANGS)
   const [haut, bas] = [classement[0]!, classement.at(-1)!]
   const total = (champ: 'foyers' | 'imposes') => impots.reduce((s, d) => s + d[champ], 0)
@@ -76,7 +76,7 @@ export function construireArgentPublic(dette: SerieBdm, depenses: Observation[],
       points: classement,
       source: { nom: "DGFiP, impôt sur le revenu par collectivité territoriale", url: 'https://www.data.gouv.fr/datasets/limpot-sur-le-revenu-par-collectivite-territoriale-ircom', licence: 'Licence Ouverte 2.0' },
       periode: { debut: String(anneeImpots), fin: String(anneeImpots) },
-      limite: "Impôt moyen par foyer fiscal, imposé ou non. Un foyer fiscal n'est pas un ménage : un couple ni marié ni pacsé en compte deux. Le prélèvement forfaitaire sur l'épargne n'est pas compris.",
+      limite: "Impôt moyen par foyer fiscal, imposé ou non. Un foyer fiscal n'est pas un ménage : un couple ni marié ni pacsé en compte deux.",
     },
   ]
 }

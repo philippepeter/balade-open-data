@@ -100,6 +100,7 @@ button, select, input { font: inherit; color: inherit; }
 .graphique { background: var(--surface); padding: 1.1rem 1.1rem 0.9rem; border-radius: 4px; min-width: 0; }
 .graphique .toile { min-height: 300px; position: relative; }
 .graphique svg { display: block; max-width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.graphique .mesure { margin-bottom: 0.7rem; font-size: 0.95rem; }
 .graphique .legende { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-bottom: 0.7rem; font-size: 0.95rem; }
 .graphique .legende li { display: flex; align-items: center; gap: 0.45rem; }
 .graphique .legende i { width: 0.85rem; height: 0.85rem; border-radius: 2px; background: var(--c); }

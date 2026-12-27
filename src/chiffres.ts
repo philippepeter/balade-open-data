@@ -53,7 +53,7 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
   prix: (q) => {
     const [mois, cent, hausse] = [dernier(q('prix-inflation')), q('prix-cent-euros'), q('prix-hausses')]
     return [
-      { valeur: nombre(mois.y, '%', 1), nom: 'de hausse des prix en un an', detail: lirePeriode(mois.x) },
+      { valeur: nombre(Math.abs(mois.y!), '%', 1), nom: `de ${mois.y! < 0 ? 'baisse' : 'hausse'} des prix en un an`, detail: lirePeriode(mois.x) },
       { valeur: nombre(premier(cent).y, '€'), nom: `pour acheter ce que 100 € achetaient en ${cent.periode.debut}`, detail: `en ${cent.periode.fin}` },
       { valeur: nombre(premier(hausse).y, '%', 1), nom: `de hausse pour la catégorie « ${premier(hausse).x.toLowerCase()} »`, detail: `de ${hausse.periode.debut} à ${hausse.periode.fin}` },
     ]
@@ -93,12 +93,13 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
     ]
   },
   commerce: (q) => {
-    const [solde, partenaires] = [q('commerce-solde'), q('commerce-partenaires')]
+    const solde = q('commerce-solde')
     const [ventes, achats] = [dernier(solde, 'Exportations'), dernier(solde, 'Importations')]
+    const ecart = ventes.y! - achats.y!
     return [
+      { valeur: nombre(Math.abs(ecart), 'Md€', 1), nom: ecart < 0 ? "de déficit : la France achète plus qu'elle ne vend" : "d'excédent : la France vend plus qu'elle n'achète", detail: `en ${ventes.x}` },
       { valeur: nombre(ventes.y, 'Md€', 1), nom: "de marchandises vendues à l'étranger", detail: `en ${ventes.x}` },
       { valeur: nombre(achats.y, 'Md€', 1), nom: "de marchandises achetées à l'étranger", detail: `en ${achats.x}` },
-      { valeur: nombre(premier(partenaires).y, 'Md€', 1), nom: `de ventes au premier partenaire : ${premier(partenaires).x}`, detail: `en ${partenaires.periode.fin}` },
     ]
   },
 }

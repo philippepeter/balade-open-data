@@ -14,15 +14,14 @@ test('les créations sont rapportées à la population de la même année', () =
   const { points, periode, graphique, retenir } = q('entreprises-creations')
   expect(periode).toEqual({ debut: '2025', fin: '2025' })
   expect(graphique.coupure).toBe(5)
+  expect(graphique.mesure).toBe('Créations pour 10 000 habitants')
   expect(points).toHaveLength(10)
   expect(points[0]).toEqual({ x: 'Paris', y: 580 })
   expect(points.at(-1)).toEqual({ x: 'Mayotte', y: 70 })
   expect(lisible(retenir)).toContain('169')
 })
-test('un département sans population est écarté, pas compté à zéro', () => {
-  const { points } = construireEntreprises(creations, population.filter((o) => o.dims.GEO !== 'DEP-976'), secteurs, faillites)[0]!
-  expect(points.map((p) => p.x)).not.toContain('Mayotte')
-  expect(points).toHaveLength(10)
+test('un département sans population fait échouer la collecte : le classement serait faux', () => {
+  expect(() => construireEntreprises(creations, population.filter((o) => o.dims.GEO !== 'DEP-976'), secteurs, faillites)).toThrow('Mayotte')
 })
 test('une population d’une autre année est refusée', () => {
   const vieille = population.map((o) => ({ ...o, dims: { ...o.dims, TIME_PERIOD: '2024' } }))

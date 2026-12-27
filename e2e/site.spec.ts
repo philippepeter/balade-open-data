@@ -74,6 +74,13 @@ test('chaque graphique a son tableau', async ({ page }) => {
   }
 })
 
+test('un taux annonce ce qu’il mesure, pas un nombre total', async ({ page }) => {
+  await page.goto('question/entreprises-creations/')
+  await expect(page.locator('.mesure')).toHaveText(/^Créations pour 10.000 habitants$/)
+  await expect(page.locator('[data-toile] svg')).toBeVisible()
+  await expect(page.locator('[data-toile] svg')).not.toContainText('créations')
+})
+
 test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
   await page.goto('./')
   const ouverts = page.locator('#themes')

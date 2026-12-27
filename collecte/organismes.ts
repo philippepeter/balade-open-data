@@ -57,8 +57,9 @@ export function parSecteur(observations: Observation[], attendus: string[]): { x
 }
 
 const DEPARTEMENTS: Record<string, string> = departements
-const DEPARTEMENTS_MIN = 95
 export const nomDepartement = (code: string): string | undefined => DEPARTEMENTS[code]
-export function exigerDepartements(nombre: number, quoi: string) {
-  if (nombre < DEPARTEMENTS_MIN) throw new Error(`${quoi} : ${nombre} départements au lieu de ${DEPARTEMENTS_MIN} au moins`)
+/** Un classement où il manque un département est faux : on garde alors la version précédente. */
+export function exigerDepartements(noms: string[], quoi: string, dispenses: string[] = []) {
+  const absents = Object.entries(DEPARTEMENTS).filter(([code, nom]) => !dispenses.includes(code) && !noms.includes(nom))
+  if (absents.length) throw new Error(`${quoi} : départements absents : ${absents.map(([, nom]) => nom).join(', ')}`)
 }

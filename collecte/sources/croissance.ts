@@ -8,14 +8,18 @@ import { arrondir, liste, minimum } from '../phrases.ts'
 const PIB = jeuInsee('DD_CNA_AGREGATS', 'comptes nationaux annuels')
 const BRANCHES = jeuInsee('DD_CNA_BRANCHES', 'comptes nationaux annuels par branche')
 
-export function construireCroissance(pib: Observation[], variations: Observation[], secteurs: Observation[]): Question[] {
+export function construireCroissance(constant: Observation[], courant: Observation[], variations: Observation[], secteurs: Observation[]): Question[] {
   const commun = { theme: 'croissance' as const }
 
-  const richesse = parPeriode(pib, 'PIB par habitant')
+  // L'Insee compte en euros d'une année ancienne : on garde ses évolutions, en euros de la dernière année.
+  const volumes = parPeriode(constant, 'PIB par habitant')
+  const fin = volumes.at(-1)!
+  const montant = parPeriode(courant, 'PIB par habitant courant').find((p) => p.x === fin.x)?.y
+  if (!montant) throw new Error(`PIB par habitant courant absent en ${fin.x}`)
+  const richesse = volumes.map((p) => ({ x: p.x, y: (p.y * montant) / fin.y }))
   const [premiere, avant, derniere] = [richesse[0]!, richesse.at(-2)!, richesse.at(-1)!]
-  const surUnAn = 100 * (derniere.y / avant.y - 1)
-  const base = pib.find((o) => o.dims.REF_YEAR_PRICE)?.dims.REF_YEAR_PRICE
-  if (!base) throw new Error('PIB par habitant : année des prix inconnue')
+  const surUnAn = arrondir(100 * (derniere.y / avant.y - 1), 1)
+  const tendance = surUnAn === 0 ? "Sur la dernière année, cette richesse n'a presque pas bougé" : `Sur la dernière année, cette richesse a ${surUnAn < 0 ? 'baissé' : 'augmenté'} de ${nombre(Math.abs(surUnAn), '%', 1)}`
 
   const annees = parPeriode(variations, 'croissance').map((p) => ({ x: p.x, y: arrondir(p.y, 1) }))
   const reculs = annees.filter((p) => p.y < 0)
@@ -34,12 +38,12 @@ export function construireCroissance(pib: Observation[], variations: Observation
       ...commun,
       id: 'croissance-richesse',
       titre: "La France s'enrichit-elle ?",
-      retenir: `En ${derniere.x}, la France a produit ${nombre(derniere.y, '€')} par habitant, ${nombre(derniere.y / premiere.y, undefined, 1)} fois plus qu'en ${premiere.x}, hausse des prix déduite. Sur la dernière année, c'est ${nombre(Math.abs(surUnAn), '%', 1)} de ${surUnAn < 0 ? 'moins' : 'plus'}.`,
+      retenir: `En ${derniere.x}, la France a produit ${nombre(derniere.y, '€')} par habitant, ${nombre(derniere.y / premiere.y, undefined, 1)} fois plus qu'en ${premiere.x}, hausse des prix déduite. ${tendance}.`,
       graphique: { type: 'courbe', unite: '€', axeX: 'Année' },
       points: richesse.map((p) => ({ x: p.x, y: arrondir(p.y) })),
       source: PIB,
       periode: { debut: premiere.x, fin: derniere.x },
-      limite: `Produit intérieur brut par habitant, en euros de ${base}. C'est une moyenne : elle ne dit pas comment cette richesse est partagée. Les trois dernières années peuvent encore être révisées.`,
+      limite: `Produit intérieur brut par habitant, hausse des prix déduite, en euros de ${derniere.x}. C'est une moyenne : elle ne dit pas comment cette richesse est partagée. Les trois dernières années peuvent encore être révisées.`,
     },
     {
       ...commun,
@@ -70,8 +74,9 @@ export const croissance: Collecteur = {
   nom: 'croissance',
   async collecter() {
     const pib = await melodi('DD_CNA_AGREGATS', { STO: '_PIB_HABITANT', PRICES: 'L', TRANSFORMATION: 'N' })
+    const courant = await melodi('DD_CNA_AGREGATS', { STO: '_PIB_HABITANT', PRICES: 'V', TRANSFORMATION: 'N' })
     const variations = await melodi('DD_CNA_AGREGATS', { STO: 'B1GQ', PRICES: 'L', TRANSFORMATION: 'GY' })
     const secteurs = await melodi('DD_CNA_BRANCHES', { STO: 'B1G', PRICES: 'V', TRANSFORMATION: 'N', COUNTERPART_AREA: 'W2', ACTIVITY: Object.keys(SECTEURS) })
-    return { questions: construireCroissance(pib, variations, secteurs) }
+    return { questions: construireCroissance(pib, courant, variations, secteurs) }
   },
 }

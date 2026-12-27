@@ -34,8 +34,12 @@ test('l’impôt est une moyenne par foyer, imposé ou non', () => {
   expect(points.at(-1)).toEqual({ x: 'Mayotte', y: 612 })
   expect(lisible(retenir)).toMatch(/\d+ % des foyers/)
 })
+test('aucune limite ne parle du prélèvement forfaitaire : la notice dit qu’il est compris', () => {
+  expect(q('argent-public-impot').limite).not.toContain('forfaitaire')
+})
 test('des départements manquants font échouer la collecte', () => {
   expect(() => construireArgentPublic(dette, depenses, impots.slice(0, 80), 2024)).toThrow('départements')
+  expect(() => construireArgentPublic(dette, depenses, impots.filter((d) => d.code !== '75'), 2024)).toThrow('Paris')
 })
 
 test('le fichier retenu est celui des revenus les plus récents', () => {

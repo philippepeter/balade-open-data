@@ -43,3 +43,11 @@ test('des années différentes entre les jeux sont refusées', () => {
   const vieux = produits.map((o) => ({ ...o, dims: { ...o.dims, time: '2024' } }))
   expect(() => construireCommerce(pays, vieux, solde)).toThrow('2025')
 })
+
+const sans = (o: typeof pays, garder: (d: Record<string, string>) => boolean) => o.map((x) => (garder(x.dims) ? x : { ...x, y: null }))
+test('un grand partenaire incomplet fait échouer la collecte', () => {
+  expect(() => construireCommerce(sans(pays, (d) => !(d.partner === 'DE' && d.flow === '1')), produits, solde)).toThrow('Allemagne')
+})
+test('un chapitre incomplet n’est jamais compté zéro', () => {
+  expect(() => construireCommerce(pays, sans(produits, (d) => !(d.product === '87' && d.flow === '1')), solde)).toThrow('87')
+})
