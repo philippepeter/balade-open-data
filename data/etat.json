@@ -85,7 +85,7 @@
     ]
   },
   "emploi": {
-    "collecteLe": "2026-12-27T12:00:36.841Z",
+    "collecteLe": "2026-12-27T12:07:00.840Z",
     "statut": "ok",
     "fichiers": [
       "questions/emploi-chomage.json",
@@ -95,7 +95,7 @@
     ]
   },
   "entreprises": {
-    "collecteLe": "2026-12-27T12:04:07.896Z",
+    "collecteLe": "2026-12-27T12:07:00.840Z",
     "statut": "ok",
     "fichiers": [
       "questions/entreprises-creations.json",
@@ -113,7 +113,7 @@
     ]
   },
   "argent-public": {
-    "collecteLe": "2026-12-27T12:04:19.162Z",
+    "collecteLe": "2026-12-27T12:05:52.271Z",
     "statut": "ok",
     "fichiers": [
       "questions/argent-public-dette.json",
@@ -122,7 +122,7 @@
     ]
   },
   "commerce": {
-    "collecteLe": "2026-12-27T12:04:19.162Z",
+    "collecteLe": "2026-12-27T12:05:52.271Z",
     "statut": "ok",
     "fichiers": [
       "questions/commerce-partenaires.json",

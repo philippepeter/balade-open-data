@@ -97,7 +97,7 @@ export function construireCommerce(partenaires: Observation[], produits: Observa
     {
       ...commun,
       id: 'commerce-produits',
-      titre: 'Que vend et qu’achète la France ?',
+      titre: "Que vend et qu'achète la France ?",
       retenir: `En ${annee}, le meilleur résultat vient de « ${fort.x.toLowerCase()} », avec un ${lireEcart(fort)}. Le moins bon vient de « ${faible.x.toLowerCase()} », avec un ${lireEcart(faible)}.`,
       graphique: { type: 'barres', unite: 'Md€', axeX: 'Famille de produits', decimales: 1 },
       points: enPoints([...familles, autres]),

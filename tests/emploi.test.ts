@@ -36,7 +36,7 @@ test('privé et public sont ramenés aux euros de la même année', () => {
   const c = (annee: string) => coefficients.find((o) => o.dims.TIME_PERIOD === annee)!.y!
   expect(periode).toEqual({ debut: '2024', fin: '2024' })
   expect(y('Secteur privé')).toBe(2755)
-  expect(y('Fonction publique d’État')).toBe(Math.round((3018 * c('2025')) / c('2024')))
+  expect(y('Public, État')).toBe(Math.round((3018 * c('2025')) / c('2024')))
   expect(limite).toContain('euros de 2025')
 })
 test('l’écart entre femmes et hommes est calculé aux deux bouts', () => {

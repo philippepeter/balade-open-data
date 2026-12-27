@@ -58,11 +58,11 @@ Inventaire du 27/12/2026 sur data.gouv.fr (78 320 jeux, 1 655 API) : les 200 jeu
 |  | Enseignement supérieur et recherche | Sur quoi portent les thèses ? Où étudie-t-on ? | theses.fr, Enseignement supérieur |
 | **L'économie** | Croissance et activité | La France s'enrichit-elle ? Quels secteurs portent l'activité ? | Insee |
 |  | Prix et pouvoir d'achat | Qu'est-ce qui a le plus augmenté ? Que valent 100 € d'il y a 20 ans ? | Insee (indices des prix) |
-|  | Emploi, chômage, salaires et formation | Comment évolue le chômage ? Combien gagne-t-on dans le privé et le public ? | Insee, France Travail, France compétences |
-|  | Entreprises | Où crée-t-on des entreprises ? Combien font faillite ? | Sirene, BODACC |
-|  | Épargne, crédit et monnaie | À quel taux emprunte-t-on pour un logement ? Combien les Français épargnent-ils ? | Banque de France (Webstat, compte gratuit), Insee |
-|  | Argent public (dette, impôts, marchés publics) | Comment a évolué la dette ? Où paie-t-on l'impôt sur le revenu ? | Insee, DGFiP, DECP |
-|  | Commerce extérieur | Avec qui commerce-t-on ? Que vend et qu'achète la France ? | Douanes, accès à vérifier |
+|  | Emploi, chômage, salaires et formation | Comment évolue le chômage ? Combien gagne-t-on dans le privé et le public ? | Insee ; France Travail et France compétences plus tard |
+|  | Entreprises | Où crée-t-on des entreprises ? Combien font faillite ? | Insee (totaux tirés de Sirene et du BODACC) |
+|  | Épargne, crédit et monnaie | À quel taux emprunte-t-on pour un logement ? Combien les Français épargnent-ils ? | BCE (taux transmis par la Banque de France, sans compte), Insee |
+|  | Argent public (dette, impôts, marchés publics) | Comment a évolué la dette ? Où paie-t-on l'impôt sur le revenu ? | Insee, Eurostat, DGFiP ; DECP plus tard |
+|  | Commerce extérieur | Avec qui commerce-t-on ? Que vend et qu'achète la France ? | Eurostat (Comext) : les fichiers des Douanes sur data.gouv.fr datent de juin 2024 |
 | **La planète** | Énergie | *Pilote, voir plus bas* | éCO2mix |
 |  | Climat et météo | *Pilote, voir plus bas* | Météo-France |
 |  | Eau et mer | L'eau du robinet est-elle conforme ? Combien de sauvetages en mer ? | Ministère de la Santé, CROSS |

@@ -2,7 +2,7 @@
 
 Un site pour se promener dans les données publiques : la France par thème, et environ 200 pays à comparer.
 
-- **Thèmes ouverts** : énergie, logement et immobilier, climat et météo. 26 autres sont prévus.
+- **Dix thèmes ouverts** : énergie, climat, logement, et toute l'économie (croissance, prix, emploi, entreprises, épargne, argent public, commerce extérieur). 19 autres sont prévus.
 - **Comparateur** : 19 indicateurs, jusqu'à 6 pays, en courbes, classement, carte ou globe 3D.
 - **Sans serveur ni clé d'API** : une collecte nocturne écrit des fichiers JSON, le site est statique.
 
@@ -28,7 +28,7 @@ npm run dev
 | `npm run verifier` | Types, tests et construction |
 | `npm run e2e` | Tests dans un navigateur (`npx playwright install chromium` la première fois) |
 
-Sources disponibles : `energie`, `immobilier`, `climat`, `pays`, `dette`, `electricite`.
+Sources disponibles : `energie`, `immobilier`, `climat`, `croissance`, `prix`, `emploi`, `entreprises`, `epargne`, `argent-public`, `commerce`, `pays`, `dette`, `electricite`.
 
 ## Publication
 
@@ -43,7 +43,10 @@ Une collecte est refusée si elle perd plus de 20 % de ses valeurs, si sa pério
 1. Écrire un collecteur dans `collecte/sources/`, avec ses tests sur un extrait réel, et l'inscrire dans `collecte/index.ts`.
 2. Ajouter l'identifiant à `ThemePret` (`src/modele.ts`) et à `PRETS` (`src/themes.ts`).
 3. Donner ses trois chiffres clés dans `src/chiffres.ts` et l'ordre de ses questions dans `src/donnees.ts`.
+4. Choisir sa question d'accueil dans `src/pages/index.astro`.
 
 ## Sources des données
+
+L'économie vient de l'Insee (API Melodi et BDM), d'Eurostat, de la BCE et de la DGFiP. L'Insee arrête parfois une série pour la remplacer : la collecte échoue alors en donnant son numéro, à changer dans le collecteur.
 
 Chaque source garde sa licence, affichée sous chaque graphique et sur la page « Sources ». Les données de dette du FMI ne sont pas réutilisables à des fins commerciales sans son accord.

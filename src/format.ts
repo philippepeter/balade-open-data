@@ -47,7 +47,7 @@ export function lireIntervalle(debut: string, fin: string): string {
   return debut.includes('-T') ? `du ${lirePeriode(debut)} au ${lirePeriode(fin)}` : `de ${lirePeriode(debut)} à ${lirePeriode(fin)}`
 }
 
-/** Espaces insécables devant la ponctuation haute et les unités, dans les guillemets ; « a-t-elle » d'un seul tenant. */
+/** Espaces insécables devant la ponctuation haute et les unités, dans les guillemets et les milliers ; « a-t-elle » d'un seul tenant. */
 export function typo(texte: string): string {
-  return texte.replace(/ ([?!:;»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/-t-/g, '-\u2060t-\u2060')
+  return texte.replace(/ ([?!:;»€%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/-(?=(t-)?(ils?|elles?|on)\b)/g, '-\u2060').replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0')
 }

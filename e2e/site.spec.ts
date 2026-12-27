@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test as base, type Page } from '@playwright/test'
 
 /** Toute erreur de console fait échouer le test. */
@@ -10,6 +11,13 @@ const test = base.extend<{ erreurs: string[] }>({
     expect(erreurs).toEqual([])
   }, { auto: true }],
 })
+
+/** Nombre de questions publiées par thème. */
+const PAR_THEME = new Map<string, number>()
+for (const f of readdirSync('data/questions')) {
+  const { theme } = JSON.parse(readFileSync(`data/questions/${f}`, 'utf8')) as { theme: string }
+  PAR_THEME.set(theme, (PAR_THEME.get(theme) ?? 0) + 1)
+}
 
 const sansDebordement = async (page: Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
@@ -57,24 +65,37 @@ test('la Moselle est non disponible, pas à zéro', async ({ page }) => {
 })
 
 test('chaque graphique a son tableau', async ({ page }) => {
-  for (const theme of ['energie', 'immobilier', 'climat']) {
+  expect(PAR_THEME.size).toBe(10)
+  for (const [theme, questions] of PAR_THEME) {
     await page.goto(`theme/${theme}/`)
-    await expect(page.locator('[data-graphique] svg')).toHaveCount(4)
-    await expect(page.locator('[data-graphique] table')).toHaveCount(4)
+    await expect(page.locator('[data-graphique] svg'), theme).toHaveCount(questions)
+    await expect(page.locator('[data-graphique] table'), theme).toHaveCount(questions)
     await sansDebordement(page)
   }
 })
 
-test('les noms des barres ne se chevauchent pas', async ({ page }) => {
-  for (const theme of ['croissance', 'prix']) {
+test('l’accueil range les thèmes ouverts par univers', async ({ page }) => {
+  await page.goto('./')
+  const ouverts = page.locator('#themes')
+  await expect(ouverts.getByRole('link')).toHaveCount(PAR_THEME.size)
+  await expect(ouverts.getByRole('heading', { level: 3 })).toHaveText(['Vivre et apprendre', "L'économie", 'La planète'])
+  await sansDebordement(page)
+  await ouverts.getByRole('link', { name: /Croissance/ }).click()
+  const suites = page.locator('main').getByRole('link', { name: /^(Entreprises|Commerce extérieur)$/ })
+  await expect(suites).toHaveCount(2)
+})
+
+test('les noms des barres ne se chevauchent pas et restent à gauche des barres', async ({ page }) => {
+  for (const theme of PAR_THEME.keys()) {
     await page.goto(`theme/${theme}/`)
     await expect(page.locator('[data-graphique] svg').first()).toBeVisible()
-    await expect(page.locator('.noms text').first()).toBeVisible()
     const chevauchements = await page.locator('[data-toile] svg').evaluateAll((svgs) => svgs.flatMap((svg) => {
       const noms = [...svg.querySelectorAll('.noms text')].map((t) => t.getBoundingClientRect()).sort((a, b) => a.top - b.top)
-      return noms.slice(1).filter((n, i) => n.top < noms[i]!.bottom - 3)
+      const barres = [...svg.querySelectorAll('[aria-label="bar"] :is(rect, path)')].map((b) => b.getBoundingClientRect())
+      const recouverts = noms.filter((n) => barres.some((b) => b.left < n.right && b.top < n.bottom && b.bottom > n.top))
+      return [...noms.slice(1).filter((n, i) => n.top < noms[i]!.bottom - 1), ...recouverts].map((n) => svg.closest('[data-graphique]')!.id + ' ' + Math.round(n.top))
     }))
-    expect(chevauchements, theme).toHaveLength(0)
+    expect(chevauchements, theme).toEqual([])
   }
 })
 

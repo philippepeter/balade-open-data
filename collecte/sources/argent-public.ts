@@ -11,7 +11,7 @@ const RANGS = 5
 const IRCOM = '536998cba3a729239d20505e'
 
 const DOMAINES: Record<string, string> = {
-  GF01: 'Administration et dette', GF02: 'Défense', GF03: 'Police, justice, pompiers', GF04: 'Aides à l’économie, transports', GF05: 'Environnement',
+  GF01: 'Administration et dette', GF02: 'Défense', GF03: 'Police, justice, pompiers', GF04: 'Économie et transports', GF05: 'Environnement',
   GF06: 'Logement et équipements', GF07: 'Santé', GF08: 'Loisirs, sport et culture', GF09: 'Enseignement', GF10: 'Protection sociale',
 }
 /** Précisions utiles dans une phrase. */

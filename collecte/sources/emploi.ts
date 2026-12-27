@@ -7,7 +7,7 @@ import { arrondir, extremes, maximum, pleins } from '../phrases.ts'
 
 const CHOMAGE = '011818543'
 const RANGS = 5
-const STATUTS: Record<string, string> = { 1: 'Fonction publique d’État', 2: 'Fonction publique territoriale', 3: 'Fonction publique hospitalière' }
+const STATUTS: Record<string, string> = { 1: 'Public, État', 2: 'Public, collectivités', 3: 'Public, hôpitaux' }
 
 const LOCALISES: Source = { nom: 'Insee, taux de chômage localisés', url: 'https://www.insee.fr/fr/statistiques/2012804', licence: 'Licence Ouverte 2.0' }
 const PRIVE = jeuInsee('DS_DERA_PRIVE_SERIES_LONGUES', 'salaires dans le secteur privé')
