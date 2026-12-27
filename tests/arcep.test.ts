@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { choisirEnquete, lireFeuilles, serieAnnuelle, serieTrimestrielle } from '../collecte/arcep.ts'
+import { choisirEnquete, serieAnnuelle, serieTrimestrielle } from '../collecte/arcep.ts'
+import { lireFeuilles } from '../collecte/classeurs.ts'
 import { extrait, feuille } from './outils/circuler.ts'
 
 test('seulement les feuilles demandées, et aucune en silence', () => {

@@ -1,18 +1,6 @@
-import * as tableur from '@e965/xlsx'
+import type { Tableau } from './classeurs.ts'
 import type { Mesure } from './lecteurs.ts'
 import { telecharger } from './moteur.ts'
-
-export type Tableau = unknown[][]
-
-/** Seules les feuilles demandées sont lues : certains classeurs de l'Arcep sont énormes. */
-export function lireFeuilles(classeur: Buffer, noms: string[]): Record<string, Tableau> {
-  const { Sheets } = tableur.read(classeur, { type: 'buffer', sheets: noms })
-  return Object.fromEntries(noms.map((nom) => {
-    const feuille = Sheets[nom]
-    if (!feuille) throw new Error(`Arcep : feuille « ${nom} » absente`)
-    return [nom, tableur.utils.sheet_to_json<unknown[]>(feuille, { header: 1, defval: null })]
-  }))
-}
 
 const mot = (v: unknown) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '')
 

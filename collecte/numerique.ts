@@ -1,6 +1,6 @@
 import { parse } from 'csv-parse/sync'
 import { lireNombre } from '../src/format.ts'
-import { lireFeuilles } from './arcep.ts'
+import { lireFeuilles } from './classeurs.ts'
 import { lignesCsv } from './datagouv.ts'
 import { lireLignes, texte } from './lecteurs.ts'
 

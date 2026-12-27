@@ -52,7 +52,7 @@
 | `justice-motifs` | Pourquoi est-on en prison ? | B, 10 motifs, % des condamnés écroués | même ministère, 1er janvier 2026. Violences 22,7, vols 15,9, stupéfiants 15,9, viols et agressions sexuelles 10,9, route 9,2 |
 | `justice-ages` | À quel âge va-t-on en prison ? | B, 7 tranches d'âge, pour 100 000 habitants | même ministère. 25-30 ans 449, 60 ans et plus 22 ; hommes 330, femmes 12 |
 | `justice-dehors` | Une peine se passe-t-elle toujours en prison ? | C, 2 séries (personnes écrouées, personnes suivies en milieu ouvert), depuis 1990 | même ministère. 2025 : 96 923 et 179 552 |
-| `justice-juges` | La France a-t-elle beaucoup de juges ? | B, 7 à 10 pays, juges pour 100 000 habitants | Eurostat `crim_just_job`, 2024. France 11,2, 23e sur 31 ; Croatie 43,3, Espagne 6,2 |
+| `justice-depenses` | Combien coûtent les tribunaux ? | B, 7 à 11 pays, euros par habitant | Eurostat `sdg_16_30`, 2024. France 121, 14e sur 30 ; Union européenne 131, Luxembourg 314 |
 | `justice-confiance` | Croit-on la justice indépendante ? | B, 7 à 10 pays, % de « plutôt bonne » ou « très bonne » | Eurostat `sdg_16_40`, 2025. Finlande 89, Union européenne 54, France 51, Pologne 24 |
 | `justice-infractions` | Combien d'infractions existe-t-il ? | B, 4 familles | Ministère de la Justice, Natinf, octobre 2026. 17 239 : délits 9 566, contraventions 6 750, crimes 887 |
 | `securite-delits` | Quels délits augmentent ? | C, 4 séries (violences physiques, violences sexuelles, escroqueries, cambriolages), milliers, depuis 2016 | Ministère de l'Intérieur (SSMSI). 2016 et 2025 : violences physiques 277 et 472, escroqueries 249 et 445, violences sexuelles 52 et 132, cambriolages 249 et 212 |
@@ -66,7 +66,7 @@
 
 **Comparateur, 2 indicateurs de plus** (domaine Société) : `homicides`, Banque mondiale `VC.IHR.PSRC.P5`, ONUDC, « pour 100 000 habitants » (France 1,34 en 2023, États-Unis 5,76) ; `defense`, `MS.MIL.XPND.GD.ZS`, SIPRI, « % du PIB » (France 2,03 en 2025). Le site passe de 19 à 21 indicateurs.
 
-**Écarté :** la délinquance commune par commune, dont beaucoup de cases sont masquées et où un seul fait change le taux d'un village. Les scores des candidats et des partis, pour rester neutre. L'annuaire des avocats : des données personnelles, et des colonnes qui changent d'un mois à l'autre. Les décomptes de votes au Parlement et de recours au 49.3 publiés par des particuliers : pas de source officielle à jour. La liste des affaires jugées : les fichiers ouverts des condamnations s'arrêtent à 2020.
+**Écarté :** le nombre de juges par pays : le fichier d'Eurostat n'en compte que 396 en Autriche, il est incomplet. la délinquance commune par commune, dont beaucoup de cases sont masquées et où un seul fait change le taux d'un village. Les scores des candidats et des partis, pour rester neutre. L'annuaire des avocats : des données personnelles, et des colonnes qui changent d'un mois à l'autre. Les décomptes de votes au Parlement et de recours au 49.3 publiés par des particuliers : pas de source officielle à jour. La liste des affaires jugées : les fichiers ouverts des condamnations s'arrêtent à 2020.
 
 **Reporté :** le nombre de lois et de codes (fichiers LEGI, sur un hébergement non ouvert aujourd'hui) ; les interventions des pompiers par département ; les policiers municipaux ; le registre des représentants d'intérêts ; l'enquête de victimation après 2021.
 
@@ -154,7 +154,7 @@ construireJustice(sources: SourcesJustice): Question[]
   - `justice-ages` : « De 25 à  moins de 30 ans » devient « 25 à 29 ans » ; la phrase compare hommes et femmes.
   - `justice-dehors` : les années sans l'un des deux chiffres s'arrêtent, sans zéro ; « milieu ouvert » est expliqué (sursis avec suivi, travail d'intérêt général, contrôle judiciaire…), d'après le schéma du ministère. Limite : une personne sous bracelet est écrouée sans être détenue.
   - `palmares` : les 3 premiers, les 3 derniers, puis la France, l'Allemagne, l'Espagne et l'Italie, sans doublon, triés du plus haut au plus bas ; « EU27_2020 » n'a pas de rang ; le Liechtenstein, 40 000 habitants, est écarté car un seul cas y change tout ; une année où la France manque n'est pas retenue.
-  - `justice-juges`, limite : « Les juges non professionnels, comme aux prud'hommes ou au tribunal de commerce, ne sont pas comptés, et chaque pays organise sa justice autrement. »
+  - `justice-depenses`, limite : sans la police ni les prisons ; salaires et prix différents d'un pays à l'autre.
   - `justice-confiance`, limite : sondage, ce que les gens pensent et non une mesure de l'indépendance.
   - `justice-infractions` : délits douaniers et fiscaux avec les délits, contraventions douanières avec les contraventions ; la somme égale le nombre de lignes. Limite : « Une ligne par cas prévu par les textes : un même acte peut en occuper plusieurs selon les circonstances. »
   - Chiffres clés : trois, chacun daté.

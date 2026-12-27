@@ -29,6 +29,7 @@ const ORDRE = [
   'numerique-fibre', 'numerique-fibre-departements', 'numerique-cuivre', 'numerique-mobile', 'numerique-trains', 'numerique-usages', 'numerique-sms', 'numerique-arnaques',
   'territoires-communes', 'territoires-permis', 'territoires-construction', 'territoires-secondaires', 'territoires-friches', 'territoires-travail', 'territoires-outre-mer',
   'elections-participation', 'elections-departements', 'elections-blancs', 'elections-listes', 'elections-une-voix', 'elections-femmes', 'elections-maires', 'elections-metiers', 'elections-partis',
+  'justice-prisons', 'justice-etablissements', 'justice-motifs', 'justice-ages', 'justice-dehors', 'justice-depenses', 'justice-confiance', 'justice-infractions',
 ]
 const ORDRE_INDICATEURS = [
   'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',

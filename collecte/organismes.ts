@@ -1,7 +1,8 @@
 import type { Source } from '../src/modele.ts'
+import { nomPays } from '../src/noms-pays.ts'
 import departements from './departements.json' with { type: 'json' }
 import { melodi, type Observation } from './lecteurs.ts'
-import { liste } from './phrases.ts'
+import { liste, maximum, minimum } from './phrases.ts'
 
 const LICENCE_INSEE = 'Licence Ouverte 2.0'
 
@@ -96,4 +97,49 @@ export function provisoires(observations: Observation[]): string[] {
   const annees = [...statuts.keys()].sort().reverse()
   const definitive = annees.findIndex((a) => !statuts.get(a)!.some((o) => o.dims.OBS_STATUS_FR === 'PROV'))
   return definitive < 0 ? annees : annees.slice(0, definitive)
+}
+
+/** Codes d'Eurostat qui ne suivent pas la norme. */
+const CODES_EUROSTAT: Record<string, string> = { EL: 'GR', UK: 'GB', XK: 'XKX' }
+const UNION = 'EU27_2020'
+/** Avec 40 000 habitants, un seul cas change tout. */
+const TROP_PETIT = 'LI'
+const VOISINS = ['FR', 'DE', 'ES', 'IT', UNION]
+const EXTREMES = 3
+
+export interface Palmares {
+  annee: string
+  /** Les premiers, les derniers, la France, ses grands voisins et l'Union européenne, du plus haut au plus bas. */
+  points: { x: string; y: number }[]
+  france: { x: string; y: number }
+  haut: { x: string; y: number }
+  bas: { x: string; y: number }
+  union: number | null
+  rang: number
+  pays: number
+  /** Le chiffre de la France peut encore changer. */
+  provisoire: boolean
+}
+
+/** La France parmi les pays d'Europe, la dernière année où elle a répondu. */
+export function palmares(observations: Observation[], quoi: string): Palmares {
+  const pleines = observations.flatMap(({ dims, y }) => (y === null ? [] : [{ geo: dims.geo!, annee: dims.time!, y, provisoire: dims.OBS_FLAG?.includes('p') ?? false }]))
+  const annee = pleines.filter((o) => o.geo === 'FR').map((o) => o.annee).sort().at(-1)
+  if (!annee) throw new Error(`${quoi} : la France est absente`)
+  const nommer = (geo: string) => (geo === UNION ? 'Union européenne' : (nomPays(CODES_EUROSTAT[geo] ?? geo) ?? geo))
+  const tous = pleines
+    .filter((o) => o.annee === annee && (o.geo === UNION || (o.geo.length === 2 && o.geo !== TROP_PETIT)))
+    .map((o) => ({ geo: o.geo, x: nommer(o.geo), y: o.y, provisoire: o.provisoire }))
+    .sort((a, b) => b.y - a.y)
+  if (new Set(tous.map((p) => p.geo)).size !== tous.length) throw new Error(`${quoi} : plusieurs valeurs pour un même pays`)
+  const classes = tous.filter((p) => p.geo !== UNION)
+  const gardes = new Set([...classes.slice(0, EXTREMES), ...classes.slice(-EXTREMES), ...tous.filter((p) => VOISINS.includes(p.geo))])
+  const point = ({ x, y }: { x: string; y: number }) => ({ x, y })
+  const france = classes.find((p) => p.geo === 'FR')!
+  return {
+    annee, points: tous.filter((p) => gardes.has(p)).map(point), france: point(france), haut: point(maximum(classes)), bas: point(minimum(classes)),
+    union: tous.find((p) => p.geo === UNION)?.y ?? null,
+    // À égalité, le même rang.
+    rang: classes.filter((p) => p.y > france.y).length + 1, pays: classes.length, provisoire: france.provisoire,
+  }
 }

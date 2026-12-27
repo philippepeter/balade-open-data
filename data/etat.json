@@ -486,5 +486,19 @@
       "questions/elections-metiers.json",
       "questions/elections-partis.json"
     ]
+  },
+  "justice": {
+    "collecteLe": "2026-12-27T18:32:50.315Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/justice-prisons.json",
+      "questions/justice-etablissements.json",
+      "questions/justice-motifs.json",
+      "questions/justice-ages.json",
+      "questions/justice-dehors.json",
+      "questions/justice-depenses.json",
+      "questions/justice-confiance.json",
+      "questions/justice-infractions.json"
+    ]
   }
 }

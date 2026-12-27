@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { lireFeuilles } from '../../collecte/arcep.ts'
+import { lireFeuilles } from '../../collecte/classeurs.ts'
 import { lireEcolab } from '../../collecte/datagouv.ts'
 import { lireBdm, lireEurostat, lireMelodi } from '../../collecte/lecteurs.ts'
 

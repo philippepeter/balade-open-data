@@ -217,6 +217,15 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(femmes.points.find((p) => p.x === 'Maires')!.y, '%', 1), nom: 'des maires sont des femmes', detail: `en ${lirePeriode(femmes.periode.fin)}` },
     ]
   },
+  justice: (q) => {
+    const [prisons, motifs, depenses] = [q('justice-prisons'), q('justice-motifs'), q('justice-depenses')]
+    const [detenus, places] = [dernier(prisons, 'Détenus'), dernier(prisons, 'Places')]
+    return [
+      { valeur: nombre((100 * detenus.y!) / places.y!), nom: 'détenus pour 100 places de prison', detail: `au 1er janvier ${detenus.x}` },
+      { valeur: nombre(premier(motifs).y, '%', 1), nom: `des condamnés : « ${premier(motifs).x.toLowerCase()} », premier motif`, detail: `au 1er janvier ${motifs.periode.fin}` },
+      { valeur: nombre(depenses.points.find((p) => p.x === 'France')!.y, '€'), nom: 'dépensés par habitant pour les tribunaux', detail: `en ${depenses.periode.fin}` },
+    ]
+  },
 }
 
 export function chiffresCles(theme: ThemePret, questions: Question[]): Chiffre[] {

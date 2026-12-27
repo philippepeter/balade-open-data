@@ -1,0 +1,101 @@
+date;infraction_principale;effectif;part_pct
+2017-01-01;vols;14422;24.4
+2017-01-01;autres atteintes biens;4631;7.8
+2017-01-01;homicide atteinte volontaire ayant entraine mort;4347;7.3
+2017-01-01;violence contre personnes;9152;15.5
+2017-01-01;autres atteintes personne;2634;4.5
+2017-01-01;atteinte legislation substances illicites;9551;16.1
+2017-01-01;viol agression sexuelle;6132;10.4
+2017-01-01;atteinte autorite etat;3319;5.6
+2017-01-01;circulation hors homicide blessures involontaires;4331;7.3
+2017-01-01;autres;624;1.1
+2018-01-01;vols;14047;23.3
+2018-01-01;autres atteintes biens;4675;7.7
+2018-01-01;homicide atteinte volontaire ayant entraine mort;4419;7.3
+2018-01-01;violence contre personnes;9589;15.9
+2018-01-01;autres atteintes personne;2851;4.7
+2018-01-01;atteinte legislation substances illicites;9866;16.3
+2018-01-01;viol agression sexuelle;6237;10.3
+2018-01-01;atteinte autorite etat;3650;6.0
+2018-01-01;circulation hors homicide blessures involontaires;4459;7.4
+2018-01-01;autres;587;1.0
+2019-01-01;vols;13166;22.0
+2019-01-01;autres atteintes biens;4542;7.6
+2019-01-01;homicide atteinte volontaire ayant entraine mort;4308;7.2
+2019-01-01;violence contre personnes;9883;16.5
+2019-01-01;autres atteintes personne;3006;5.0
+2019-01-01;atteinte legislation substances illicites;9815;16.4
+2019-01-01;viol agression sexuelle;6033;10.1
+2019-01-01;atteinte autorite etat;3684;6.1
+2019-01-01;circulation hors homicide blessures involontaires;4880;8.1
+2019-01-01;autres;606;1.0
+2020-01-01;vols;12842;20.8
+2020-01-01;autres atteintes biens;4405;7.1
+2020-01-01;homicide atteinte volontaire ayant entraine mort;4367;7.1
+2020-01-01;violence contre personnes;11108;18.0
+2020-01-01;autres atteintes personne;3187;5.2
+2020-01-01;atteinte legislation substances illicites;10020;16.2
+2020-01-01;viol agression sexuelle;6090;9.8
+2020-01-01;atteinte autorite etat;3830;6.2
+2020-01-01;circulation hors homicide blessures involontaires;5408;8.7
+2020-01-01;autres;615;1.0
+2021-01-01;vols;10834;19.8
+2021-01-01;autres atteintes biens;3755;6.9
+2021-01-01;homicide atteinte volontaire ayant entraine mort;4253;7.8
+2021-01-01;violence contre personnes;10818;19.8
+2021-01-01;autres atteintes personne;3041;5.6
+2021-01-01;atteinte legislation substances illicites;7878;14.4
+2021-01-01;viol agression sexuelle;5713;10.4
+2021-01-01;atteinte autorite etat;3265;6.0
+2021-01-01;circulation hors homicide blessures involontaires;4584;8.4
+2021-01-01;autres;601;1.1
+2022-01-01;vols;11449;18.5
+2022-01-01;autres atteintes biens;4073;6.6
+2022-01-01;homicide atteinte volontaire ayant entraine mort;4330;7.0
+2022-01-01;violence contre personnes;12998;21.0
+2022-01-01;autres atteintes personne;3697;6.0
+2022-01-01;atteinte legislation substances illicites;9643;15.6
+2022-01-01;viol agression sexuelle;6256;10.1
+2022-01-01;atteinte autorite etat;3614;5.8
+2022-01-01;circulation hors homicide blessures involontaires;5184;8.4
+2022-01-01;autres;726;1.2
+2023-01-01;vols;11341;17.5
+2023-01-01;autres atteintes biens;4190;6.5
+2023-01-01;homicide atteinte volontaire ayant entraine mort;4402;6.8
+2023-01-01;violence contre personnes;13959;21.5
+2023-01-01;autres atteintes personne;3941;6.1
+2023-01-01;atteinte legislation substances illicites;10210;15.7
+2023-01-01;viol agression sexuelle;6646;10.3
+2023-01-01;atteinte autorite etat;3650;5.6
+2023-01-01;circulation hors homicide blessures involontaires;5730;8.8
+2023-01-01;autres;770;1.2
+2024-01-01;vols;11385;16.6
+2024-01-01;autres atteintes biens;4183;6.1
+2024-01-01;homicide atteinte volontaire ayant entraine mort;4473;6.5
+2024-01-01;violence contre personnes;15465;22.6
+2024-01-01;autres atteintes personne;4347;6.3
+2024-01-01;atteinte legislation substances illicites;10539;15.4
+2024-01-01;viol agression sexuelle;7203;10.5
+2024-01-01;atteinte autorite etat;3957;5.8
+2024-01-01;circulation hors homicide blessures involontaires;6200;9.0
+2024-01-01;autres;816;1.2
+2025-01-01;vols;12005;16.5
+2025-01-01;autres atteintes biens;4264;5.9
+2025-01-01;homicide atteinte volontaire ayant entraine mort;4572;6.3
+2025-01-01;violence contre personnes;16301;22.4
+2025-01-01;autres atteintes personne;4590;6.3
+2025-01-01;atteinte legislation substances illicites;11343;15.6
+2025-01-01;viol agression sexuelle;7750;10.7
+2025-01-01;atteinte autorite etat;4293;5.9
+2025-01-01;circulation hors homicide blessures involontaires;6745;9.3
+2025-01-01;autres;815;1.1
+2026-01-01;vols;12339;15.9
+2026-01-01;autres atteintes biens;4550;5.9
+2026-01-01;homicide atteinte volontaire ayant entraine mort;4626;6.0
+2026-01-01;violence contre personnes;17610;22.7
+2026-01-01;autres atteintes personne;4744;6.1
+2026-01-01;atteinte legislation substances illicites;12347;15.9
+2026-01-01;viol agression sexuelle;8451;10.9
+2026-01-01;atteinte autorite etat;4864;6.3
+2026-01-01;circulation hors homicide blessures involontaires;7136;9.2
+2026-01-01;autres;995;1.3
