@@ -20,7 +20,7 @@ export function reperesTemps(xs: string[], largeur: number): string[] {
 }
 
 /** Axes dont les noms sont trop longs pour tenir sous des colonnes. */
-const HORIZONTALES = new Set(['Filière', 'Département', 'Ville', 'Type de logement', 'Secteur', 'Catégorie', 'Statut', 'Domaine', 'Pays', 'Famille de produits', 'Décennie', 'Cause', 'Famille de médicaments', 'Privation', 'Lieu', 'Milieu', 'Discipline'])
+const HORIZONTALES = new Set(['Filière', 'Département', 'Ville', 'Type de logement', 'Secteur', 'Catégorie', 'Statut', 'Domaine', 'Pays', 'Famille de produits', 'Décennie', 'Cause', 'Famille de médicaments', 'Privation', 'Lieu', 'Milieu', 'Discipline', 'Usage', 'Embarcation', 'Occupation', 'Espèce', 'Catastrophe', 'Culture', 'Aliment'])
 export const estHorizontal = (g: Question['graphique']) => g.type === 'barres' && HORIZONTALES.has(g.axeX)
 
 export const seriesDe = (points: Point[]) => [...new Set(points.map((p) => p.serie).filter((s) => s !== undefined))]

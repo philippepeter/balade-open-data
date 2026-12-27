@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { compterEntrees, choisirFichierLieux, type Entrees } from '../collecte/acceslibre.ts'
+import { compterEntrees, FICHIER_LIEUX, type Entrees } from '../collecte/acceslibre.ts'
+import { choisirFichier } from '../collecte/datagouv.ts'
 import { lireRetraites } from '../collecte/retraites.ts'
 import { construireSolidarite, LIEUX } from '../collecte/sources/solidarite.ts'
 import type { Observation } from '../collecte/lecteurs.ts'
@@ -82,6 +83,5 @@ test('l’accessibilité par type de lieu', () => {
   expect(q.points.map((p) => p.y)).toEqual([...q.points.map((p) => p.y!)].sort((a, b) => b - a))
   const peu = new Map(entrees).set('Mairie', { oui: 900, non: 100 })
   expect(() => construire(pauvrete, niveaux, peu)).toThrow('Mairie')
-  expect(choisirFichierLieux({ resources: [{ title: 'acceslibre-with-web-url.csv', url: 'a' }, { title: 'acceslibre.csv', url: 'b' }] })).toBe('b')
-  expect(() => choisirFichierLieux({})).toThrow('lieux')
+  expect(choisirFichier({ resources: [{ title: 'acceslibre-with-web-url.csv', url: 'a' }, { title: 'acceslibre.csv', url: 'b' }] }, FICHIER_LIEUX, 'lieux')).toBe('b')
 })

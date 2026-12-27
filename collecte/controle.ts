@@ -17,6 +17,8 @@ const BORNES: Record<string, [min: number, max: number]> = {
   ans: [10, 110],
   '€': [0, 1_000_000],
   'Md€': [0, 5000],
+  'µg/m³': [0, 200],
+  kg: [0, 1000],
 }
 
 /** Un pourcentage n'est pas toujours une part : ceux-ci peuvent être négatifs ou dépasser 100. */
@@ -27,6 +29,7 @@ const BORNES_QUESTION: Record<string, [min: number, max: number]> = {
   'epargne-livrets': [-5, 30],
   'argent-public-dette': [0, 250],
   'population-departements': [-10, 10],
+  'nature-oiseaux': [0, 400],
 }
 
 const mesures = (q: Question) => q.points.filter((p) => p.y !== null).length
