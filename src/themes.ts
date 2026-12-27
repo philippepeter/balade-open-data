@@ -22,7 +22,7 @@ export const UNIVERS: Univers[] = [
   { id: 'sortir', nom: 'Sortir et découvrir' },
 ]
 
-const PRETS = new Set<string>(['energie', 'immobilier', 'climat', 'croissance', 'prix', 'emploi', 'entreprises', 'epargne', 'argent-public', 'commerce', 'population', 'sante', 'solidarite', 'education', 'superieur', 'eau', 'nature', 'risques', 'agriculture', 'transports', 'numerique', 'territoires', 'elections', 'justice', 'securite', 'culture', 'sport', 'tourisme'] satisfies ThemePret[])
+const PRETS = new Set<string>(['energie', 'immobilier', 'climat', 'croissance', 'prix', 'emploi', 'entreprises', 'epargne', 'argent-public', 'commerce', 'population', 'sante', 'solidarite', 'education', 'superieur', 'eau', 'nature', 'risques', 'agriculture', 'transports', 'numerique', 'territoires', 'elections', 'justice', 'securite', 'culture', 'sport', 'tourisme', 'monde'] satisfies ThemePret[])
 
 const liste: [univers: string, id: string, nom: string, voirAussi: string[]][] = [
   ['vivre', 'population', 'Population et prénoms', ['sante', 'monde']],

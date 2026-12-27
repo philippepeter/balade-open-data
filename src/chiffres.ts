@@ -250,6 +250,14 @@ const CHIFFRES: Record<ThemePret, (q: Trouver) => Chiffre[]> = {
       { valeur: nombre(europe.points.find((p) => p.x === 'France')!.y, '%'), nom: "des habitants font au moins 150 minutes d'activité physique par semaine", detail: `en ${europe.periode.fin}` },
     ]
   },
+  monde: (q) => {
+    const [arrivees, expatries, aide] = [dernier(q('monde-arrivees'), 'Arrivées'), q('monde-expatries'), dernier(q('monde-aide'), 'France')]
+    return [
+      { valeur: nombre(1000 * Math.round(arrivees.y!)), nom: "personnes venues s'installer en France, Français de retour compris", detail: `en ${arrivees.x}, environ` },
+      { valeur: nombre(premier(expatries).y), nom: `Français inscrits dans le premier pays d'accueil : ${premier(expatries).x}`, detail: `en ${expatries.periode.fin}` },
+      { valeur: nombre(aide.y, '%', 2), nom: "de la richesse nationale va à l'aide au développement", detail: `en ${aide.x}` },
+    ]
+  },
   tourisme: (q) => {
     const [visites, vacances, destinations] = [dernier(q('tourisme-nuits'), "Venus de l'étranger"), dernier(q('tourisme-vacances'), 'Tous les ménages, France'), q('tourisme-destinations')]
     return [

@@ -35,10 +35,11 @@ const ORDRE = [
   'culture-sorties', 'culture-musees', 'culture-visites', 'culture-monuments', 'culture-siecles', 'culture-proprietaires', 'culture-livres', 'culture-journaux', 'culture-festivals',
   'sport-licences', 'sport-femmes', 'sport-ages', 'sport-equipements', 'sport-piscines', 'sport-europe', 'sport-associations', 'sport-projets',
   'tourisme-europe', 'tourisme-nuits', 'tourisme-saison', 'tourisme-logement', 'tourisme-destinations', 'tourisme-campings', 'tourisme-vacances', 'tourisme-autour',
+  'monde-poids', 'monde-expatries', 'monde-arrivees', 'monde-origines', 'monde-departements', 'monde-raisons', 'monde-asile', 'monde-nationalite', 'monde-aide',
 ]
 const ORDRE_INDICATEURS = [
-  'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette',
-  'population', 'plus-65-ans', 'fecondite', 'esperance-vie', 'sante',
+  'pib-habitant', 'croissance', 'inflation', 'chomage', 'dette', 'transferts',
+  'population', 'plus-65-ans', 'immigres', 'fecondite', 'esperance-vie', 'sante',
   'inegalites', 'education', 'femmes-parlement', 'recherche', 'homicides', 'defense',
   'co2-habitant', 'renouvelables', 'forets', 'co2-electricite', 'internet',
 ]

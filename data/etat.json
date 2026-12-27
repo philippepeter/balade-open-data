@@ -30,15 +30,17 @@
     ]
   },
   "pays": {
-    "collecteLe": "2026-12-27T18:41:50.393Z",
+    "collecteLe": "2026-12-27T21:10:39.563Z",
     "statut": "ok",
     "fichiers": [
       "pays/pib-habitant.json",
       "pays/croissance.json",
       "pays/inflation.json",
       "pays/chomage.json",
+      "pays/transferts.json",
       "pays/population.json",
       "pays/plus-65-ans.json",
+      "pays/immigres.json",
       "pays/fecondite.json",
       "pays/esperance-vie.json",
       "pays/sante.json",
@@ -659,6 +661,21 @@
       "questions/tourisme-campings.json",
       "questions/tourisme-vacances.json",
       "questions/tourisme-autour.json"
+    ]
+  },
+  "monde": {
+    "collecteLe": "2026-12-27T21:10:39.563Z",
+    "statut": "ok",
+    "fichiers": [
+      "questions/monde-origines.json",
+      "questions/monde-departements.json",
+      "questions/monde-arrivees.json",
+      "questions/monde-raisons.json",
+      "questions/monde-asile.json",
+      "questions/monde-nationalite.json",
+      "questions/monde-expatries.json",
+      "questions/monde-poids.json",
+      "questions/monde-aide.json"
     ]
   }
 }

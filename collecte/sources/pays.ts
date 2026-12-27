@@ -37,6 +37,7 @@ const CATALOGUE: (Fiche & { origine: Origine })[] = [
     ['croissance', 'NY.GDP.MKTP.KD.ZG', 'comptes nationaux', 'Croissance économique', '%', "Variation du PIB sur un an, corrigée de l'inflation."],
     ['inflation', 'FP.CPI.TOTL.ZG', 'FMI', 'Inflation', '%', 'Hausse des prix à la consommation sur un an.'],
     ['chomage', 'SL.UEM.TOTL.ZS', 'OIT', 'Chômage', '%', "Part de la population active sans emploi et qui en cherche un, estimée par l'OIT."],
+    ['transferts', 'BX.TRF.PWKR.DT.GD.ZS', 'balances des paiements et estimations', "Argent reçu de l'étranger", '% du PIB', "Argent envoyé par des proches installés dans un autre pays et salaires des travailleurs frontaliers ou saisonniers, rapportés à la richesse du pays qui les reçoit."],
   ]),
   {
     id: 'dette',
@@ -50,6 +51,7 @@ const CATALOGUE: (Fiche & { origine: Origine })[] = [
   ...bm('Population et santé', [
     ['population', 'SP.POP.TOTL', 'Nations unies', 'Population', 'habitants', "Nombre d'habitants au milieu de l'année."],
     ['plus-65-ans', 'SP.POP.65UP.TO.ZS', 'Nations unies', 'Part des 65 ans et plus', '%', 'Part de la population âgée de 65 ans ou plus.'],
+    ['immigres', 'SM.POP.TOTL.ZS', 'Nations unies', 'Habitants nés dans un autre pays', '% de la population', "Part des habitants nés dans un autre pays que celui où ils vivent. Quelques pays comptent plutôt les personnes de nationalité étrangère. Estimations."],
     ['fecondite', 'SP.DYN.TFRT.IN', 'Nations unies', 'Fécondité', 'enfants par femme', "Nombre d'enfants qu'aurait une femme au cours de sa vie si les taux de l'année se maintenaient."],
     ['esperance-vie', 'SP.DYN.LE00.IN', 'Nations unies', 'Espérance de vie', 'ans', "Durée de vie moyenne d'un nouveau-né si la mortalité de l'année se maintenait."],
     ['sante', 'SH.XPD.CHEX.GD.ZS', 'OMS', 'Dépenses de santé', '% du PIB', 'Dépenses de santé publiques et privées, rapportées à la richesse produite.'],

@@ -35,8 +35,8 @@ test('Our World in Data : seuls les pays restent, Kosovo compris', () => {
   expect(v.FRA!.at(-1)).toEqual([2025, 41.44])
 })
 
-test('21 indicateurs distincts et documentés', () => {
-  expect(new Set(INDICATEURS.map((i) => i.id)).size).toBe(21)
+test('23 indicateurs distincts et documentés', () => {
+  expect(new Set(INDICATEURS.map((i) => i.id)).size).toBe(23)
   for (const i of INDICATEURS) {
     expect(i.definition.length).toBeGreaterThan(20)
     expect(i.source.licence).toBeTruthy()
