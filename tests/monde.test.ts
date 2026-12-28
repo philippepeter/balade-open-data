@@ -112,3 +112,9 @@ test('une année publiée d’un seul côté attend l’autre', () => {
   expect(q('arrivees', liste).limite).toMatch(/2022 et 2023 provisoires/)
   expect(lisible(q('aide', liste).retenir)).toMatch(/en 2023/)
 })
+
+test('les mesures provisoires de la France dans l’Union sont nommées', () => {
+  expect(q('poids').limite).toMatch(/Chiffres? provisoires? : .*richesse produite/)
+  const definitif = sources.poids.richesse.map(({ dims: { OBS_FLAG: _, ...dims }, y }) => ({ dims, y }))
+  expect(q('poids', construireMonde({ ...sources, poids: { ...sources.poids, richesse: definitif } })).limite).not.toMatch(/provisoires? : .*richesse/)
+})

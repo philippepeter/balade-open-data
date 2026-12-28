@@ -19,6 +19,9 @@ describe.each(Object.entries(THEMES))('thème %s', (_, c) => {
   test.each([['encre', 'plan'], ['encre', 'surface'], ['encre-2', 'plan'], ['encre-2', 'surface'], ['accent', 'plan'], ['lien', 'plan'], ['lien', 'surface']])('%s se lit sur %s', (texte, fond) => {
     expect(contraste(c.get(texte)!, c.get(fond)!)).toBeGreaterThanOrEqual(4.5)
   })
+  test.each(['serie-1', 'serie-2', 'serie-3', 'serie-4', 'serie-5', 'serie-6'])('%s se voit sur un graphique', (serie) => {
+    expect(contraste(c.get(serie)!, c.get('surface')!)).toBeGreaterThanOrEqual(3)
+  })
   test('le relief se détache du fond', () => {
     expect(contraste(c.get('relief')!, c.get('plan')!)).toBeGreaterThanOrEqual(2)
   })

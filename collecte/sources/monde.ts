@@ -75,11 +75,12 @@ function jusquaLaMemeAnnee(a: Annuel, b: Annuel): [Annuel, Annuel] {
 }
 
 /** La part de la France dans l'Union, la dernière année où les deux sont connues. */
-function partFrance(observations: Observation[], quoi: string): { annee: string; y: number } {
+function partFrance(observations: Observation[], quoi: string): { annee: string; y: number; provisoire: boolean } {
   const [france, union] = ['FR', UNION].map((geo) => new Map(parPeriode(choisir(observations, { geo }), `${quoi} (${geo})`).map((p) => [p.x, p.y])))
   const annee = [...france!.keys()].filter((a) => union!.has(a)).at(-1)
   if (!annee) throw new Error(`${quoi} : aucune année commune`)
-  return { annee, y: (100 * france!.get(annee)!) / union!.get(annee)! }
+  const provisoire = observations.some(({ dims }) => ['FR', UNION].includes(dims.geo!) && dims.time === annee && dims.OBS_FLAG?.includes('p'))
+  return { annee, y: (100 * france!.get(annee)!) / union!.get(annee)!, provisoire }
 }
 
 export function construireMonde({ immigres, habitants, arrivees, departs, titres, asile, population, nationalite, registre, aide, poids }: SourcesMonde): Question[] {
@@ -140,7 +141,7 @@ export function construireMonde({ immigres, habitants, arrivees, departs, titres
 
   const inscrits = registre.pays.slice(0, AFFICHES)
 
-  const parts: { x: string; annee: string; y: number }[] = [
+  const parts: { x: string; annee: string; y: number; provisoire: boolean }[] = [
     { x: 'Habitants', ...partFrance(population, 'population') },
     { x: 'Superficie', ...partFrance(poids.superficie, 'superficie') },
     { x: 'Richesse produite', ...partFrance(poids.richesse, 'richesse') },
@@ -151,6 +152,7 @@ export function construireMonde({ immigres, habitants, arrivees, departs, titres
   const autres = parts.filter((p) => p !== habitantsUnion)
   const direPart = (p: { x: string; y: number }) => `${nombre(p.y, '%')} (${p.x.toLowerCase()})`
   const annees = parts.map((p) => p.annee).sort()
+  const instables = parts.filter((p) => p.provisoire).map((p) => p.x.toLowerCase())
 
   const aideDe = (geo: string) => parPeriode(choisir(aide, { geo }), `aide (${geo})`)
   const aides = jusquaLaMemeAnnee(aideDe('FR'), aideDe(UNION)).map((points, i) => points.map((p) => ({ ...p, serie: ['France', 'Union européenne'][i]! })))
@@ -250,7 +252,7 @@ export function construireMonde({ immigres, habitants, arrivees, departs, titres
       points: parts.map((p) => ({ x: p.x, y: arrondir(p.y, 1) })),
       source: { ...jeuEurostat('demo_pjan', 'population, superficie, PIB, électricité et nuits de tourisme'), url: 'https://ec.europa.eu/eurostat/databrowser/explore/all/all_themes?lang=fr' },
       periode: { debut: annees[0]!, fin: annees.at(-1)! },
-      limite: `Union à 27 pays, sans le Royaume-Uni. Dernière année connue pour chaque mesure : ${parts.map((p) => `${p.x.toLowerCase()} ${p.annee}`).join(', ')}. La superficie comprend l'outre-mer.`,
+      limite: `Union à 27 pays, sans le Royaume-Uni. Dernière année connue pour chaque mesure : ${parts.map((p) => `${p.x.toLowerCase()} ${p.annee}`).join(', ')}. La superficie comprend l'outre-mer.${instables.length ? ` Chiffres provisoires : ${instables.join(', ')}.` : ''}`,
     },
     {
       ...commun,

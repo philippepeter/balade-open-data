@@ -4,7 +4,7 @@ import type { Prenoms } from '../../src/prenoms.ts'
 import { melodi, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
 import { direProvisoire, exigerDepartements, jeuInsee, nomDepartement, parPeriode, POPULATION, provisoires } from '../organismes.ts'
-import { extremes, liste, maximum, minimum, pleins } from '../phrases.ts'
+import { compte, extremes, liste, maximum, minimum, pleins } from '../phrases.ts'
 import { telechargerPrenoms } from '../prenoms.ts'
 
 const COUPURE = 5
@@ -60,7 +60,7 @@ export function construirePopulation(prenoms: Prenoms, naissances: Observation[]
   const bilan = [['augmenté', 1], ['baissé', -1], ['stagné', 0]]
     .map(([verbe, signe]) => ({ verbe, n: departements.filter((d) => Math.sign(d.y) === signe).length }))
     .filter(({ n }) => n > 0)
-    .map(({ verbe, n }, i) => `${verbe} dans ${n}${i === 0 ? ' départements' : ''}`)
+    .map(({ verbe, n }, i) => `${verbe} dans ${i === 0 ? compte(n, 'département') : n}`)
 
   const ages = parPeriode(meres, 'âge des mères')
   const [premier, dernier, jeune] = [ages[0]!, ages.at(-1)!, minimum(ages)]

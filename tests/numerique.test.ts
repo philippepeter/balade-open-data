@@ -125,3 +125,14 @@ test('les alertes, par années pleines', () => {
   const debut = sources.alertes.map((a) => ({ ...a, mois: a.mois.replace('2022-', '2026-') })).filter((a) => a.mois !== '2026-12')
   expect(new Set(question('numerique-arnaques', { alertes: debut }).points.map((p) => p.x))).toEqual(new Set(['2023', '2024', '2025']))
 })
+
+test('la fin de la vente du cuivre vient avant sa fermeture', () => {
+  expect(lisible(question('numerique-cuivre').retenir)).toContain("Il n'est déjà plus vendu dans des communes qui en réunissent 45,6 %.")
+})
+test('un seul département en retard', () => {
+  const feuille = sources.fibre['Départements']!
+  const entete = feuille.find((l) => l[0] === 'Code département')!
+  const [dernier, total] = [entete.indexOf('T3 2026'), entete.findIndex((v) => typeof v === 'string' && v.startsWith('Meilleure estimation des locaux'))]
+  const presque = feuille.map((l) => (typeof l[total] === 'number' && l[0] !== '976' ? l.with(dernier, l[total]!) : l))
+  expect(lisible(question('numerique-fibre-departements', { fibre: { ...sources.fibre, Départements: presque } }).retenir)).toContain('dans 1 département sur 101')
+})

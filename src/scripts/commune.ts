@@ -1,4 +1,4 @@
-import { chercher, proposer, raconter, typesDe, type Communes } from '../communes.ts'
+import { chercher, estArrondissement, proposer, raconter, typesDe, type Communes } from '../communes.ts'
 import { raconterElections, type CommunesElections } from '../elections.ts'
 import { raconterFibre, type CommunesFibre } from '../fibre.ts'
 import type { Question } from '../modele.ts'
@@ -99,9 +99,9 @@ function preparer(zone: HTMLElement) {
 
   const adresse = (code: string | null) => history.replaceState(null, '', code ? `#commune=${code}` : location.pathname + location.search)
 
-  const montrerCommune = (liste: Liste, code: string) => {
+  const montrerCommune = (liste: Liste, code: string, precision = '') => {
     const reponse = repondre(liste, code)
-    montrer(reponse.texte, reponse, liste.departement)
+    montrer(precision + reponse.texte, reponse, liste.departement)
   }
 
   const lister = (communes: Liste) =>
@@ -131,7 +131,7 @@ function preparer(zone: HTMLElement) {
     const code = chercher(communes, saisie)
     if (code) {
       adresse(code)
-      return montrerCommune(communes, code)
+      return montrerCommune(communes, code, estArrondissement(saisie) ? 'Ces chiffres portent sur la ville entière. ' : '')
     }
     const proches = proposer(communes, saisie)
     montrer(`Aucune commune « ${saisie} » dans ce département.${proches.length ? ` Noms proches : ${proches.join(', ')}.` : ' Une commune qui a fusionné porte son nouveau nom.'}`)

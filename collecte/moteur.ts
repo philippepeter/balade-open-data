@@ -123,26 +123,48 @@ function attenteDebit(reponse: Response): number {
   return secondes > 0 ? Math.min(1000 * secondes, ATTENTE_MAX) : ATTENTE_DEBIT
 }
 
+/** Échecs de suite par serveur : une fois en panne, il n'a plus qu'un essai court, pour laisser du temps aux autres sources. */
+const echecs = new Map<string, number>()
+const DELAI_PANNE = 20_000
+/** Au-delà, un fichier est lu au fil de l'eau au lieu d'être gardé entier. */
+const TAILLE_MAX = 50_000_000
+
+/** Gardée entière, une réponse coupée en route peut être redemandée. */
+async function garder(reponse: Response, gros: boolean): Promise<Response> {
+  const taille = Number(reponse.headers.get('content-length') ?? NaN)
+  if (gros ? !(taille <= TAILLE_MAX) : taille > TAILLE_MAX) return reponse
+  return new Response(await reponse.arrayBuffer(), { status: reponse.status, headers: reponse.headers })
+}
+
 /** Le délai couvre aussi la lecture du corps : les gros fichiers en demandent un plus long. */
 export async function telecharger(url: string, options: Options & { delai?: number } = {}): Promise<Response> {
-  const { fetch: appeler = fetch, pause = 2000, delai = DELAI, attendre = (ms) => new Promise((r) => setTimeout(r, ms)) } = options
+  const { fetch: appeler = fetch, pause = 2000, attendre = (ms) => new Promise((r) => setTimeout(r, ms)) } = options
+  const { host } = new URL(url)
+  const enPanne = (echecs.get(host) ?? 0) >= ESSAIS
+  const delai = enPanne ? DELAI_PANNE : (options.delai ?? DELAI)
   let derniere: unknown
   let attente = 0
-  for (let essai = 1; essai <= ESSAIS; essai++) {
+  for (let essai = 1; essai <= (enPanne ? 1 : ESSAIS); essai++) {
     if (essai > 1) await attendre(attente || pause * (essai - 1))
     attente = 0
     let reponse: Response
     try {
       reponse = await appeler(url, { signal: AbortSignal.timeout(delai), headers: { 'user-agent': 'balade-open-data/1.0' } })
+      if (reponse.ok) {
+        const gardee = await garder(reponse, options.delai !== undefined)
+        echecs.delete(host)
+        return gardee
+      }
     } catch (e) {
       derniere = e
+      echecs.set(host, (echecs.get(host) ?? 0) + 1)
       continue
     }
-    if (reponse.ok) return reponse
     const motif = (await reponse.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200)
     derniere = new Error(`${reponse.status} pour ${url}${motif && ` : ${motif}`}`)
     if (reponse.status === 429) attente = attenteDebit(reponse)
     else if (reponse.status < 500) break
+    else echecs.set(host, (echecs.get(host) ?? 0) + 1)
   }
   throw derniere
 }

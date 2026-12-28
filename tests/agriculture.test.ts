@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { lireAdeme } from '../collecte/ademe.ts'
 import { construireAgriculture } from '../collecte/sources/agriculture.ts'
 import { lisible, verifier } from './outils/economie.ts'
-import { ecolab, europe, extrait, json } from './outils/planete.ts'
+import { ecolab, europe, json } from './outils/planete.ts'
 
 const bio = ecolab('bio.csv', ['numerateur', 'denominateur', 'valeur'])
 const [cultures, vaches, pesticides] = [europe('cultures.json'), europe('vaches.json'), europe('pesticides.json')]

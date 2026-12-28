@@ -6,7 +6,7 @@ import { COLONNES_EQUIPEMENTS, compterEquipements, regrouperSorties, type Equipe
 import { eurostat, melodi, type Observation } from '../lecteurs.ts'
 import { telechargerMonuments } from '../monuments.ts'
 import { telecharger, type Collecteur } from '../moteur.ts'
-import { choisir, derniereAnnee, exigerDepartements, jeuEurostat, jeuInsee, nomDepartement, nommerGeo, palmares, parPeriode } from '../organismes.ts'
+import { direProvisoire, choisir, derniereAnnee, exigerDepartements, jeuEurostat, jeuInsee, nomDepartement, nommerGeo, palmares, parPeriode } from '../organismes.ts'
 import { arrondir, direEcart, extremes, maximum, minimum, MOIS } from '../phrases.ts'
 
 const COUPURE = 5
@@ -47,12 +47,15 @@ export interface SourcesTourisme {
 }
 
 /** La dernière année dont les douze mois sont connus. */
-function douzeMois(saison: Observation[]): { annee: string; points: { x: string; y: number }[] } {
+function douzeMois(saison: Observation[]): { annee: string; points: { x: string; y: number }[]; provisoire: boolean } {
   const connus = new Map(saison.flatMap((o) => (o.dims.GEO === 'FRANCE-F' && o.y !== null ? [[o.dims.TIME_PERIOD!, o.y] as const] : [])))
   const annees = [...new Set([...connus.keys()].map((m) => m.slice(0, 4)))].sort().reverse()
   for (const annee of annees) {
     const valeurs = MOIS.map((x, i) => ({ x, y: connus.get(`${annee}-${String(i + 1).padStart(2, '0')}`) }))
-    if (valeurs.every((v): v is { x: string; y: number } => v.y !== undefined)) return { annee, points: valeurs }
+    if (valeurs.every((v): v is { x: string; y: number } => v.y !== undefined)) {
+      const provisoire = saison.some((o) => o.dims.GEO === 'FRANCE-F' && o.dims.TIME_PERIOD!.startsWith(annee) && o.dims.OBS_STATUS_FR === 'PROV')
+      return { annee, points: valeurs, provisoire }
+    }
   }
   throw new Error('hôtels : aucune année complète')
 }
@@ -179,7 +182,7 @@ export function construireTourisme({ nuits, nuitsEurope, hebergements, destinati
       points: mois.points.map((p) => ({ x: p.x, y: arrondir(p.y / 1000, 1) })),
       source: jeuInsee('DS_TOUR_FREQ', 'fréquentation des hébergements touristiques'),
       periode: { debut: mois.annee, fin: mois.annee },
-      limite: "Touristes et voyageurs professionnels, français et étrangers. Un mois n'a pas toujours le même nombre de jours, ni de week-ends.",
+      limite: `Touristes et voyageurs professionnels, français et étrangers. Un mois n'a pas toujours le même nombre de jours, ni de week-ends.${direProvisoire(mois.provisoire ? [mois.annee] : [])}`,
     },
     {
       ...commun,

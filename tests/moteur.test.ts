@@ -173,6 +173,30 @@ describe('telecharger', () => {
     await telecharger('https://example.org', { fetch: f, attendre })
     expect(attendre.mock.calls).toEqual([[attendu]])
   })
+  const coupee = (entetes = {}) =>
+    new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('deb')); c.error(new Error('coupure')) } }), { headers: entetes })
+  test('une réponse coupée en route est redemandée', async () => {
+    const f = vi.fn<typeof fetch>().mockResolvedValueOnce(coupee()).mockResolvedValueOnce(new Response('entier'))
+    expect(await (await telecharger('https://coupe.example', { fetch: f, pause: 0 })).text()).toBe('entier')
+  })
+  test('un gros fichier est lu au fil de l’eau, un fichier moyen est gardé entier', async () => {
+    const gros = coupee({ 'content-length': '900000000' })
+    expect(await telecharger('https://gros.example', { fetch: vi.fn<typeof fetch>().mockResolvedValue(gros), delai: 300_000 })).toBe(gros)
+    const f = vi.fn<typeof fetch>().mockResolvedValueOnce(coupee({ 'content-length': '9000' })).mockResolvedValueOnce(new Response('entier'))
+    expect(await (await telecharger('https://moyen.example', { fetch: f, pause: 0, delai: 300_000 })).text()).toBe('entier')
+  })
+  test('un serveur en panne n’a plus droit qu’à un essai, jusqu’à ce qu’il réponde', async () => {
+    const f = vi.fn<typeof fetch>().mockRejectedValue(new Error('muet'))
+    const essayer = () => telecharger('https://panne.example/a', { fetch: f, pause: 0 })
+    await expect(essayer()).rejects.toThrow('muet')
+    expect(f).toHaveBeenCalledTimes(3)
+    await expect(essayer()).rejects.toThrow('muet')
+    expect(f).toHaveBeenCalledTimes(4)
+    f.mockResolvedValueOnce(new Response('de retour'))
+    await essayer()
+    await expect(essayer()).rejects.toThrow('muet')
+    expect(f).toHaveBeenCalledTimes(8)
+  })
 })
 
 describe('fichiers associés à un thème', () => {

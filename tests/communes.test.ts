@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { compterCatastrophes } from '../collecte/catastrophes.ts'
 import { fichiersCommunes } from '../collecte/communes.ts'
-import { chercher, proposer, raconter, type Commune, type Communes } from '../src/communes.ts'
+import { chercher, estArrondissement, proposer, raconter, type Commune, type Communes } from '../src/communes.ts'
 import { lisible } from './outils/economie.ts'
 import { ecolab, extrait, flux } from './outils/planete.ts'
 
@@ -36,6 +36,16 @@ test.each([
 ])('« %s » trouve %s', (saisie, attendue) => {
   const communes = liste('Saint-Étienne', 'Sainte-Mère-Église', 'Le Havre', "L'Haÿ-les-Roses", 'Œuilly', 'Stains', 'Saint-Étienne-du-Bois')
   expect(communes.communes[chercher(communes, saisie)!]!.nom).toBe(attendue)
+})
+test.each(['Paris 15e', 'paris 15', 'Paris 15ème', 'Paris 1er arrondissement', 'PARIS 15e Arrondissement'])('« %s » mène à la ville entière', (saisie) => {
+  const communes = liste('Paris')
+  expect(communes.communes[chercher(communes, saisie)!]!.nom).toBe('Paris')
+  expect(estArrondissement(saisie)).toBe(true)
+})
+test('un numéro ne vaut que pour les villes à arrondissements', () => {
+  expect(chercher(liste('Bordeaux'), 'Bordeaux 2')).toBeNull()
+  expect(estArrondissement('Paris')).toBe(false)
+  expect(estArrondissement('Lyons-la-Forêt')).toBe(false)
 })
 test('une commune inconnue, puis des noms proches', () => {
   const communes = liste('Bors (Canton de Charente-Sud)', 'Bors (Canton de Tude-et-Lavalette)', 'Bordeaux')

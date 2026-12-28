@@ -18,6 +18,11 @@ export function extremes(points: Point[], n = 5, decimales?: number): Plein[] {
   return decimales === undefined ? garde : garde.map((p) => ({ ...p, y: arrondir(p.y, decimales) }))
 }
 
+/** « 1re », « 11e » */
+export const rang = (n: number) => (n === 1 ? '1re' : `${n}e`)
+/** « aucun département », « 1 département » ou « 12 départements » */
+export const compte = (n: number, mot: string) => (n ? nombre(n, n > 1 ? `${mot}s` : mot) : `aucun ${mot}`)
+
 /** a, b et c */
 export const liste = (mots: string[]) => new Intl.ListFormat('fr', { type: 'conjunction' }).format(mots)
 

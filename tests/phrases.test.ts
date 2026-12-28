@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { direEcart, evolution, extremes, liste } from '../collecte/phrases.ts'
+import { compte, direEcart, evolution, extremes, liste, rang } from '../collecte/phrases.ts'
 
 const points = (...ys: (number | null)[]) => ys.map((y, i) => ({ x: String(i), y }))
 
@@ -21,4 +21,9 @@ test.each([[4184, 16322, "3,9 fois plus qu'en 1985"], [100, 126, "26 % de plus q
 })
 test('le classement se fait avant l’arrondi', () => {
   expect(extremes([{ x: 'Finistère', y: 0.12 }, { x: 'Morbihan', y: 0.08 }, { x: 'Aube', y: 19.94 }], 5, 1)).toEqual([{ x: 'Aube', y: 19.9 }, { x: 'Finistère', y: 0.1 }, { x: 'Morbihan', y: 0.1 }])
+})
+
+test('un rang et un compte s’accordent', () => {
+  expect([1, 2, 15].map(rang)).toEqual(['1re', '2e', '15e'])
+  expect([0, 1, 2].map((n) => compte(n, 'département'))).toEqual(['aucun département', '1 département', '2 départements'].map((t) => t.replace(/(\d) /, '$1\u00a0')))
 })

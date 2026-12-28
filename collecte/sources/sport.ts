@@ -7,7 +7,7 @@ import { COLONNES_LICENCES, compterLicences, estUnSport, type Licences } from '.
 import { telecharger, type Collecteur } from '../moteur.ts'
 import { compter } from '../opendatasoft.ts'
 import { choisir, jeuEurostat, palmares } from '../organismes.ts'
-import { arrondir, direEcart, extremes, maximum } from '../phrases.ts'
+import { arrondir, direEcart, extremes, maximum, rang } from '../phrases.ts'
 
 const LICENCES = '53699ebba3a729239d205f58'
 const [HOTE_ES, DATA_ES] = ['data.education.gouv.fr', 'data-es-recensement-des-equipements-sportifs-et-lieux-de-pratique-complet']
@@ -226,7 +226,7 @@ export function construireSport({ annee, licences, ages, equipements, bassins, a
       ...commun,
       id: 'sport-europe',
       titre: 'Bouge-t-on assez ?',
-      retenir: `En ${europe.annee}, ${nombre(europe.france.y, '%')} des habitants de la France faisaient au moins 150 minutes d'activité physique par semaine, la durée conseillée. La France est ${europe.rang}e sur ${europe.pays} pays, entre ${nombre(europe.haut.y, '%')} (${europe.haut.x}) et ${nombre(europe.bas.y, '%')} (${europe.bas.x}).`,
+      retenir: `En ${europe.annee}, ${nombre(europe.france.y, '%')} des habitants de la France faisaient au moins 150 minutes d'activité physique par semaine, la durée conseillée. La France est ${rang(europe.rang)} sur ${europe.pays} pays, entre ${nombre(europe.haut.y, '%')} (${europe.haut.x}) et ${nombre(europe.bas.y, '%')} (${europe.bas.x}).`,
       graphique: { type: 'barres', unite: '%', mesure: "Part des habitants qui font au moins 150 minutes d'activité par semaine", axeX: 'Pays', decimales: 1 },
       points: europe.points.map((p) => ({ x: p.x, y: arrondir(p.y, 1) })),
       source: jeuEurostat('hlth_ehis_pe9e', 'activité physique favorable à la santé'),

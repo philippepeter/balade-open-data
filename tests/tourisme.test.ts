@@ -115,3 +115,10 @@ test('les voyages peuvent s’arrêter un an avant les nuits', () => {
   expect(q('destinations', liste).periode.fin).toBe('2024')
   expect(q('nuits', liste).periode.fin).toBe('2025')
 })
+
+test('des mois d’hôtel provisoires sont annoncés', () => {
+  // Dans l'extrait, décembre 2025 est provisoire.
+  expect(q('saison').limite).toContain('Chiffres de 2025 provisoires.')
+  const statut = (mois: string) => sources.saison.map((o) => ({ ...o, dims: { ...o.dims, OBS_STATUS_FR: o.dims.TIME_PERIOD === mois ? 'PROV' : 'D' } }))
+  expect(q('saison', construireTourisme({ ...sources, saison: statut('2026-10') })).limite).not.toContain('provisoires')
+})

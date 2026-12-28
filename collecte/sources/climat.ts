@@ -71,6 +71,9 @@ function comparer(s: { annee: number; valeur: number }[]) {
 const enPoints = (s: { annee: number; valeur: number }[], d: number): Point[] =>
   s.map((x) => ({ x: String(x.annee), y: arrondir(x.valeur, d) }))
 
+/** Les fichiers des deux dernières années sont refaits chaque jour, les autres chaque mois. */
+const RECENTES = `${LIMITE} Celles des deux dernières années peuvent encore être corrigées.`
+
 export function construireClimat(lignes: LigneMens[], anneeCourante: number): Question[] {
   const temperatures = serie(lignes, 'TM', anneeCourante)
   const chaleur = serie(lignes, 'NBJTX30', anneeCourante)
@@ -102,7 +105,7 @@ export function construireClimat(lignes: LigneMens[], anneeCourante: number): Qu
       graphique: { type: 'courbe', unite: '°C', axeX: 'Année' },
       points: enPoints(temperatures, 2),
       periode: periode(temperatures),
-      limite: LIMITE,
+      limite: RECENTES,
     },
     {
       ...commun,
@@ -112,7 +115,7 @@ export function construireClimat(lignes: LigneMens[], anneeCourante: number): Qu
       graphique: { type: 'barres', unite: 'jours', axeX: 'Année' },
       points: enPoints(chaleur, 1),
       periode: periode(chaleur),
-      limite: LIMITE,
+      limite: RECENTES,
     },
     {
       ...commun,
@@ -122,7 +125,7 @@ export function construireClimat(lignes: LigneMens[], anneeCourante: number): Qu
       graphique: { type: 'barres', unite: 'jours', axeX: 'Année' },
       points: enPoints(gel, 1),
       periode: periode(gel),
-      limite: LIMITE,
+      limite: RECENTES,
     },
     {
       ...commun,

@@ -20,17 +20,23 @@ interface Options {
 /** Le portail compte à notre place. On vérifie que rien n'a été coupé en chemin. */
 export async function compter(hote: string, jeu: string, { par, ou, plusieurs = false }: Options): Promise<Map<string, number>> {
   const filtre = new URLSearchParams({ limit: '1', ...(ou && { where: ou }) })
-  const [groupes, tous] = await Promise.all([
+  const [groupes, tous, distincts] = await Promise.all([
     // Un champ calculé, comme une année, porte son propre nom : le demander en plus le vide.
     ministere(hote, jeu, { select: /\(/.test(par) ? 'count(*) as n' : `${par}, count(*) as n`, group_by: par, ...(ou && { where: ou }) }),
     telecharger(`https://${hote}/api/explore/v2.1/catalog/datasets/${jeu}/records?${filtre}`).then((r) => r.json() as Promise<{ total_count?: number }>),
+    plusieurs ? ministere(hote, jeu, { select: `count(distinct ${par}) as n`, ...(ou && { where: ou }) }) : null,
   ])
   const comptes = lireComptes(groupes, par, jeu)
-  verifierCompte(comptes, tous.total_count, jeu, plusieurs)
+  verifierCompte(comptes, { total: tous.total_count, ...(distincts && { groupes: valeur(distincts[0]!, 'n') ?? NaN }) }, jeu)
   return comptes
 }
 
-export function verifierCompte(comptes: Map<string, number>, attendu: number | undefined, quoi: string, plusieurs: boolean) {
+/** Le portail estime le nombre de valeurs distinctes à quelques unités près. */
+const GROUPES_MIN = 0.9
+/** `groupes` : le nombre de valeurs attendues, quand un enregistrement peut en avoir plusieurs. */
+export function verifierCompte(comptes: Map<string, number>, { total, groupes }: { total: number | undefined; groupes?: number }, quoi: string) {
   const somme = [...comptes.values()].reduce((a, b) => a + b, 0)
-  if (!attendu || somme < attendu || (!plusieurs && somme !== attendu)) throw new Error(`${quoi} : ${somme} enregistrements comptés sur ${attendu ?? 0}`)
+  if (!total || somme < total || (groupes === undefined && somme !== total)) throw new Error(`${quoi} : ${somme} enregistrements comptés sur ${total ?? 0}`)
+  const trouves = [...comptes.keys()].filter(Boolean).length
+  if (groupes !== undefined && !(trouves >= GROUPES_MIN * groupes)) throw new Error(`${quoi} : ${trouves} groupes sur ${groupes}`)
 }

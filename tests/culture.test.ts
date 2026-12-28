@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { COLONNES_MONUMENTS, compterMonuments, siecleDe } from '../collecte/monuments.ts'
 import { compterVisites, nommerMusee } from '../collecte/musees.ts'
-import { compterFestivals, compterJournaux, construireCulture, type SourcesCulture } from '../collecte/sources/culture.ts'
+import { anneeFestivals, compterFestivals, compterJournaux, construireCulture, type SourcesCulture } from '../collecte/sources/culture.ts'
 import { chiffresCles } from '../src/chiffres.ts'
 import { lisible, verifier } from './outils/economie.ts'
 import { europe, extrait, lignes } from './outils/sortir.ts'
@@ -15,7 +15,7 @@ const sources: SourcesCulture = {
   monuments: await compter(),
   livres: extrait('livres.csv').toString(),
   journaux: compterJournaux(new TextDecoder('windows-1252').decode(extrait('journaux.csv'))),
-  festivals: compterFestivals(extrait('festivals.csv').toString()),
+  festivals: compterFestivals(extrait('festivals.csv').toString(), '2019'),
 }
 const questions = construireCulture(sources)
 const q = (id: string, liste = questions) => liste.find((x) => x.id === `culture-${id}`)!
@@ -139,4 +139,13 @@ test('trois chiffres clés datés', () => {
 test('un guillemet au milieu d’un nom de musée ne gêne pas la lecture', () => {
   const guillemets = musees.replace('8358074', '8358074\n9999999;musée municipal "Untel";;NICE;2024;12000000')
   expect(compterVisites(guillemets).palmares[0]).toEqual({ nom: 'Musée municipal "Untel"', entrees: 12000000 })
+})
+
+test('l’année des festivals vient de la fiche du ministère', () => {
+  expect(anneeFestivals({ description: 'Critères : \\- avoir eu lieu en 2024 \\- deux éditions' })).toBe('2024')
+  expect(() => anneeFestivals({ description: 'Une liste' })).toThrow(/festivals/)
+  const festivals = { ...sources.festivals, annee: '2024' }
+  const f = construireCulture({ ...sources, festivals }).find((x) => x.id === 'culture-festivals')!
+  expect(f.periode).toEqual({ debut: '2024', fin: '2024' })
+  expect(f.limite).toContain('en 2024')
 })

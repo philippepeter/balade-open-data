@@ -1,9 +1,9 @@
 import { parse } from 'csv-parse/sync'
 import { nombre } from '../../src/format.ts'
 import type { Point, Question } from '../../src/modele.ts'
-import { fichierDatagouv, jeuDatagouv } from '../datagouv.ts'
+import { choisirFichier, fichierDatagouv, jeuDatagouv } from '../datagouv.ts'
 import { eurostat, lireLignes, texte, valeur, type Observation } from '../lecteurs.ts'
-import type { Collecteur } from '../moteur.ts'
+import { telecharger, type Collecteur } from '../moteur.ts'
 import { JEU_MONUMENTS, telechargerMonuments, type Monuments } from '../monuments.ts'
 import { compterVisites, type Visites } from '../musees.ts'
 import { choisir, exigerDepartements, jeuEurostat, nomDepartement, parPeriode } from '../organismes.ts'
@@ -24,11 +24,11 @@ const VENTES: [champ: string, serie: string][] = [
   ['pdm_vpc_courtage_club', 'Correspondance et clubs'],
 ]
 const SUJETS: [code: string, serie: string][] = [['International', 'International'], ['Société', 'Société'], ['Economie', 'Économie'], ['Santé', 'Santé']]
-/** La liste des festivals retient ceux qui ont eu lieu cette année-là. */
-const ANNEE_FESTIVALS = '2019'
 const PANDEMIE = '2020'
 
 export interface Festivals {
+  /** La liste retient ceux qui ont eu lieu cette année-là. */
+  annee: string
   total: number
   disciplines: Map<string, number>
   /** Ceux dont la naissance est connue, et parmi eux ceux nés depuis 2010. */
@@ -61,8 +61,15 @@ export function compterJournaux(csv: string): Map<string, Map<string, number>> {
   }))
 }
 
+/** L'année n'est écrite que dans la fiche : une nouvelle liste ne doit pas garder l'ancienne date. */
+export function anneeFestivals(fiche: unknown): string {
+  const annee = /avoir eu lieu en (\d{4})/.exec(String((fiche as { description?: string }).description))?.[1]
+  if (!annee) throw new Error('festivals : année introuvable dans la fiche')
+  return annee
+}
+
 /** Rien d'autre n'est lu : le fichier contient des adresses électroniques. */
-export function compterFestivals(csv: string): Festivals {
+export function compterFestivals(csv: string, annee: string): Festivals {
   const [DISCIPLINE, DECENNIE] = ['Discipline dominante', 'Décennie de création du festival']
   const lignes = lireLignes(parse(csv, { bom: true, columns: true, skip_empty_lines: true, delimiter: ';' }), [DISCIPLINE, DECENNIE], 'festivals')
   const disciplines = new Map<string, number>()
@@ -70,7 +77,7 @@ export function compterFestivals(csv: string): Festivals {
   const decennies = lignes.map((l) => String(l[DECENNIE]).trim().toLowerCase()).filter(Boolean)
   const recents = decennies.filter((d) => d === '2010 et après').length
   if (!recents) throw new Error('festivals : décennies de création introuvables')
-  return { total: lignes.length, disciplines, dates: decennies.length, recents }
+  return { annee, total: lignes.length, disciplines, dates: decennies.length, recents }
 }
 
 function lireVentes(csv: string): Point[] {
@@ -228,13 +235,12 @@ export function construireCulture({ sorties, visites, monuments, livres, journau
       graphique: { type: 'barres', unite: '', mesure: 'Festivals', axeX: 'Discipline', decimales: 0 },
       points: disciplines,
       source: jeuDatagouv(JEUX.festivals, 'Ministère de la Culture, liste des festivals'),
-      periode: { debut: ANNEE_FESTIVALS, fin: ANNEE_FESTIVALS },
-      limite: `Festivals qui ont eu lieu en ${ANNEE_FESTIVALS}, sur plus d'une journée, avec au moins deux éditions et cinq représentations. Certains ont pu disparaître depuis, d'autres sont nés.`,
+      periode: { debut: festivals.annee, fin: festivals.annee },
+      limite: `Festivals qui ont eu lieu en ${festivals.annee}, sur plus d'une journée, avec au moins deux éditions et cinq représentations. Certains ont pu disparaître depuis, d'autres sont nés.`,
     },
   ]
 }
 
-const DELAI = 300_000
 const lire = async (id: string, motif: RegExp, quoi: string) => (await fichierDatagouv(id, motif, quoi, 120_000)).text()
 
 export const culture: Collecteur = {
@@ -246,8 +252,11 @@ export const culture: Collecteur = {
       telechargerMonuments(),
       lire(JEUX.livres, /\/\d{6}-chiffres-cles-du-secteur-du-livre\.csv$/, 'livres'),
       fichierDatagouv(JEUX.journaux, /\/ina-barometre-jt-[^/]*\.csv$/, 'journaux télévisés', 120_000).then(async (r) => new TextDecoder('windows-1252').decode(await r.arrayBuffer())),
-      lire(JEUX.festivals, /\/festivals-global-festivals[^/]*\.csv$/, 'festivals'),
+      telecharger(`https://www.data.gouv.fr/api/1/datasets/${JEUX.festivals}/`).then(async (r) => {
+        const fiche = await r.json()
+        return compterFestivals(await (await telecharger(choisirFichier(fiche, /\/festivals-global-festivals[^/]*\.csv$/, 'festivals'))).text(), anneeFestivals(fiche))
+      }),
     ])
-    return { questions: construireCulture({ sorties, visites: compterVisites(musees), monuments, livres, journaux: compterJournaux(journaux), festivals: compterFestivals(festivals) }) }
+    return { questions: construireCulture({ sorties, visites: compterVisites(musees), monuments, livres, journaux: compterJournaux(journaux), festivals }) }
   },
 }

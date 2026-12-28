@@ -44,7 +44,7 @@ jobs:
         id: collecte
         if: github.event_name != 'push'
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 30
         env:
           FORCER: ${{ inputs.forcer }}
         run: npm run collecte -- ${FORCER:+--forcer "$FORCER"}

@@ -5,7 +5,7 @@ import { ecolab, jeuDatagouv, jeuEcolab } from '../datagouv.ts'
 import { eurostat, texte, valeur, type Ligne, type Observation } from '../lecteurs.ts'
 import type { Collecteur } from '../moteur.ts'
 import { choisir, exigerDepartements, jeuEurostat, nomDepartement, parPeriode } from '../organismes.ts'
-import { arrondir, direEcart, evolution, extremes, maximum } from '../phrases.ts'
+import { arrondir, direEcart, extremes, maximum } from '../phrases.ts'
 
 const BIO = '67cad6ef9c8ad4fe75b8b7de'
 const AGRIBALYSE = 'shxqzuee9i461wn9lmdsbnvr'

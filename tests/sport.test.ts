@@ -123,3 +123,8 @@ test('une année n’est close que lorsque des annonces de la suivante ont paru'
   const associations = construireSport({ ...sources, seuil, naissances: avant }).find((x) => x.id === 'sport-associations')!
   expect(associations.periode.fin).toBe('2024')
 })
+
+test('la première place se dit « 1re »', () => {
+  const activite = sources.activite.map((o) => (o.dims.geo === 'FR' && o.y !== null ? { ...o, y: 99 } : o))
+  expect(construireSport({ ...sources, seuil, activite }).find((x) => x.id === 'sport-europe')!.retenir).toContain('La France est 1re sur')
+})

@@ -9,7 +9,7 @@ import { regrouperFibre } from '../fibre.ts'
 import type { Collecteur } from '../moteur.ts'
 import { FERMETURES, lireAlertes, lireMobile, lireZones, type Alerte, type Mobile, type Zones } from '../numerique.ts'
 import { choisir, exigerDepartements, jeuEurostat, nomDepartement, parPeriode } from '../organismes.ts'
-import { arrondir, extremes, maximum, minimum } from '../phrases.ts'
+import { arrondir, compte, extremes, maximum, minimum } from '../phrases.ts'
 
 const COUPURE = 5
 const RANGS = 10
@@ -88,6 +88,7 @@ export function construireNumerique({ fibre, zones: { zones, trimestre }, mobile
   const recul = cumul.find((p, i) => i > 0 && p.y < cumul[i - 1]!.y)
   if (recul) throw new Error(`cuivre : le cumul baisse en ${recul.x}`)
   const ferme = plein(serieTrimestrielle(fibre['Fermeture du cuivre']!, 'France entière', 'Taux de locaux dans les communes fermées techniquement au réseau cuivre').at(-1), 'cuivre')
+  const invendu = plein(serieTrimestrielle(fibre['Fermeture du cuivre']!, 'France entière', 'Taux de locaux dans les communes fermées commercialement au réseau cuivre').at(-1), 'cuivre')
   const avenir = cumul.filter((p) => p.x > ferme.x.slice(0, 4))
   const moitie = avenir.find((p) => p.y >= 50)
   if (!moitie) throw new Error('cuivre : le plan de fermeture a changé')
@@ -147,7 +148,7 @@ export function construireNumerique({ fibre, zones: { zones, trimestre }, mobile
       ...commun,
       id: 'numerique-fibre-departements',
       titre: 'Où attend-on encore la fibre ?',
-      retenir: `Au ${lirePeriode(finFibre.x)}, la part de logements et de locaux raccordables va de ${nombre(bas.y, '%', 1)} (${bas.x}) à ${nombre(haut.y, '%', 1)} (${haut.x}). Elle est sous 90 % dans ${nombre(sous90)} départements sur 101.`,
+      retenir: `Au ${lirePeriode(finFibre.x)}, la part de logements et de locaux raccordables va de ${nombre(bas.y, '%', 1)} (${bas.x}) à ${nombre(haut.y, '%', 1)} (${haut.x}). Elle est sous 90 % dans ${compte(sous90, 'département')} sur 101.`,
       graphique: { type: 'barres', unite: '%', mesure: 'Logements et locaux raccordables à la fibre', axeX: 'Département', coupure: COUPURE, decimales: 1 },
       points: extremes(parDepartement, COUPURE, 1),
       source: DEPLOIEMENTS,
@@ -158,13 +159,13 @@ export function construireNumerique({ fibre, zones: { zones, trimestre }, mobile
       ...commun,
       id: 'numerique-cuivre',
       titre: "Quand le vieux réseau téléphonique s'arrête-t-il ?",
-      retenir: `Le réseau en cuivre, celui du téléphone fixe et de l'ADSL, s'arrête par étapes. Au ${lirePeriode(ferme.x)}, il est déjà fermé pour ${nombre(100 * ferme.y, '%', 1)} des logements et des locaux. Il est prévu de le fermer pour ${moitie.x === fin.x ? '' : `${nombre(moitie.y, '%', 1)} fin ${moitie.x} et pour `}${nombre(fin.y, '%')} fin ${fin.x}.`,
+      retenir: `Le réseau en cuivre, celui du téléphone fixe et de l'ADSL, s'arrête par étapes. Au ${lirePeriode(ferme.x)}, il est déjà fermé pour ${nombre(100 * ferme.y, '%', 1)} des logements et des locaux. Il n'est déjà plus vendu dans des communes qui en réunissent ${nombre(100 * invendu.y, '%', 1)}. Il est prévu de le fermer pour ${moitie.x === fin.x ? '' : `${nombre(moitie.y, '%', 1)} fin ${moitie.x} et pour `}${nombre(fin.y, '%')} fin ${fin.x}.`,
       graphique: { type: 'barres', unite: '%', mesure: 'Logements et locaux où le cuivre sera fermé, en cumul', axeX: 'Année', decimales: 1 },
       points: cumul.map((p) => ({ x: p.x, y: arrondir(p.y, 1) })),
       source: jeuDatagouv(CUIVRE, 'Agence nationale de la cohésion des territoires, France Très Haut Débit'),
       autreSource: DEPLOIEMENTS,
       periode: { debut: cumul[0]!.x, fin: cumul.at(-1)!.x },
-      limite: `Plan connu au ${lirePeriode(trimestre)}, d'après le calendrier d'Orange, qui peut changer. Les fermetures d'une année peuvent avoir lieu dès ses premiers mois. Le téléphone fixe ne disparaît pas : il passe par la fibre ou par un autre réseau, et il faut changer d'offre avant la date.`,
+      limite: `L'arrêt de la vente précède la fermeture : ceux qui ont déjà une offre la gardent jusque-là. Plan connu au ${lirePeriode(trimestre)}, d'après le calendrier d'Orange, qui peut changer. Les fermetures d'une année peuvent avoir lieu dès ses premiers mois. Le téléphone fixe ne disparaît pas : il passe par la fibre ou par un autre réseau, et il faut changer d'offre avant la date.`,
     },
     {
       ...commun,

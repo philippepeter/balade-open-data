@@ -34,8 +34,13 @@ interface Noms {
   communes: Record<string, { nom: string }>
 }
 
+/** « Paris 15e », « Lyon 3 » ou « Marseille 1er arrondissement » : les données portent sur la ville entière. */
+const ARRONDISSEMENT = /^(PARIS|LYON|MARSEILLE)-\d{1,2}-?(ER|E|EME)?(-ARRONDISSEMENT)?$/
+export const estArrondissement = (saisie: string) => ARRONDISSEMENT.test(cle(saisie))
+
 /** Le code de la commune qui porte ce nom, avec ou sans son article. */
-export function chercher({ communes }: Noms, saisie: string): string | null {
+export function chercher({ communes }: Noms, demande: string): string | null {
+  const saisie = ARRONDISSEMENT.exec(cle(demande))?.[1] ?? demande
   for (const forme of [cle, sansArticle]) {
     const cherche = forme(saisie)
     const trouvee = cherche && Object.keys(communes).find((code) => forme(communes[code]!.nom) === cherche)
