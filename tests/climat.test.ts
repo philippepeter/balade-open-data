@@ -48,6 +48,6 @@ test('la phrase compare 1961-1990 aux dix dernières années', () => {
 
 test('les mesures récentes peuvent encore changer, et c’est dit', () => {
   const [chaud, , , pluie] = construireClimat(lignes, 2026)
-  expect(chaud!.limite).toContain('Celles des deux dernières années peuvent encore être corrigées.')
+  expect(chaud!.limite).toContain('Les mesures des deux dernières années peuvent encore être corrigées.')
   expect(pluie!.limite).not.toContain('corrigées')
 })

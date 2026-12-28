@@ -182,7 +182,7 @@ describe('telecharger', () => {
   test('un gros fichier est lu au fil de l’eau, un fichier moyen est gardé entier', async () => {
     const gros = coupee({ 'content-length': '900000000' })
     expect(await telecharger('https://gros.example', { fetch: vi.fn<typeof fetch>().mockResolvedValue(gros), delai: 300_000 })).toBe(gros)
-    const f = vi.fn<typeof fetch>().mockResolvedValueOnce(coupee({ 'content-length': '9000' })).mockResolvedValueOnce(new Response('entier'))
+    const f = vi.fn<typeof fetch>().mockResolvedValueOnce(coupee({ 'content-length': '99000000' })).mockResolvedValueOnce(new Response('entier'))
     expect(await (await telecharger('https://moyen.example', { fetch: f, pause: 0, delai: 300_000 })).text()).toBe('entier')
   })
   test('un serveur en panne n’a plus droit qu’à un essai, jusqu’à ce qu’il réponde', async () => {

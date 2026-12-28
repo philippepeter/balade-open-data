@@ -127,7 +127,7 @@ function attenteDebit(reponse: Response): number {
 const echecs = new Map<string, number>()
 const DELAI_PANNE = 20_000
 /** Au-delà, un fichier est lu au fil de l'eau au lieu d'être gardé entier. */
-const TAILLE_MAX = 50_000_000
+const TAILLE_MAX = 150_000_000
 
 /** Gardée entière, une réponse coupée en route peut être redemandée. */
 async function garder(reponse: Response, gros: boolean): Promise<Response> {

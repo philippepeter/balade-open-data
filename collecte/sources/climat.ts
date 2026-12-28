@@ -72,7 +72,7 @@ const enPoints = (s: { annee: number; valeur: number }[], d: number): Point[] =>
   s.map((x) => ({ x: String(x.annee), y: arrondir(x.valeur, d) }))
 
 /** Les fichiers des deux dernières années sont refaits chaque jour, les autres chaque mois. */
-const RECENTES = `${LIMITE} Celles des deux dernières années peuvent encore être corrigées.`
+const RECENTES = `${LIMITE} Les mesures des deux dernières années peuvent encore être corrigées.`
 
 export function construireClimat(lignes: LigneMens[], anneeCourante: number): Question[] {
   const temperatures = serie(lignes, 'TM', anneeCourante)
