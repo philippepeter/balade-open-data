@@ -27,7 +27,7 @@ const autres = QUESTIONS.filter((x) => x.theme === q.theme && x.id !== q.id)
     {q.id === 'elections-listes' && <Commune sujet="elections" />}
     {q.id === 'tourisme-autour' && <Commune sujet="sorties" />}
     <p class="partage"><button class="bouton" type="button" data-copier>Copier le lien</button></p>
-    <h2>Sur le même sentier</h2>
+    <h2>Dans le même thème</h2>
     <ul>{autres.map((a) => <li><a href={lien(`question/${a.id}/`)}>{typo(a.titre)}</a></li>)}</ul>
     <Bifurcation theme={q.theme} />
   </div>

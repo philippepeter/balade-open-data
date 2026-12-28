@@ -185,8 +185,9 @@ for (const largeur of [360, 1200])
     expect(erreurs).toEqual([])
   })
 
-test('la carte des sentiers montre les 29 thèmes, tous ouverts', async ({ page }) => {
+test('la liste des thèmes en montre 29, tous ouverts', async ({ page }) => {
   await page.goto('./')
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(["Les thèmes en un coup d'œil", "Et ailleurs, c'est comment ?", 'Tous les thèmes'])
   await expect(page.locator('.univers').getByRole('link')).toHaveCount(29)
   await expect(page.locator('main')).not.toContainText(/bientôt/i)
 })

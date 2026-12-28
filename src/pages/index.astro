@@ -64,11 +64,11 @@ const ouverts = UNIVERS.map((univers) => ({
 <Page section="themes">
   <Profondeur i={INDICATEURS.find((x) => x.id === 'co2-habitant')!}>
     <h1>Promenez-vous dans les chiffres de la France et du monde</h1>
-    <p>Des questions simples, des données publiques, et un sentier qui mène de l'une à l'autre.</p>
+    <p>Des questions simples, et des réponses tirées des données publiques.</p>
   </Profondeur>
 
   <section class="cadre" id="themes">
-    <h2>Les sentiers ouverts</h2>
+    <h2>Les thèmes en un coup d'œil</h2>
     {ouverts.map(({ univers, themes }) => (
       <div class="groupe">
         <h3><Balise nom={univers.id} />{univers.nom}</h3>
@@ -99,7 +99,7 @@ const ouverts = UNIVERS.map((univers) => ({
   </section>
 
   <section class="cadre">
-    <h2>La carte des sentiers</h2>
+    <h2>Tous les thèmes</h2>
     <p class="discret">{THEMES.length} thèmes, répartis en {UNIVERS.length} univers.</p>
     <div class="univers">
       {UNIVERS.map((u) => (
