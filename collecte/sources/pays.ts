@@ -44,7 +44,7 @@ const CATALOGUE: (Fiche & { origine: Origine })[] = [
     titre: 'Dette publique',
     domaine: 'Économie',
     unite: '% du PIB',
-    definition: "Dette brute de l'ensemble des administrations publiques, rapportée à la richesse produite en un an. Les dernières années peuvent être des estimations.",
+    definition: "Dette brute de l'ensemble des administrations publiques, rapportée à la richesse produite en un an. Le montant est calculé : cette part, appliquée au PIB en dollars de l'année. Il varie donc aussi avec le cours du dollar. Les dernières années peuvent être des estimations.",
     source: { nom: "FMI, Perspectives de l'économie mondiale", url: 'https://www.imf.org/external/datamapper/GGXWDG_NGDP', licence: 'Conditions du FMI : réutilisation non commerciale avec mention de la source' },
     origine: { type: 'fmi' },
   },
@@ -104,12 +104,27 @@ export function lireBanqueMondiale([, lignes]: ReponseBm, codes: Set<string>): V
   return ranger((lignes ?? []).map((l) => ({ code: l.countryiso3code, annee: Number(l.date), valeur: l.value })), codes)
 }
 
-type ReponseFmi = { values: { GGXWDG_NGDP: Record<string, Record<string, number>> } }
-export function lireFmi(json: ReponseFmi, codes: Set<string>, anneeCourante: number): Valeurs {
-  const lignes = Object.entries(json.values.GGXWDG_NGDP).flatMap(([code, annees]) =>
+const DETTE = 'GGXWDG_NGDP'
+const PIB = 'NGDPD'
+type ReponseFmi = { values: Record<string, Record<string, Record<string, number>>> }
+export function lireFmi(json: ReponseFmi, codes: Set<string>, anneeCourante: number, serie = DETTE): Valeurs {
+  const pays = json.values[serie]
+  if (!pays) throw new Error(`FMI : série ${serie} absente`)
+  const lignes = Object.entries(pays).flatMap(([code, annees]) =>
     Object.entries(annees).map(([annee, valeur]) => ({ code, annee: Number(annee), valeur })),
   )
   return ranger(lignes.filter((l) => l.annee < anneeCourante), codes)
+}
+
+/** La dette en milliards de dollars : sa part, appliquée au PIB de la même année. */
+export function lireMontants(parts: Valeurs, pib: Valeurs): Valeurs {
+  const montants = Object.fromEntries(Object.entries(parts).flatMap(([code, serie]) => {
+    const richesse = new Map(pib[code])
+    const connus = serie.flatMap(([annee, part]): Valeurs[string] => (richesse.has(annee) ? [[annee, Number(((part * richesse.get(annee)!) / 100).toPrecision(4))]] : []))
+    return connus.length ? [[code, connus]] : []
+  }))
+  if (!montants.FRA) throw new Error('dette : aucun montant pour la France')
+  return montants
 }
 
 export function lireOwid(csv: string, codes: Set<string>): Valeurs {
@@ -120,8 +135,17 @@ export function lireOwid(csv: string, codes: Set<string>): Valeurs {
 const BM = 'https://api.worldbank.org/v2/country'
 const json = async <T>(url: string) => (await (await telecharger(url)).json()) as T
 
-async function telechargerValeurs(origine: Origine, codes: Set<string>, annee: number): Promise<Valeurs> {
-  if (origine.type === 'fmi') return lireFmi(await json('https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP'), codes, annee)
+type Mesures = Pick<Indicateur, 'valeurs' | 'montants'>
+async function telechargerDette(codes: Set<string>, annee: number): Promise<Mesures> {
+  const [valeurs, pib] = await Promise.all([DETTE, PIB].map(async (serie) => lireFmi(await json(`https://www.imf.org/external/datamapper/api/v1/${serie}`), codes, annee, serie))) as [Valeurs, Valeurs]
+  return { valeurs, montants: lireMontants(valeurs, pib) }
+}
+
+async function telechargerMesures(origine: Origine, codes: Set<string>, annee: number): Promise<Mesures> {
+  return origine.type === 'fmi' ? telechargerDette(codes, annee) : { valeurs: await telechargerValeurs(origine, codes, annee) }
+}
+
+async function telechargerValeurs(origine: Exclude<Origine, { type: 'fmi' }>, codes: Set<string>, annee: number): Promise<Valeurs> {
   if (origine.type === 'owid') {
     const reponse = await telecharger('https://ourworldindata.org/grapher/carbon-intensity-electricity.csv')
     return lireOwid(await reponse.text(), codes)
@@ -142,7 +166,7 @@ function collecteur(nom: string, type: Origine['type']): Collecteur {
       const fiches = CATALOGUE.filter((f) => f.origine.type === type)
       const indicateurs: Indicateur[] = []
       for (let i = 0; i < fiches.length; i += 5) {
-        const lot = fiches.slice(i, i + 5).map(async ({ origine, ...fiche }) => ({ ...fiche, valeurs: await telechargerValeurs(origine, codes, annee) }))
+        const lot = fiches.slice(i, i + 5).map(async ({ origine, ...fiche }) => ({ ...fiche, ...(await telechargerMesures(origine, codes, annee)) }))
         indicateurs.push(...(await Promise.all(lot)))
       }
       return { indicateurs }

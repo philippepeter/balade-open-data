@@ -65,6 +65,24 @@ export function phrase(i: Indicateur, pays: string[], nom: (code: string) => str
   return phrases.join(' ')
 }
 
+/** Un montant connu en milliards, dit en millions pour les plus petits. */
+export function direMontant(v: number): string {
+  const [n, echelle] = v >= 1 ? [v, 'milliards'] : [1000 * v, 'millions']
+  return nombre(n, echelle, v >= 1 && v < 10 ? 1 : 0)
+}
+
+/** Les montants des pays choisis, l'année de leur dernière valeur ; null quand il n'y en a pas. */
+export function phraseMontants(i: Indicateur, pays: string[], nom: (code: string) => string): string | null {
+  const connus = classer(i)
+    .filter((l) => pays.includes(l.pays))
+    .flatMap(({ pays: p, annee }) => (i.montants?.[p] ?? []).filter(([a]) => a === annee).map(([, montant]) => ({ p, annee, montant })))
+    .sort((a, b) => b.montant - a.montant)
+  if (!connus.length) return null
+  const commune = new Set(connus.map((c) => c.annee)).size === 1
+  const dire = (c: (typeof connus)[number]) => `${nom(c.p)}, ${direMontant(c.montant)}${commune ? '' : ` (${c.annee})`}`
+  return `En dollars${commune ? ` (${connus[0]!.annee})` : ''} : ${connus.map(dire).join(' ; ')}.`
+}
+
 export function tirer(ids: string[], actuel?: string): string {
   const autres = ids.filter((id) => id !== actuel)
   const choix = autres.length ? autres : ids

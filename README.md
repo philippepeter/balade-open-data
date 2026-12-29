@@ -34,7 +34,7 @@ Sources disponibles : `energie`, `immobilier`, `climat`, `croissance`, `prix`, `
 
 ## Publication
 
-`publier.yml` publie sur GitHub Pages à chaque envoi sur `main`, et chaque nuit après la collecte. Dans les réglages du dépôt, choisir **Settings → Pages → Source : GitHub Actions**.
+`publier.yml` publie sur GitHub Pages à chaque envoi sur `main`, et chaque jour après la collecte. Dans les réglages du dépôt, choisir **Settings → Pages → Source : GitHub Actions**.
 
 Si une source échoue, sa dernière version valide reste en ligne avec sa date, le reste est publié, et le lancement est marqué en échec pour prévenir.
 

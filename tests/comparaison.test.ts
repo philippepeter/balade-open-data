@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { classer, ecrireAdresse, lireAdresse, phrase, tirer } from '../src/comparaison.ts'
+import { classer, direMontant, ecrireAdresse, lireAdresse, phrase, phraseMontants, tirer } from '../src/comparaison.ts'
 import type { Indicateur } from '../src/modele.ts'
 
 const INDICATEURS = new Set(['esperance-vie', 'inflation'])
@@ -79,4 +79,17 @@ describe('tirer', () => {
   test('redonne la seule question possible', () => {
     expect(tirer(['a'], 'a')).toBe('a')
   })
+})
+
+test('un montant garde la bonne échelle', () => {
+  const lisible = (v: number) => direMontant(v).replace(/[\u00a0\u202f]/g, ' ')
+  expect([38390, 3907, 45.2, 1.84, 0.35, 0.00196].map(lisible)).toEqual(['38 390 milliards', '3 907 milliards', '45 milliards', '1,8 milliard', '350 millions', '2 millions'])
+})
+test('les montants des pays choisis, du plus grand au plus petit, la même année que leur part', () => {
+  const i = { valeurs: { FRA: [[2025, 115.5]], DEU: [[2025, 62.7]], USA: [[2025, 124.4]], CUB: [[2025, 50]] }, montants: { FRA: [[2024, 3600], [2025, 3907]], DEU: [[2025, 3207]], USA: [[2025, 38390]] } } as unknown as Indicateur
+  expect(phraseMontants(i, ['DEU', 'FRA', 'CUB'], (c) => c)?.replace(/[\u00a0\u202f]/g, ' ')).toBe('En dollars (2025) : FRA, 3 907 milliards ; DEU, 3 207 milliards.')
+  const decale = { ...i, valeurs: { ...i.valeurs, DEU: [[2024, 62]] }, montants: { ...i.montants, DEU: [[2024, 3100]] } } as unknown as Indicateur
+  expect(phraseMontants(decale, ['DEU', 'FRA'], (c) => c)?.replace(/[\u00a0\u202f]/g, ' ')).toBe('En dollars : FRA, 3 907 milliards (2025) ; DEU, 3 100 milliards (2024).')
+  expect(phraseMontants(i, ['CUB'], (c) => c)).toBeNull()
+  expect(phraseMontants({ ...i, montants: undefined } as unknown as Indicateur, ['FRA'], (c) => c)).toBeNull()
 })

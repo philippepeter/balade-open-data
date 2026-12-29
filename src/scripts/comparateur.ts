@@ -1,7 +1,7 @@
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
 import * as Plot from '@observablehq/plot'
-import { PAYS_MAX, afficher, classer, ecrireAdresse, lireAdresse, phrase, type Choix } from '../comparaison.ts'
+import { PAYS_MAX, afficher, classer, direMontant, ecrireAdresse, lireAdresse, phrase, phraseMontants, type Choix } from '../comparaison.ts'
 import type { Pays } from '../donnees.ts'
 import { nombre, typo } from '../format.ts'
 import type { Indicateur } from '../modele.ts'
@@ -103,12 +103,18 @@ function tableau(i: Indicateur) {
     tete.append(th)
   }
   const series = choix.pays.map((c) => new Map(i.valeurs[c] ?? []))
+  const montants = choix.pays.map((c) => new Map(i.montants?.[c] ?? []))
   const annees = [...new Set(series.flatMap((s) => [...s.keys()]))].sort((a, b) => b - a)
   const corps = t.createTBody()
   for (const a of annees) {
     const l = corps.insertRow()
     l.insertCell().textContent = String(a)
-    for (const s of series) l.insertCell().textContent = s.has(a) ? afficher(i, s.get(a)!) : nombre(null)
+    series.forEach((s, n) => {
+      const c = l.insertCell()
+      c.textContent = s.has(a) ? afficher(i, s.get(a)!) : nombre(null)
+      const montant = montants[n]!.get(a)
+      if (montant !== undefined) c.append(' ', creer('small', `${direMontant(montant)} de dollars`))
+    })
   }
   un('tableau').replaceChildren(t)
 }
@@ -280,7 +286,7 @@ function signalerPanne() {
   donnees = undefined
   fermerGlobe()
   un('titre').textContent = menu.selectedOptions[0]?.text ?? ''
-  for (const bloc of ['phrase', 'definition', 'source', 'tableau']) un(bloc).replaceChildren()
+  for (const bloc of ['phrase', 'montants', 'definition', 'source', 'tableau']) un(bloc).replaceChildren()
   toile.replaceChildren(creer('p', 'Les données ne se chargent pas. Vérifiez la connexion, puis rechargez la page.', 'avis'))
 }
 
@@ -297,6 +303,9 @@ async function actualiser() {
     donnees = i
     un('titre').textContent = i.titre
     un('phrase').textContent = typo(phrase(i, choix.pays, nom))
+    const montants = phraseMontants(i, choix.pays, nom)
+    un('montants').textContent = typo(montants ?? '')
+    un('montants').hidden = !montants
     un('definition').textContent = i.definition
     const lien = creer('a', i.source.nom)
     lien.href = i.source.url

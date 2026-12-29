@@ -1,12 +1,13 @@
 import { expect, test } from 'vitest'
+import type { SerieBdm } from '../collecte/lecteurs.ts'
 import { choisirFichier, foyersDe, lireIrcom, type Impot } from '../collecte/ircom.ts'
 import { construireArgentPublic } from '../collecte/sources/argent-public.ts'
 import { europe, extrait, lisible, series, verifier } from './outils/economie.ts'
 
-const dette = series('dette.xml').get('010777608')!
+const [dette, montant] = ['010777608', '010777616'].map((id) => series('dette.xml').get(id)!) as [SerieBdm, SerieBdm]
 const depenses = europe('depenses.json')
 const impots = JSON.parse(extrait('ircom-totaux.json').toString()) as Impot[]
-const questions = construireArgentPublic(dette, depenses, impots, 2024)
+const questions = construireArgentPublic(dette, montant, depenses, impots, 2024)
 const q = (id: string) => questions.find((x) => x.id === id)!
 
 test('trois questions valides', () => {
@@ -38,8 +39,8 @@ test('aucune limite ne parle du prélèvement forfaitaire : la notice dit qu’i
   expect(q('argent-public-impot').limite).not.toContain('forfaitaire')
 })
 test('des départements manquants font échouer la collecte', () => {
-  expect(() => construireArgentPublic(dette, depenses, impots.slice(0, 80), 2024)).toThrow('départements')
-  expect(() => construireArgentPublic(dette, depenses, impots.filter((d) => d.code !== '75'), 2024)).toThrow('Paris')
+  expect(() => construireArgentPublic(dette, montant, depenses, impots.slice(0, 80), 2024)).toThrow('départements')
+  expect(() => construireArgentPublic(dette, montant, depenses, impots.filter((d) => d.code !== '75'), 2024)).toThrow('Paris')
 })
 
 test('le fichier retenu est celui des revenus les plus récents', () => {
@@ -56,4 +57,9 @@ test('l’archive donne le total de chaque département, sans les régions ni l�
 test('un total secret est refusé en nommant le département', () => {
   expect(() => foyersDe([['2A0', '', 'CORSE-DU-SUD', 'Total', 104156, 3310084, 'n.c.', 49631]], '2A0.xls')).toThrow('2A0')
   expect(() => foyersDe([['2A0', '', 'CORSE-DU-SUD', '0 à 10 000', 1, 2, 3, 4]], '2A0.xls')).toThrow('2A0')
+})
+
+test('la dette est aussi donnée en euros, au même trimestre', () => {
+  expect(lisible(q('argent-public-dette').retenir)).toContain("Au 3e trimestre 2026, la dette publique atteint 3 631 milliards d'euros, soit 119,6 % de la richesse produite en un an")
+  expect(() => construireArgentPublic(dette, { ...montant, points: montant.points.slice(0, -1) }, depenses, impots, 2024)).toThrow('2026-T3')
 })

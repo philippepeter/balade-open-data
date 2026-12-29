@@ -1,6 +1,7 @@
+import type { Indicateur } from '../src/modele.ts'
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { COLLECTEURS_PAYS, INDICATEURS, codesPays, lireBanqueMondiale, lireFmi, lireOwid } from '../collecte/sources/pays.ts'
+import { COLLECTEURS_PAYS, INDICATEURS, codesPays, lireBanqueMondiale, lireMontants, lireFmi, lireOwid } from '../collecte/sources/pays.ts'
 
 const extrait = (f: string) => readFileSync(new URL(`./extraits/${f}`, import.meta.url), 'utf8')
 const codes = codesPays(JSON.parse(extrait('pays-liste.json')))
@@ -45,4 +46,10 @@ test('23 indicateurs distincts et documentés', () => {
 
 test('chaque organisme a son propre collecteur', () => {
   expect(COLLECTEURS_PAYS.map((c) => c.nom)).toEqual(['pays', 'dette', 'electricite'])
+})
+
+test('le montant de la dette : la part appliquée au PIB de la même année', () => {
+  const dette = { FRA: [[2024, 113], [2025, 115.5]], XKX: [[2025, 17]] } as Indicateur['valeurs']
+  expect(lireMontants(dette, { FRA: [[2025, 3382.595]] })).toEqual({ FRA: [[2025, 3907]] })
+  expect(() => lireMontants(dette, {})).toThrow('France')
 })

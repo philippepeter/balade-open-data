@@ -7,6 +7,8 @@ import { choisir, exigerDepartements, nomDepartement, serieInsee, jeuEurostat } 
 import { arrondir, extremes, maximum, pleins } from '../phrases.ts'
 
 const DETTE = '010777608'
+/** La même, en milliards d'euros. */
+const MONTANT = '010777616'
 const RANGS = 5
 const IRCOM = '536998cba3a729239d20505e'
 
@@ -20,11 +22,13 @@ const DANS_LA_PHRASE: Record<string, string> = {
   Santé: 'la santé',
 }
 
-export function construireArgentPublic(dette: SerieBdm, depenses: Observation[], impots: Impot[], anneeImpots: number): Question[] {
+export function construireArgentPublic(dette: SerieBdm, montant: SerieBdm, depenses: Observation[], impots: Impot[], anneeImpots: number): Question[] {
   const commun = { theme: 'argent-public' as const }
 
   const trimestres = pleins(dette.points)
   const [premier, dernier, record] = [trimestres[0]!, trimestres.at(-1)!, maximum(trimestres)]
+  const euros = montant.points.find((p) => p.x === dernier.x)?.y
+  if (!euros) throw new Error(`dette : montant absent au ${dernier.x}`)
   const situer = record.x === dernier.x ? "C'est le niveau le plus haut de la série." : `Le plus haut : ${nombre(record.y, '%', 1)} au ${lirePeriode(record.x)}.`
 
   const codes = Object.keys(DOMAINES)
@@ -49,7 +53,7 @@ export function construireArgentPublic(dette: SerieBdm, depenses: Observation[],
       ...commun,
       id: 'argent-public-dette',
       titre: 'Comment a évolué la dette ?',
-      retenir: `Au ${lirePeriode(dernier.x)}, la dette publique représente ${nombre(dernier.y, '%', 1)} de la richesse produite en un an, contre ${nombre(premier.y, '%', 1)} fin ${premier.x.slice(0, 4)}. ${situer}`,
+      retenir: `Au ${lirePeriode(dernier.x)}, la dette publique atteint ${nombre(euros, 'milliards')} d'euros, soit ${nombre(dernier.y, '%', 1)} de la richesse produite en un an, contre ${nombre(premier.y, '%', 1)} fin ${premier.x.slice(0, 4)}. ${situer}`,
       graphique: { type: 'courbe', unite: '%', axeX: 'Trimestre', decimales: 1 },
       points: trimestres,
       source: serieInsee(DETTE, 'dette trimestrielle des administrations publiques'),
@@ -84,10 +88,11 @@ export function construireArgentPublic(dette: SerieBdm, depenses: Observation[],
 export const argentPublic: Collecteur = {
   nom: 'argent-public',
   async collecter() {
-    const dette = serie(await bdm(`SERIES_BDM/${DETTE}`), DETTE)
+    const series = await bdm(`SERIES_BDM/${DETTE}+${MONTANT}`)
+    const [dette, montant] = [serie(series, DETTE), serie(series, MONTANT)]
     const depenses = await eurostat('statistics', 'gov_10a_exp', { geo: 'FR', sector: 'S13', na_item: 'TE', unit: 'PC_TOT', cofog99: Object.keys(DOMAINES), lastTimePeriod: '4' })
     const { annee, url } = choisirFichier(await (await telecharger(`https://www.data.gouv.fr/api/1/datasets/${IRCOM}/`)).json())
     const zip = Buffer.from(await (await telecharger(url, { delai: 120_000 })).arrayBuffer())
-    return { questions: construireArgentPublic(dette, depenses, lireIrcom(zip), annee) }
+    return { questions: construireArgentPublic(dette, montant, depenses, lireIrcom(zip), annee) }
   },
 }

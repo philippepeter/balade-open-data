@@ -40,6 +40,8 @@ export interface Indicateur {
   source: Source
   /** Clé : code ISO alpha-3. Paires [année, valeur], par année croissante. */
   valeurs: Record<string, [annee: number, valeur: number][]>
+  /** La même chose en milliards de dollars courants, pour une part du PIB. */
+  montants?: Indicateur['valeurs']
 }
 
 export interface EtatSource {

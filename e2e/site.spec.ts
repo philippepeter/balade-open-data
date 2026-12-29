@@ -267,6 +267,18 @@ test('une comparaison se retrouve par son adresse', async ({ page }) => {
   await sansDebordement(page)
 })
 
+test('la dette se lit aussi en montant, et seulement elle', async ({ page }) => {
+  await page.goto('comparer/?i=dette&p=FRA,USA')
+  await expect(page.locator('[data-montants]')).toHaveText(/^En dollars \(\d{4}\)\s: États-Unis, [\d\s]+milliards\s; France, [\d\s]+milliards\.$/)
+  await page.getByText('Voir les chiffres').click()
+  await expect(page.locator('[data-tableau] tbody tr').first()).toContainText(/%\sdu PIB.*milliards de dollars/)
+  await expect(page.locator('[data-tableau] small').first()).toHaveCSS('display', 'block')
+  await sansDebordement(page)
+  await page.getByLabel('Indicateur').selectOption('Inflation')
+  await expect(page.getByRole('heading', { name: 'Inflation' })).toBeVisible()
+  await expect(page.locator('[data-montants]')).toBeHidden()
+})
+
 test('une adresse fausse reste utilisable', async ({ page }) => {
   await page.goto('comparer/?i=rien&p=ZZZ,FRA')
   await expect(page.getByRole('heading', { name: 'Espérance de vie' })).toBeVisible()

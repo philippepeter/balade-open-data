@@ -29,6 +29,7 @@ const vues = [['courbes', 'Courbes'], ['classement', 'Classement'], ['carte', 'C
 
     <h2 data-titre></h2>
     <p class="retenir" data-phrase aria-live="polite"></p>
+    <p class="montants" data-montants hidden></p>
 
     <div class="vues" role="tablist" aria-label="Affichage">
       {vues.map(([id, nom], i) => <button type="button" role="tab" id={`onglet-${id}`} aria-controls="vue" aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-vue={id}>{nom}</button>)}
@@ -57,6 +58,8 @@ const vues = [['courbes', 'Courbes'], ['classement', 'Classement'], ['carte', 'C
   .pays i { width: 1.1rem; height: 4px; border-radius: 2px; background: var(--c); }
   .message { min-height: 1.6rem; margin-top: 0.4rem; color: var(--encre-2); }
   .retenir { margin-top: 0.6rem; font-size: 1.15rem; max-width: 48em; }
+  .montants { margin-top: 0.4rem; color: var(--encre-2); max-width: 54em; }
+  .tableau small { display: block; color: var(--encre-2); white-space: nowrap; }
   .vues { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 1.6rem; }
   .vues button { min-height: 2.8rem; padding: 0.3rem 1.1rem; border: 0; border-radius: 4px 4px 0 0; background: transparent; cursor: pointer; font-weight: 550; }
   .vues button:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }

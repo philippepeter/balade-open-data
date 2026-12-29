@@ -61,8 +61,11 @@ test('le fichier en panne se redemande', async ({ page }) => {
   await champ.press('Enter')
   await expect(page.locator('[data-commune-resultat]')).toContainText("n'a pas pu être chargée")
   await page.unroute(FICHIERS)
-  await champ.press('Enter')
-  await expect(page.locator('[data-commune-nom]')).toHaveText('Marseille (Bouches-du-Rhône)')
+  // La demande précédente peut finir d'échouer après ce premier essai.
+  await expect(async () => {
+    await champ.press('Enter')
+    await expect(page.locator('[data-commune-nom]')).toHaveText('Marseille (Bouches-du-Rhône)', { timeout: 1000 })
+  }).toPass({ timeout: 5000 })
 })
 
 test('une réponse en retard ne s’affiche pas après un changement d’avis', async ({ page }) => {
