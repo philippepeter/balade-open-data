@@ -2,7 +2,7 @@ import { mkdtemp, readFile, readdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import { executer, telecharger, type Collecteur, type Resultat } from '../collecte/moteur.ts'
+import { executer, redemander, telecharger, type Collecteur, type Resultat } from '../collecte/moteur.ts'
 import type { Indicateur, Point, Question } from '../src/modele.ts'
 
 const JOUR1 = new Date('2026-01-01T03:00:00Z')
@@ -216,5 +216,32 @@ describe('fichiers associés à un thème', () => {
   })
   test('trop lourd : refusé', async () => {
     expect((await executer([source('s', avec(prenoms(20_000)))], dossier, JOUR1)).s?.erreur).toContain('trop lourd')
+  })
+})
+
+describe('redemander', () => {
+  const lire = (n: number) => {
+    if (n < 3) throw new Error(`réponse ${n} incohérente`)
+    return `réponse ${n}`
+  }
+  const compteur = () => {
+    let n = 0
+    return async () => ++n
+  }
+  test('une réponse incohérente est redemandée après une pause', async () => {
+    const pauses: number[] = []
+    const attendre = async (ms: number) => pauses.push(ms)
+    expect(await redemander(compteur(), lire, { pause: 7, attendre })).toBe('réponse 3')
+    expect(pauses).toEqual([7, 7])
+  })
+  test('elle finit par être refusée', async () => {
+    const attendre = async () => {}
+    await expect(redemander(compteur(), () => lire(1), { attendre })).rejects.toThrow('réponse 1 incohérente')
+  })
+  test('un serveur en panne a déjà eu ses essais', async () => {
+    let appels = 0
+    const demander = async () => { appels++; throw new Error('503') }
+    await expect(redemander(demander, lire, { attendre: async () => {} })).rejects.toThrow('503')
+    expect(appels).toBe(1)
   })
 })

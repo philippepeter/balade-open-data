@@ -92,7 +92,8 @@ test('un département absent arrête la collecte', () => {
   expect(() => regrouperElections(muni, votes.get('2022_pres_t1')!, listes)).toThrow(/départements absents/)
 })
 
-test('les fichiers publiés sont légers et ne nomment personne', () => {
+// Toutes les communes de France : quelques secondes sur une machine chargée.
+test('les fichiers publiés sont légers et ne nomment personne', { timeout: 30_000 }, () => {
   expect(DEPARTEMENTS_ELECTIONS).toHaveLength(101)
   for (const { communes } of DEPARTEMENTS_ELECTIONS) {
     expect(JSON.stringify(communes).length).toBeLessThan(200_000)

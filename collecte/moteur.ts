@@ -108,10 +108,27 @@ export async function executer(collecteurs: Collecteur[], dossier: string, maint
 const ESSAIS = 3
 const DELAI = 60_000
 
+const patienter = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
 interface Options {
   fetch?: typeof fetch
   pause?: number
   attendre?: (ms: number) => Promise<unknown>
+}
+
+const PAUSE_INCOHERENCE = 30_000
+/** Un portail qui republie ses données répond quelques instants à côté : on lui redemande. `demander` a déjà ses propres essais. */
+export async function redemander<R, T>(demander: () => Promise<R>, lire: (reponse: R) => T, options: Omit<Options, 'fetch'> = {}): Promise<T> {
+  const { pause = PAUSE_INCOHERENCE, attendre = patienter } = options
+  for (let essai = 1; ; essai++) {
+    const reponse = await demander()
+    try {
+      return lire(reponse)
+    } catch (e) {
+      if (essai >= ESSAIS) throw e
+      await attendre(pause)
+    }
+  }
 }
 
 const ATTENTE_DEBIT = 30_000
@@ -138,7 +155,7 @@ async function garder(reponse: Response, gros: boolean): Promise<Response> {
 
 /** Le délai couvre aussi la lecture du corps : les gros fichiers en demandent un plus long. */
 export async function telecharger(url: string, options: Options & { delai?: number } = {}): Promise<Response> {
-  const { fetch: appeler = fetch, pause = 2000, attendre = (ms) => new Promise((r) => setTimeout(r, ms)) } = options
+  const { fetch: appeler = fetch, pause = 2000, attendre = patienter } = options
   const { host } = new URL(url)
   const enPanne = (echecs.get(host) ?? 0) >= ESSAIS
   const delai = enPanne ? DELAI_PANNE : (options.delai ?? DELAI)

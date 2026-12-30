@@ -1,6 +1,6 @@
 import { gunzipSync } from 'node:zlib'
 import { parse } from 'csv-parse/sync'
-import { telecharger } from './moteur.ts'
+import { redemander, telecharger } from './moteur.ts'
 
 const SITE = 'https://open-data-assurance-maladie.ameli.fr/medicaments/'
 const JEU = 'https://www.data.gouv.fr/api/1/datasets/566e964188ee3875beaf0bf5/'
@@ -43,6 +43,6 @@ export function lireMedicaments(gz: Buffer): Medicament[] {
 
 export async function telechargerMedicaments(): Promise<{ annee: number; medicaments: Medicament[] }> {
   const { annee, page } = choisirAnnee(await (await telecharger(JEU)).json())
-  const lien = lienMedicaments(await (await telecharger(page)).text(), annee)
+  const lien = await redemander(async () => (await telecharger(page)).text(), (html) => lienMedicaments(html, annee))
   return { annee, medicaments: lireMedicaments(Buffer.from(await (await telecharger(lien)).arrayBuffer())) }
 }

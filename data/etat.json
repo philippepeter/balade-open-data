@@ -146,7 +146,7 @@
     ]
   },
   "sante": {
-    "collecteLe": "2026-12-30T10:42:11.729Z",
+    "collecteLe": "2026-12-30T17:07:12.103Z",
     "statut": "ok",
     "fichiers": [
       "questions/sante-esperance.json",
@@ -464,9 +464,8 @@
     ]
   },
   "territoires": {
-    "collecteLe": "2026-12-28T11:24:57.225Z",
-    "statut": "echec",
-    "erreur": "404 pour https://www.data.gouv.fr/api/1/datasets/67f988ea22299e89ec035832/ : {\"message\": \"The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again. You have requested this URI [/api/1/datasets/67f988ea22299e89ec035",
+    "collecteLe": "2026-12-30T17:07:12.103Z",
+    "statut": "ok",
     "fichiers": [
       "questions/territoires-communes.json",
       "questions/territoires-permis.json",
@@ -637,9 +636,8 @@
     ]
   },
   "sport": {
-    "collecteLe": "2026-12-29T10:55:39.690Z",
-    "statut": "echec",
-    "erreur": "data-es-recensement-des-equipements-sportifs-et-lieux-de-pratique-complet : 333643 enregistrements comptés sur 333640",
+    "collecteLe": "2026-12-30T17:07:12.103Z",
+    "statut": "ok",
     "fichiers": [
       "questions/sport-licences.json",
       "questions/sport-femmes.json",

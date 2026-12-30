@@ -15,7 +15,7 @@ const sources: SourcesTerritoires = {
   habitants: habitantsParDepartement(insee('habitants.json')),
   logements: insee('logements.json'),
   friches: { ...(await lireFriches()), mois: '2026-12' },
-  trajets: ecolab('trajets.csv', ['mode_transport', 'valeur']),
+  trajets: insee('navettes.json'),
   outremer: europe('outremer.json'),
 }
 const construire = (autres: Partial<SourcesTerritoires> = {}) => construireTerritoires({ ...sources, ...autres })
@@ -100,10 +100,12 @@ test('le mois du fichier des friches se lit dans son adresse', () => {
 
 test('au travail en voiture', () => {
   const q = question('territoires-travail')
-  expect(q.points[0]).toEqual({ x: 'Landes', y: 86.3 })
-  expect(q.points.at(-1)).toEqual({ x: 'Paris', y: 9.4 })
-  expect(q.periode).toEqual({ debut: '2022', fin: '2022' })
-  expect(lisible(q.retenir)).toContain('61,3 %')
+  expect(q.points[0]).toEqual({ x: 'Haute-Saône', y: 86.1 })
+  expect(q.points.at(-1)).toEqual({ x: 'Paris', y: 9 })
+  expect(q.periode).toEqual({ debut: '2023', fin: '2023' })
+  expect(lisible(q.retenir)).toContain('61,1 %')
+  expect(q.source.nom).toContain('Insee')
+  expect(() => question('territoires-travail', { trajets: sources.trajets.filter((o) => o.dims.GEO !== 'DEP-15') })).toThrow('Cantal')
   expect(q.limite).toContain('Mayotte')
 })
 test('la population outre-mer', () => {

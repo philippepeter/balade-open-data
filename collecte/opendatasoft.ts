@@ -1,5 +1,5 @@
 import { lireLignes, ministere, valeur } from './lecteurs.ts'
-import { telecharger } from './moteur.ts'
+import { redemander, telecharger } from './moteur.ts'
 
 /** Un nombre d'enregistrements par valeur ; la clé vide réunit ceux qui n'en ont pas. */
 export function lireComptes(reponse: unknown, par: string, quoi: string): Map<string, number> {
@@ -20,15 +20,17 @@ interface Options {
 /** Le portail compte à notre place. On vérifie que rien n'a été coupé en chemin. */
 export async function compter(hote: string, jeu: string, { par, ou, plusieurs = false }: Options): Promise<Map<string, number>> {
   const filtre = new URLSearchParams({ limit: '1', ...(ou && { where: ou }) })
-  const [groupes, tous, distincts] = await Promise.all([
+  const demander = () => Promise.all([
     // Un champ calculé, comme une année, porte son propre nom : le demander en plus le vide.
     ministere(hote, jeu, { select: /\(/.test(par) ? 'count(*) as n' : `${par}, count(*) as n`, group_by: par, ...(ou && { where: ou }) }),
     telecharger(`https://${hote}/api/explore/v2.1/catalog/datasets/${jeu}/records?${filtre}`).then((r) => r.json() as Promise<{ total_count?: number }>),
     plusieurs ? ministere(hote, jeu, { select: `count(distinct ${par}) as n`, ...(ou && { where: ou }) }) : null,
   ])
-  const comptes = lireComptes(groupes, par, jeu)
-  verifierCompte(comptes, { total: tous.total_count, ...(distincts && { groupes: valeur(distincts[0]!, 'n') ?? NaN }) }, jeu)
-  return comptes
+  return redemander(demander, ([groupes, tous, distincts]) => {
+    const comptes = lireComptes(groupes, par, jeu)
+    verifierCompte(comptes, { total: tous.total_count, ...(distincts && { groupes: valeur(distincts[0]!, 'n') ?? NaN }) }, jeu)
+    return comptes
+  })
 }
 
 /** Le portail estime le nombre de valeurs distinctes à quelques unités près. */

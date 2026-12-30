@@ -10,9 +10,11 @@ import { arrondir, extremes, maximum, minimum } from '../phrases.ts'
 
 const COUPURE = 5
 const PERMIS_DEPUIS = '2005'
-const [AUTORISATIONS, TRAJETS, FRICHES] = ['6866a57b3f9f17477b229569', '67f988ea22299e89ec035832', '61892a26c94e39bde1dbf7ac']
+const [AUTORISATIONS, FRICHES] = ['6866a57b3f9f17477b229569', '61892a26c94e39bde1dbf7ac']
 const LOGEMENTS_COMPTES = ['Collectif', 'Individuel purs']
 const [SECONDAIRES, TOUS] = ['DW_SEC_DW_OCC', '_T']
+const NAVETTES = 'DS_RP_NAVETTES_PRINC'
+const [VOITURE, TRANSPORTS_EN_COMMUN, TOUS_MODES] = ['5', '6', '_T']
 
 const SEUILS = [0, 200, 500, 2000, 10_000, 50_000]
 const nomDeTaille = (min: number, max?: number) =>
@@ -64,7 +66,7 @@ export interface SourcesTerritoires {
   habitants: Map<string, number>
   logements: Observation[]
   friches: Friches & { /** 2026-12 */ mois: string }
-  trajets: Ligne[]
+  trajets: Observation[]
   outremer: Observation[]
 }
 
@@ -112,16 +114,18 @@ export function construireTerritoires({ communes, permis, autorisations, habitan
   const types = [...friches.types].map(([x, y]) => ({ x, y })).sort((a, b) => Number(a.x === AUTRE) - Number(b.x === AUTRE) || b.y - a.y)
   const premier = types[0]!
 
-  const actifs = dernieres(trajets)
-  const mode = (nom: string) =>
-    actifs.lignes.filter((l) => l.mode_transport === nom).flatMap((l) => {
-      const [x, y] = [nomDepartement(texte(l, 'code')), valeur(l, 'valeur')]
-      return x && y !== null ? [{ x, y }] : []
+  const anneeTrajets = derniereAnnee(trajets, 'trajets')
+  const actifs = (mode: string) => new Map(choisir(trajets, { TRANS: mode, WORK_AREA: '_T', TIME_PERIOD: anneeTrajets }).flatMap((o) => (o.y === null ? [] : [[o.dims.GEO!.slice(4), o.y] as const])))
+  const ensemble = actifs(TOUS_MODES!)
+  const partDuMode = (mode: string) =>
+    [...actifs(mode)].flatMap(([code, n]) => {
+      const [x, total] = [nomDepartement(code), ensemble.get(code)]
+      return x && total ? [{ x, y: (100 * n) / total }] : []
     })
-  const enVoiture = mode('Voiture')
+  const enVoiture = partDuMode(VOITURE!)
   exigerDepartements(enVoiture.map((p) => p.x), 'trajets en voiture', ['976'])
   const [voitureHaut, voitureBas] = [maximum(enVoiture), minimum(enVoiture)]
-  const enCommun = mode('Transports en commun').find((p) => p.x === voitureBas.x)
+  const enCommun = partDuMode(TRANSPORTS_EN_COMMUN!).find((p) => p.x === voitureBas.x)
   if (!enCommun) throw new Error('trajets : transports en commun absents')
 
   const series = Object.entries(OUTRE_MER).map(([geo, [nom, ou]]) => ({ nom, ou, points: parPeriode(choisir(outremer, { geo }), `population, ${nom}`) }))
@@ -199,11 +203,11 @@ export function construireTerritoires({ communes, permis, autorisations, habitan
       ...commun,
       id: 'territoires-travail',
       titre: 'Où va-t-on travailler en voiture ?',
-      retenir: `En ${actifs.annee}, la part des personnes qui vont travailler surtout en voiture va de ${nombre(voitureBas.y, '%', 1)} (${voitureBas.x}) à ${nombre(voitureHaut.y, '%', 1)} (${voitureHaut.x}). Là où elle est la plus faible, ${nombre(enCommun.y, '%', 1)} prennent les transports en commun.`,
+      retenir: `En ${anneeTrajets}, la part des personnes qui vont travailler surtout en voiture va de ${nombre(voitureBas.y, '%', 1)} (${voitureBas.x}) à ${nombre(voitureHaut.y, '%', 1)} (${voitureHaut.x}). Là où elle est la plus faible, ${nombre(enCommun.y, '%', 1)} prennent les transports en commun.`,
       graphique: classement('Personnes qui vont travailler surtout en voiture'),
       points: extremes(enVoiture, COUPURE, 1),
-      source: jeuEcolab(TRAJETS!, "transports utilisés pour aller travailler, d'après l'Insee"),
-      periode: { debut: actifs.annee, fin: actifs.annee },
+      source: jeuInsee(NAVETTES, 'recensement de la population, trajets entre domicile et travail'),
+      periode: { debut: anneeTrajets, fin: anneeTrajets },
       limite: `${rangs} Personnes de 15 ans ou plus qui ont un emploi, selon le département où elles habitent. Seul le moyen de transport principal compte. Mayotte ne figure pas dans cette source.`,
     },
     {
@@ -241,7 +245,7 @@ export const territoires: Collecteur = {
         ...(await compterFriches(lignesCsv(corps(r, 'friches'), { colonnes: COLONNES_FRICHES, quoi: 'friches', separateur: ';' }))),
         mois: moisDuFichier(r.url),
       })),
-      ecolab(TRAJETS!, 'departement', ['mode_transport', 'valeur'], 'trajets vers le travail'),
+      melodi(NAVETTES, { GEO: 'DEP', WORK_AREA: '_T', TRANS: [VOITURE!, TRANSPORTS_EN_COMMUN!, TOUS_MODES!] }),
       eurostat('statistics', 'demo_r_pjangrp3', { sex: 'T', age: 'TOTAL', unit: 'NR', geo: Object.keys(OUTRE_MER) }),
     ])
     exigerDepartements(liste.flatMap((c) => nomDepartement(c.codeDepartement) ?? []), 'communes')
